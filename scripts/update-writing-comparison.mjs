@@ -51,7 +51,7 @@ if (!baseline || baseline[2] <= 0 || baseline[3]) {
 const rows = models.map(([name, configuration, rawScore, applyMultiplier]) => {
   const multiplier = applyMultiplier ? mainlandMultiplier : 1;
   const normalized = rawScore / baseline[2] * 100;
-  return { name, configuration, rawScore, multiplier, normalized, index: normalized * multiplier };
+  return { name, configuration, rawScore, normalized, index: normalized * multiplier };
 });
 rows.sort((left, right) => right.index - left.index || left.name.localeCompare(right.name));
 
@@ -102,10 +102,10 @@ const chart = [
 ];
 
 const table = [
-  '| モデル | 測定時の設定 | 原スコア | 換算指数 | 補正係数 | 調整後指数 |',
-  '| --- | --- | ---: | ---: | ---: | ---: |',
-  ...rows.map(({ name, configuration, rawScore, normalized, multiplier, index }) =>
-    `| ${name} | ${configurationLabels[configuration] ?? configuration} | ${rawScore.toFixed(2)} | ${normalized.toFixed(1)} | ${multiplier.toFixed(2)} | **${index.toFixed(1)}** |`),
+  '| モデル | 測定時の設定 | 原スコア | 換算指数 | 調整後指数 |',
+  '| --- | --- | ---: | ---: | ---: |',
+  ...rows.map(({ name, configuration, rawScore, normalized, index }) =>
+    `| ${name} | ${configurationLabels[configuration] ?? configuration} | ${rawScore.toFixed(2)} | ${normalized.toFixed(1)} | **${index.toFixed(1)}** |`),
 ];
 
 const readmePath = new URL('../README.md', import.meta.url);
@@ -118,7 +118,7 @@ if (startIndex === -1 || endIndex <= startIndex) {
   throw new Error('Could not find the writing comparison section in README.md.');
 }
 
-const reference = `${snapshotDate} 時点のデータを使用しています。原スコアを基準値の ${baseline[2].toFixed(2)} で割り、100 を掛けて換算指数を求めます。これに表の補正係数を掛けた値が調整後指数です。`;
+const reference = `${snapshotDate} 時点のデータを使用しています。原スコアを基準値の ${baseline[2].toFixed(2)} で割り、100 を掛けて換算指数を求めます。この換算指数に、メンテナー自身の使用感に基づく倍率を掛けた値が調整後指数です。`;
 const comparison = [...chart, '', '<br>', '', '### スコア明細', '', reference, '', ...table].join('\n');
 const updatedReadme = `${readme.slice(0, startIndex + start.length)}\n\n${comparison}\n\n${readme.slice(endIndex)}`;
 if (updatedReadme !== readme) {
