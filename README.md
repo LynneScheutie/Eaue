@@ -8,6 +8,16 @@ EAUE は、大学の授業向けレポートを簡体字中国語で自動起草
 
 両版とも、冗長な表現や繰り返しを減らし、文章のつながりを整えるために Humanizer の編集ルールを利用します。[Humanizer の仕様](https://github.com/blader/humanizer/blob/main/SKILL.md)
 
+### 推奨環境と比較
+
+EAUE を使う環境として、まず **Codex** または **Claude Code** を推奨します。どちらもプロジェクト内のスキルを読み込めます。資料の確認と Word への出力には、ウェブ検索と Node.js の実行を利用できる環境が適しています。[Codex のスキルガイド](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code のスキルガイド](https://code.claude.com/docs/en/skills)
+
+Claude Code で使う場合は、リポジトリをプロジェクトの `.claude/skills/eaue` にクローンし、`/eaue` にテーマと目標字数を添えて実行します。
+
+![公開の長編創作ベンチマークに基づくモデル比較。GPT-6 Astra を 100 とし、各モデルの原スコアと調整後の指数を表示。](docs/writing-index.svg)
+
+図は、2026 年 12 月 3 日に取得した EQ-Bench の長編創作スコアを使用しています。各モデルの原スコアを GPT-6 Astra の 82.8 で割り、100 を掛けた値が換算指数です。この README 独自の比較ルールとして、中国本土の開発元のモデルには、換算後に 0.75 を掛けています。図中の「Benchmark」は原スコア、「Index」は調整後の指数です。このベンチマークの評価対象はモデルの英語創作出力です。EAUE 利用時の簡体字中国語のレポート品質、引用の精度、Word 出力、実行環境ごとの使い勝手は、別途検証が必要です。[EQ-Bench Longform Creative Writing](https://eqbench.com/creative_writing_longform.html)
+
 ### インストール
 
 Codex のプロジェクトディレクトリで実行します。
@@ -51,6 +61,16 @@ $eaue-lite 主题：城市公共图书馆，字数：1200 字
 EAUE 是一个面向大学课程论文的 Codex 技能，可自动起草简体中文论文。给出主题和目标字数后，技能会拟定并选定题目、检索资料、编写提纲、生成正文并润色。标准版对正文进行两轮润色，输出带脚注的 Word 文档（`.docx`），并标注实际正文字数。
 
 两个版本都使用 Humanizer 的编辑规则来减少冗余和重复，并改善行文衔接。[Humanizer 说明](https://github.com/blader/humanizer/blob/main/SKILL.md)
+
+### 推荐环境与体验对比
+
+使用 EAUE 时，优先推荐 **Codex** 或 **Claude Code**。两者都能加载项目内的技能。建议在可联网检索并能运行 Node.js 的环境中使用，以便核对资料和导出 Word。[Codex 技能指南](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code 技能指南](https://code.claude.com/docs/en/skills)
+
+使用 Claude Code 时，将仓库克隆到项目的 `.claude/skills/eaue`，输入 `/eaue` 并附上主题和目标字数。
+
+![基于公开长篇创作榜单的模型对比。GPT-6 Astra 为 100，各模型同时显示原始分和调整后指数。](docs/writing-index.svg)
+
+图表采用 2026 年 12 月 3 日查阅的 EQ-Bench 长篇创作评分。每个模型的原始分除以 GPT-6 Astra 的 82.8，再乘以 100，得到换算指数。本 README 采用额外的比较规则，中国大陆厂商的模型在换算后再乘以 0.75。图中的「Benchmark」为原始分，「Index」为调整后指数。该榜单评估模型的英语创作输出。EAUE 的简体中文论文质量、引用准确性、Word 导出和各运行环境的使用体验仍需另行实测。[EQ-Bench Longform Creative Writing](https://eqbench.com/creative_writing_longform.html)
 
 ### 安装
 
