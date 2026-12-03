@@ -58,7 +58,7 @@ $eaue-lite テーマ：都市の公共図書館、目標字数：1200 字
 
 ## モデル別の文章スコア
 
-原スコアは、英語の動画台本を評価する ToneBench の Writing Score です。各モデルは Writing Elo が最も高かった設定を掲載しています。[ToneBench ランキング](https://benchmark.towardsai.com/) · [評価方法](https://benchmark.towardsai.com/methodology.html)
+原スコアは、英語の動画台本を評価する ToneBench の Writing Score です。各モデルについて、公開データにある最も高い推論設定のスコアを掲載しています。「高」や「オン」は公開データで確認できる設定です。サービスで選べる上限とは異なる場合があります。[ToneBench ランキング](https://benchmark.towardsai.com/) · [評価方法](https://benchmark.towardsai.com/methodology.html)
 
 <!-- writing-comparison:start -->
 
@@ -97,9 +97,9 @@ config:
 ---
 xychart-beta horizontal
   title "調整後指数（GPT-6 Astra = 100）"
-  x-axis ["Claude Fable 5.2 · 104.9", "Claude Opus 5.5 · 104.3", "Claude Sonnet 5.5 · 103.7", "GPT-6.2 Sol · 103.3", "GPT-6.2 Astra · 103.0", "GPT-6 Sol · 102.2", "GPT-5.6 Sol · 102.1", "GPT-6.1 Terra · 101.3", "Claude Haiku 5.5 · 101.1", "GPT-6.1 Sol · 100.5", "GPT-6 Astra · 100.0", "Gemini 4 Hydrogen · 99.8", "GPT-6 Luna · 98.9", "Gemini 4 Carbon · 98.8", "Gemini 4 Neon · 98.7", "Mistral Large 4 · 98.6", "Muse Wonder · 97.0", "Gemini 4 Argon · 95.3", "Grok 4.7 · 94.6", "Kimi K3.1 Pro · 76.8", "Qwen4 Max · 76.6", "DeepSeek V4.1 Flash · 74.9", "GLM-5.3 · 74.5", "DeepSeek V4 Pro 0813 · 73.9"]
+  x-axis ["Claude Fable 5.2 · 104.9", "Claude Opus 5.5 · 104.3", "Claude Sonnet 5.5 · 103.7", "GPT-6.2 Astra · 103.1", "GPT-6.2 Sol · 102.6", "GPT-6 Sol · 102.2", "GPT-6.1 Terra · 101.4", "Claude Haiku 5.5 · 101.1", "GPT-5.6 Sol · 100.8", "GPT-6.1 Sol · 100.5", "GPT-6 Astra · 100.0", "Gemini 4 Hydrogen · 99.8", "GPT-6 Luna · 99.0", "Gemini 4 Carbon · 98.8", "Mistral Large 4 · 98.6", "Gemini 4 Neon · 97.0", "Muse Wonder · 97.0", "Gemini 4 Argon · 95.3", "Grok 4.7 · 94.6", "Kimi K3.1 Pro · 76.8", "Qwen4 Max · 76.6", "DeepSeek V4.1 Flash · 74.9", "GLM-5.3 · 74.5", "DeepSeek V4 Pro 0813 · 73.9"]
   y-axis 0 --> 110
-  bar [104.9, 104.3, 103.7, 103.3, 103.0, 102.2, 102.1, 101.3, 101.1, 100.5, 100.0, 99.8, 98.9, 98.8, 98.7, 98.6, 97.0, 95.3, 94.6, 76.8, 76.6, 74.9, 74.5, 73.9]
+  bar [104.9, 104.3, 103.7, 103.1, 102.6, 102.2, 101.4, 101.1, 100.8, 100.5, 100.0, 99.8, 99.0, 98.8, 98.6, 97.0, 97.0, 95.3, 94.6, 76.8, 76.6, 74.9, 74.5, 73.9]
 ```
 
 <br>
@@ -113,19 +113,19 @@ xychart-beta horizontal
 | Claude Fable 5.2 | 最大 | 84.78 | 104.9 | **104.9** |
 | Claude Opus 5.5 | 最大 | 84.34 | 104.3 | **104.3** |
 | Claude Sonnet 5.5 | 最大 | 83.82 | 103.7 | **103.7** |
-| GPT-6.2 Sol | 低 | 83.51 | 103.3 | **103.3** |
-| GPT-6.2 Astra | 中 | 83.24 | 103.0 | **103.0** |
+| GPT-6.2 Astra | 最大 | 83.32 | 103.1 | **103.1** |
+| GPT-6.2 Sol | 最大 | 82.98 | 102.6 | **102.6** |
 | GPT-6 Sol | 最大 | 82.63 | 102.2 | **102.2** |
-| GPT-5.6 Sol | 低 | 82.54 | 102.1 | **102.1** |
-| GPT-6.1 Terra | 高 | 81.92 | 101.3 | **101.3** |
+| GPT-6.1 Terra | 最大 | 81.99 | 101.4 | **101.4** |
 | Claude Haiku 5.5 | 最大 | 81.71 | 101.1 | **101.1** |
-| GPT-6.1 Sol | 低 | 81.27 | 100.5 | **100.5** |
+| GPT-5.6 Sol | ウルトラ | 81.53 | 100.8 | **100.8** |
+| GPT-6.1 Sol | 最大 | 81.29 | 100.5 | **100.5** |
 | GPT-6 Astra | 最大 | 80.85 | 100.0 | **100.0** |
 | Gemini 4 Hydrogen | 推論量：高 | 80.71 | 99.8 | **99.8** |
-| GPT-6 Luna | 高 | 79.93 | 98.9 | **98.9** |
+| GPT-6 Luna | 最大 | 80.01 | 99.0 | **99.0** |
 | Gemini 4 Carbon | 推論量：高 | 79.91 | 98.8 | **98.8** |
-| Gemini 4 Neon | 推論量：低 | 79.81 | 98.7 | **98.7** |
 | Mistral Large 4 | 高 | 79.68 | 98.6 | **98.6** |
+| Gemini 4 Neon | 推論量：高 | 78.45 | 97.0 | **97.0** |
 | Muse Wonder | 最大 | 78.39 | 97.0 | **97.0** |
 | Gemini 4 Argon | 推論量：高 | 77.05 | 95.3 | **95.3** |
 | Grok 4.7 | 高 | 76.49 | 94.6 | **94.6** |

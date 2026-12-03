@@ -5,32 +5,31 @@ const mainlandMultiplier = 0.75;
 const snapshotDate = '2026-12-03';
 
 const configurationLabels = {
-  low: '低',
-  medium: '中',
   high: '高',
   max: '最大',
+  ultra: 'ウルトラ',
   'max effort': '最大',
-  'low thinking': '推論量：低',
   'high thinking': '推論量：高',
   'thinking on': '推論モード：オン',
 };
 
-// ToneBench rows list model, configuration, score, and whether the mainland multiplier applies.
+// Use the highest reasoning setting with a published ToneBench score for each model.
+// Each row lists model, tested setting, score, and whether the mainland multiplier applies.
 const models = [
   ['GPT-6 Astra', 'max', 80.85, false],
-  ['GPT-6.2 Astra', 'medium', 83.24, false],
-  ['GPT-6.2 Sol', 'low', 83.51, false],
-  ['GPT-6.1 Sol', 'low', 81.27, false],
+  ['GPT-6.2 Astra', 'max', 83.32, false],
+  ['GPT-6.2 Sol', 'max', 82.98, false],
+  ['GPT-6.1 Sol', 'max', 81.29, false],
   ['GPT-6 Sol', 'max', 82.63, false],
-  ['GPT-6 Luna', 'high', 79.93, false],
-  ['GPT-6.1 Terra', 'high', 81.92, false],
-  ['GPT-5.6 Sol', 'low', 82.54, false],
+  ['GPT-6 Luna', 'max', 80.01, false],
+  ['GPT-6.1 Terra', 'max', 81.99, false],
+  ['GPT-5.6 Sol', 'ultra', 81.53, false],
   ['Claude Fable 5.2', 'max effort', 84.78, false],
   ['Claude Opus 5.5', 'max effort', 84.34, false],
   ['Claude Sonnet 5.5', 'max effort', 83.82, false],
   ['Claude Haiku 5.5', 'max effort', 81.71, false],
   ['Gemini 4 Carbon', 'high thinking', 79.91, false],
-  ['Gemini 4 Neon', 'low thinking', 79.81, false],
+  ['Gemini 4 Neon', 'high thinking', 78.45, false],
   ['Gemini 4 Hydrogen', 'high thinking', 80.71, false],
   ['Gemini 4 Argon', 'high thinking', 77.05, false],
   ['Grok 4.7', 'high', 76.49, false],
