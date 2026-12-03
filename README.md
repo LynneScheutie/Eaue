@@ -1,6 +1,6 @@
 # EAUE
 
-[日本語](#概要) · [简体中文](#简体中文) · [モデル比較](#モデル別の文章スコア)
+[概要](#概要) · [モデル比較](#モデル別の文章スコア)
 
 ## 概要
 
@@ -31,7 +31,7 @@ git clone https://github.com/LynneScheutie/eaue.git .agents/skills/eaue
 Codex で `$eaue` を呼び出し、テーマと目標字数を指定します。
 
 ```text
-$eaue 主题：城市公共图书馆，字数：1800 字
+$eaue テーマ：都市の公共図書館、目標字数：1800 字
 ```
 
 授業名、重点を置く論点、引用形式などの指定があれば、あわせて入力できます。追加の希望を聞かれたときは `按默认` と返すと、既定の設定で進みます。
@@ -43,7 +43,7 @@ EAUE Lite は、短いレポートや論点が明確なレポート向けです�
 クローンしたリポジトリ内の [`skills/eaue-lite`](skills/eaue-lite) フォルダを丸ごとプロジェクトの `.agents/skills/` にコピーし、Codex で呼び出します。
 
 ```text
-$eaue-lite 主题：城市公共图书馆，字数：1200 字
+$eaue-lite テーマ：都市の公共図書館、目標字数：1200 字
 ```
 
 ### 引用の確認と制約
@@ -53,58 +53,6 @@ $eaue-lite 主题：城市公共图书馆，字数：1200 字
 ### 学術的公正性
 
 利用前に、所属機関と授業の AI 利用規則を確認してください。提出前に原典を読み、主張・引用・脚注を自分で確認し、分析と結論に責任を持ってください。AI が生成した文章を、自分だけで書いたものとして提出しないでください。開示が求められる場合は、起草や推敲など、AI を使った範囲を明示してください。
-
-## 简体中文
-
-EAUE 是一个面向大学课程论文的 Codex 技能，可自动起草简体中文论文。给出主题和目标字数后，技能会拟定并选定题目、检索资料、编写提纲、生成正文并润色。标准版对正文进行两轮润色，输出带脚注的 Word 文档（`.docx`），并标注实际正文字数。
-
-两个版本都使用 Humanizer 的编辑规则来减少冗余和重复，并改善行文衔接。[Humanizer 说明](https://github.com/blader/humanizer/blob/main/SKILL.md)
-
-### 推荐环境与体验对比
-
-使用 EAUE 时，优先推荐 **Codex** 或 **Claude Code**。两者都能加载项目内的技能。建议在可联网检索并能运行 Node.js 的环境中使用，以便核对资料和导出 Word。[Codex 技能指南](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code 技能指南](https://code.claude.com/docs/en/skills)
-
-使用 Claude Code 时，将仓库克隆到项目的 `.claude/skills/eaue`，输入 `/eaue` 并附上主题和目标字数。
-
-[查看模型对比表](#モデル別の文章スコア)
-
-### 安装
-
-在 Codex 项目目录中运行以下命令。
-
-```sh
-git clone https://github.com/LynneScheutie/eaue.git .agents/skills/eaue
-```
-
-运行需要 Node.js。Word 导出所用的库已随仓库提供。[Codex 技能安装说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-
-### 使用
-
-在 Codex 中调用 `$eaue`，并给出主题和目标字数。
-
-```text
-$eaue 主题：城市公共图书馆，字数：1800 字
-```
-
-如有课程名称、写作重点或引用格式要求，可以一并说明。如果收到询问且没有额外要求，回复「按默认」即可按默认设置继续。
-
-### Lite 版
-
-EAUE Lite 适用于篇幅较短或论题明确的课程论文。它减少备选题目、简化提纲，并将润色缩短为一轮。它与标准版一样自动生成正文、核对出处能否支持正文论断，并检查 Word 脚注。主题和字数齐全后即可开始，课程或格式要求可在首次请求时一并说明。
-
-将克隆下来的仓库中的 [`skills/eaue-lite`](skills/eaue-lite) 文件夹完整复制到项目的 `.agents/skills/` 中，再在 Codex 中调用。
-
-```text
-$eaue-lite 主题：城市公共图书馆，字数：1200 字
-```
-
-### 引用核验与限制
-
-两个版本的工作流程都会核对来源的书目信息，并将正文论断和引语与原文相应位置比对。导出 Word 后，也会检查正文的引用编号与脚注是否对应。核验范围取决于能否检索和访问原文，用户提供的资料也会在可读范围内纳入核验。对于缺少证据支撑的表述，流程会缩小其范围或将其删除，并在文档中注明仍待核实的事项和核验限制。无法创建 Word 原生脚注时，改用文末注。无法导出 Word 时，提供可复制的简体中文全文。
-
-### 学术诚信
-
-使用前，请确认所属机构和课程对 AI 使用的规定。提交前，请阅读原始资料，自行核对论断、引语和脚注，并对分析和结论负责。请勿将 AI 生成的文字作为自己独立撰写的内容提交。需要披露时，请说明在起草、润色等环节使用 AI 的范围。
 
 <a name="model-writing-comparison"></a>
 
@@ -192,8 +140,6 @@ xychart-beta horizontal
 ### スコアの更新
 
 [スクリプトのモデル一覧](scripts/update-writing-comparison.mjs)を編集し、リポジトリのルートで以下のコマンドを実行すると、グラフと表が更新されます。
-
-调整分数或增删模型时，编辑[脚本里的模型列表](scripts/update-writing-comparison.mjs)，再在仓库根目录运行以下命令。图表和表格会一起更新。
 
 ```sh
 node scripts/update-writing-comparison.mjs
