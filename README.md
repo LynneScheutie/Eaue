@@ -19,3 +19,5 @@ git clone https://github.com/LynneScheutie/eaue.git .agents/skills/eaue
 ```text
 $eaue 主题：城市公共图书馆，字数：1800 字
 ```
+
+如果有指定课程、写作重点或引注格式，可以一并说明。没有特别要求时，在询问后回复「按默认」即可。
