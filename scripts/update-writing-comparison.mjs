@@ -4,6 +4,17 @@ const baselineName = 'GPT-6 Astra';
 const mainlandMultiplier = 0.75;
 const snapshotDate = '2026-12-03';
 
+const configurationLabels = {
+  low: '低',
+  medium: '中',
+  high: '高',
+  max: '最大',
+  'max effort': '最大',
+  'low thinking': '推論量：低',
+  'high thinking': '推論量：高',
+  'thinking on': '推論モード：オン',
+};
+
 // ToneBench rows list model, configuration, score, and whether the mainland multiplier applies.
 const models = [
   ['GPT-6 Astra', 'max', 80.85, false],
@@ -53,9 +64,22 @@ const chart = [
   '---',
   'config:',
   '  theme: base',
+  '  fontFamily: "system-ui, sans-serif"',
   '  xyChart:',
-  '    width: 820',
-  `    height: ${100 + 25 * rows.length}`,
+  '    width: 880',
+  `    height: ${110 + 31 * rows.length}`,
+  '    titlePadding: 15',
+  '    xAxis:',
+  '      labelPadding: 11',
+  '      showTick: false',
+  '      showAxisLine: false',
+  '    yAxis:',
+  '      labelPadding: 9',
+  '      showAxisLine: false',
+  '  themeCSS: |',
+  '    .chart-title, .plot, .left-axis, .top-axis { transform-box: view-box; transform-origin: center; transform: scale(0.93); }',
+  '    .background { rx: 16px; }',
+  '    .plot rect { rx: 5px; }',
   '  themeVariables:',
   '    xyChart:',
   '      backgroundColor: "#101511"',
@@ -70,18 +94,18 @@ const chart = [
   '      plotColorPalette: "#39d678"',
   '---',
   'xychart-beta horizontal',
-  `  title ${JSON.stringify(`Writing index · ${baselineName} = 100`)}`,
+  `  title ${JSON.stringify(`調整後指数（${baselineName} = 100）`)}`,
   `  x-axis [${labels.join(', ')}]`,
-  `  y-axis "Adjusted index" 0 --> ${axisMaximum}`,
+  `  y-axis 0 --> ${axisMaximum}`,
   `  bar [${barValues.join(', ')}]`,
   '```',
 ];
 
 const table = [
-  '| Model | Tested configuration | Writing Score | Normalized | Multiplier | Adjusted index |',
+  '| モデル | 測定時の設定 | 原スコア | 換算指数 | 補正係数 | 調整後指数 |',
   '| --- | --- | ---: | ---: | ---: | ---: |',
   ...rows.map(({ name, configuration, rawScore, normalized, multiplier, index }) =>
-    `| ${name} | ${configuration} | ${rawScore.toFixed(2)} | ${normalized.toFixed(1)} | ${multiplier.toFixed(2)} | **${index.toFixed(1)}** |`),
+    `| ${name} | ${configurationLabels[configuration] ?? configuration} | ${rawScore.toFixed(2)} | ${normalized.toFixed(1)} | ${multiplier.toFixed(2)} | **${index.toFixed(1)}** |`),
 ];
 
 const readmePath = new URL('../README.md', import.meta.url);
@@ -94,8 +118,8 @@ if (startIndex === -1 || endIndex <= startIndex) {
   throw new Error('Could not find the writing comparison section in README.md.');
 }
 
-const reference = `ToneBench snapshot ${snapshotDate}. The index is the Writing Score divided by ${baseline[2].toFixed(2)}, multiplied by 100 and then by the listed multiplier.`;
-const comparison = [reference, '', ...chart, '', ...table].join('\n');
+const reference = `${snapshotDate} 時点のデータを使用しています。原スコアを基準値の ${baseline[2].toFixed(2)} で割り、100 を掛けて換算指数を求めます。これに表の補正係数を掛けた値が調整後指数です。`;
+const comparison = [...chart, '', '<br>', '', '### スコア明細', '', reference, '', ...table].join('\n');
 const updatedReadme = `${readme.slice(0, startIndex + start.length)}\n\n${comparison}\n\n${readme.slice(endIndex)}`;
 if (updatedReadme !== readme) {
   writeFileSync(readmePath, updatedReadme);

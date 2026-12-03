@@ -1,6 +1,6 @@
 # EAUE
 
-[日本語](#概要) · [简体中文](#简体中文) · [Model scores](#model-writing-comparison)
+[日本語](#概要) · [简体中文](#简体中文) · [モデル比較](#モデル別の文章スコア)
 
 ## 概要
 
@@ -14,7 +14,7 @@ EAUE を使う環境として、まず **Codex** または **Claude Code** を�
 
 Claude Code で使う場合は、リポジトリをプロジェクトの `.claude/skills/eaue` にクローンし、`/eaue` にテーマと目標字数を添えて実行します。
 
-[モデル比較表](#model-writing-comparison)
+[モデル比較表](#モデル別の文章スコア)
 
 ### インストール
 
@@ -66,7 +66,7 @@ EAUE 是一个面向大学课程论文的 Codex 技能，可自动起草简体�
 
 使用 Claude Code 时，将仓库克隆到项目的 `.claude/skills/eaue`，输入 `/eaue` 并附上主题和目标字数。
 
-[查看模型对比表](#model-writing-comparison)
+[查看模型对比表](#モデル別の文章スコア)
 
 ### 安装
 
@@ -106,29 +106,34 @@ $eaue-lite 主题：城市公共图书馆，字数：1200 字
 
 使用前，请确认所属机构和课程对 AI 使用的规定。提交前，请阅读原始资料，自行核对论断、引语和脚注，并对分析和结论负责。请勿将 AI 生成的文字作为自己独立撰写的内容提交。需要披露时，请说明在起草、润色等环节使用 AI 的范围。
 
-## Model writing comparison
+<a name="model-writing-comparison"></a>
 
-Writing Score comes from ToneBench's English video-script benchmark. Each model uses its highest Writing Elo configuration in the snapshot. The multiplier reflects the maintainer's own usage experience. [ToneBench leaderboard](https://benchmark.towardsai.com/) · [Methodology](https://benchmark.towardsai.com/methodology.html)
+## モデル別の文章スコア
 
-スコアの更新は、[モデル一覧を含むスクリプト](scripts/update-writing-comparison.mjs)を編集してから、リポジトリのルートで以下のコマンドを実行します。
-
-调整分数或增删模型时，编辑[脚本里的模型列表](scripts/update-writing-comparison.mjs)，再在仓库根目录运行以下命令。图表和表格会一起更新。
-
-```sh
-node scripts/update-writing-comparison.mjs
-```
+原スコアは、英語の動画台本を評価する ToneBench の Writing Score です。各モデルは Writing Elo が最も高かった設定を掲載しています。補正係数には、メンテナー自身の使用感を反映しています。[ToneBench ランキング](https://benchmark.towardsai.com/) · [評価方法](https://benchmark.towardsai.com/methodology.html)
 
 <!-- writing-comparison:start -->
-
-ToneBench snapshot 2026-12-03. The index is the Writing Score divided by 80.85, multiplied by 100 and then by the listed multiplier.
 
 ```mermaid
 ---
 config:
   theme: base
+  fontFamily: "system-ui, sans-serif"
   xyChart:
-    width: 820
-    height: 700
+    width: 880
+    height: 854
+    titlePadding: 15
+    xAxis:
+      labelPadding: 11
+      showTick: false
+      showAxisLine: false
+    yAxis:
+      labelPadding: 9
+      showAxisLine: false
+  themeCSS: |
+    .chart-title, .plot, .left-axis, .top-axis { transform-box: view-box; transform-origin: center; transform: scale(0.93); }
+    .background { rx: 16px; }
+    .plot rect { rx: 5px; }
   themeVariables:
     xyChart:
       backgroundColor: "#101511"
@@ -143,37 +148,53 @@ config:
       plotColorPalette: "#39d678"
 ---
 xychart-beta horizontal
-  title "Writing index · GPT-6 Astra = 100"
+  title "調整後指数（GPT-6 Astra = 100）"
   x-axis ["Claude Fable 5.2 · 104.9", "Claude Opus 5.5 · 104.3", "Claude Sonnet 5.5 · 103.7", "GPT-6.2 Sol · 103.3", "GPT-6.2 Astra · 103.0", "GPT-6 Sol · 102.2", "GPT-5.6 Sol · 102.1", "GPT-6.1 Terra · 101.3", "Claude Haiku 5.5 · 101.1", "GPT-6.1 Sol · 100.5", "GPT-6 Astra · 100.0", "Gemini 4 Hydrogen · 99.8", "GPT-6 Luna · 98.9", "Gemini 4 Carbon · 98.8", "Gemini 4 Neon · 98.7", "Mistral Large 4 · 98.6", "Muse Wonder · 97.0", "Gemini 4 Argon · 95.3", "Grok 4.7 · 94.6", "Kimi K3.1 Pro · 76.8", "Qwen4 Max · 76.6", "DeepSeek V4.1 Flash · 74.9", "GLM-5.3 · 74.5", "DeepSeek V4 Pro 0813 · 73.9"]
-  y-axis "Adjusted index" 0 --> 110
+  y-axis 0 --> 110
   bar [104.9, 104.3, 103.7, 103.3, 103.0, 102.2, 102.1, 101.3, 101.1, 100.5, 100.0, 99.8, 98.9, 98.8, 98.7, 98.6, 97.0, 95.3, 94.6, 76.8, 76.6, 74.9, 74.5, 73.9]
 ```
 
-| Model | Tested configuration | Writing Score | Normalized | Multiplier | Adjusted index |
+<br>
+
+### スコア明細
+
+2026-12-03 時点のデータを使用しています。原スコアを基準値の 80.85 で割り、100 を掛けて換算指数を求めます。これに表の補正係数を掛けた値が調整後指数です。
+
+| モデル | 測定時の設定 | 原スコア | 換算指数 | 補正係数 | 調整後指数 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Claude Fable 5.2 | max effort | 84.78 | 104.9 | 1.00 | **104.9** |
-| Claude Opus 5.5 | max effort | 84.34 | 104.3 | 1.00 | **104.3** |
-| Claude Sonnet 5.5 | max effort | 83.82 | 103.7 | 1.00 | **103.7** |
-| GPT-6.2 Sol | low | 83.51 | 103.3 | 1.00 | **103.3** |
-| GPT-6.2 Astra | medium | 83.24 | 103.0 | 1.00 | **103.0** |
-| GPT-6 Sol | max | 82.63 | 102.2 | 1.00 | **102.2** |
-| GPT-5.6 Sol | low | 82.54 | 102.1 | 1.00 | **102.1** |
-| GPT-6.1 Terra | high | 81.92 | 101.3 | 1.00 | **101.3** |
-| Claude Haiku 5.5 | max effort | 81.71 | 101.1 | 1.00 | **101.1** |
-| GPT-6.1 Sol | low | 81.27 | 100.5 | 1.00 | **100.5** |
-| GPT-6 Astra | max | 80.85 | 100.0 | 1.00 | **100.0** |
-| Gemini 4 Hydrogen | high thinking | 80.71 | 99.8 | 1.00 | **99.8** |
-| GPT-6 Luna | high | 79.93 | 98.9 | 1.00 | **98.9** |
-| Gemini 4 Carbon | high thinking | 79.91 | 98.8 | 1.00 | **98.8** |
-| Gemini 4 Neon | low thinking | 79.81 | 98.7 | 1.00 | **98.7** |
-| Mistral Large 4 | high | 79.68 | 98.6 | 1.00 | **98.6** |
-| Muse Wonder | max | 78.39 | 97.0 | 1.00 | **97.0** |
-| Gemini 4 Argon | high thinking | 77.05 | 95.3 | 1.00 | **95.3** |
-| Grok 4.7 | high | 76.49 | 94.6 | 1.00 | **94.6** |
-| Kimi K3.1 Pro | max | 82.74 | 102.3 | 0.75 | **76.8** |
-| Qwen4 Max | thinking on | 82.60 | 102.2 | 0.75 | **76.6** |
-| DeepSeek V4.1 Flash | max | 80.77 | 99.9 | 0.75 | **74.9** |
-| GLM-5.3 | max | 80.36 | 99.4 | 0.75 | **74.5** |
-| DeepSeek V4 Pro 0813 | max | 79.65 | 98.5 | 0.75 | **73.9** |
+| Claude Fable 5.2 | 最大 | 84.78 | 104.9 | 1.00 | **104.9** |
+| Claude Opus 5.5 | 最大 | 84.34 | 104.3 | 1.00 | **104.3** |
+| Claude Sonnet 5.5 | 最大 | 83.82 | 103.7 | 1.00 | **103.7** |
+| GPT-6.2 Sol | 低 | 83.51 | 103.3 | 1.00 | **103.3** |
+| GPT-6.2 Astra | 中 | 83.24 | 103.0 | 1.00 | **103.0** |
+| GPT-6 Sol | 最大 | 82.63 | 102.2 | 1.00 | **102.2** |
+| GPT-5.6 Sol | 低 | 82.54 | 102.1 | 1.00 | **102.1** |
+| GPT-6.1 Terra | 高 | 81.92 | 101.3 | 1.00 | **101.3** |
+| Claude Haiku 5.5 | 最大 | 81.71 | 101.1 | 1.00 | **101.1** |
+| GPT-6.1 Sol | 低 | 81.27 | 100.5 | 1.00 | **100.5** |
+| GPT-6 Astra | 最大 | 80.85 | 100.0 | 1.00 | **100.0** |
+| Gemini 4 Hydrogen | 推論量：高 | 80.71 | 99.8 | 1.00 | **99.8** |
+| GPT-6 Luna | 高 | 79.93 | 98.9 | 1.00 | **98.9** |
+| Gemini 4 Carbon | 推論量：高 | 79.91 | 98.8 | 1.00 | **98.8** |
+| Gemini 4 Neon | 推論量：低 | 79.81 | 98.7 | 1.00 | **98.7** |
+| Mistral Large 4 | 高 | 79.68 | 98.6 | 1.00 | **98.6** |
+| Muse Wonder | 最大 | 78.39 | 97.0 | 1.00 | **97.0** |
+| Gemini 4 Argon | 推論量：高 | 77.05 | 95.3 | 1.00 | **95.3** |
+| Grok 4.7 | 高 | 76.49 | 94.6 | 1.00 | **94.6** |
+| Kimi K3.1 Pro | 最大 | 82.74 | 102.3 | 0.75 | **76.8** |
+| Qwen4 Max | 推論モード：オン | 82.60 | 102.2 | 0.75 | **76.6** |
+| DeepSeek V4.1 Flash | 最大 | 80.77 | 99.9 | 0.75 | **74.9** |
+| GLM-5.3 | 最大 | 80.36 | 99.4 | 0.75 | **74.5** |
+| DeepSeek V4 Pro 0813 | 最大 | 79.65 | 98.5 | 0.75 | **73.9** |
 
 <!-- writing-comparison:end -->
+
+### スコアの更新
+
+[スクリプトのモデル一覧](scripts/update-writing-comparison.mjs)を編集し、リポジトリのルートで以下のコマンドを実行すると、グラフと表が更新されます。
+
+调整分数或增删模型时，编辑[脚本里的模型列表](scripts/update-writing-comparison.mjs)，再在仓库根目录运行以下命令。图表和表格会一起更新。
+
+```sh
+node scripts/update-writing-comparison.mjs
+```
