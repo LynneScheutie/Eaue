@@ -3,7 +3,7 @@
 Node.js 22で動作確認済み。フォルダを `.agents/skills/eaue` に置くか、次のコマンドで導入します。
 
 ```sh
-git clone https://github.com/LynneScheutie/eaue-research.git .agents/skills/eaue
+git clone https://github.com/LynneScheutie/eaue-episteme.git .agents/skills/eaue
 ```
 
 依頼例　`$eaue 学術引文の検証方法、1800字`
