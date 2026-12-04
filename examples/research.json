@@ -1,0 +1,199 @@
+{
+  "title": "学术引文的两步核验",
+  "abstract": "一条数字引文要同时证明两件事：来源确实存在且可定位，正文那句话也确实出自该来源。本文把核验拆成两步，先用两家独立站点的书目记录确认来源身份，再打开原文核对具体页节与陈述范围。以 FAIR 原则一文为例，展示书目核对只能证明出处，无法替代对原文的阅读。两步都留有可回查的链接、日期和定位，读者才能复核结论；任何一步缺失，引文都只能算待核材料。核验时记录实际打开的版本，并指出出典支持的具体范围。即使题名和作者完全一致，也要区分摘要所述结论与正文所列条件，以免在转述时扩大发现的适用范围。",
+  "keywords": [
+    "引文核验",
+    "来源定位",
+    "书目记录",
+    "学术规范"
+  ],
+  "research_question": "一条数字引文怎样同时证明来源可定位，并让正文论断可复核？",
+  "thesis": "出版记录用于核对出处身份。正文的关键陈述还需要可定位的原文证据。",
+  "thesis_claims": [
+    "C4"
+  ],
+  "state": "review",
+  "sources": [
+    {
+      "id": "S1",
+      "authors": "Crossref",
+      "title": "REST API",
+      "venue": "Crossref Documentation",
+      "published": "2020年4月8日更新",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "access": "fulltext",
+      "accessed_on": "2026-12-03",
+      "checks": [
+        {
+          "provider": "Crossref Documentation",
+          "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+          "date": "2026-12-03",
+          "title": "REST API",
+          "author": "Crossref",
+          "year": "2020"
+        }
+      ],
+      "kind": "web",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "id": "S2",
+      "authors": "Mark D. Wilkinson et al.",
+      "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "venue": "Scientific Data",
+      "published": "2016",
+      "doi": "10.1038/sdata.2016.18",
+      "url": "https://www.nature.com/articles/sdata201618.pdf",
+      "access": "fulltext",
+      "accessed_on": "2026-12-03",
+      "checks": [
+        {
+          "provider": "Crossref",
+          "url": "https://api.crossref.org/works/10.1038/sdata.2016.18",
+          "date": "2026-12-03",
+          "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+          "author": "Wilkinson",
+          "year": "2016",
+          "doi": "10.1038/sdata.2016.18"
+        },
+        {
+          "provider": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26978244/",
+          "date": "2026-12-03",
+          "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+          "author": "Wilkinson",
+          "year": "2016",
+          "doi": "10.1038/sdata.2016.18"
+        }
+      ],
+      "volume": "3",
+      "first_page": "160018",
+      "kind": "journal",
+      "language": "en",
+      "work": "original"
+    }
+  ],
+  "search_log": [
+    {
+      "database": "Crossref",
+      "query": "10.1038/sdata.2016.18",
+      "date": "2026-12-03",
+      "result": "核对 DOI、题名、第一作者和出版年份。",
+      "url": "https://api.crossref.org/works/10.1038/sdata.2016.18"
+    },
+    {
+      "database": "PubMed",
+      "query": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "date": "2026-12-03",
+      "result": "独立比对书目记录，确认文献标识。",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26978244/"
+    },
+    {
+      "database": "Scientific Data",
+      "query": "sdata201618.pdf — Box 2，F1、A1.2 与 A2",
+      "date": "2026-12-03",
+      "result": "对照出版 PDF 的可发现性与可获取性条款。",
+      "url": "https://www.nature.com/articles/sdata201618.pdf"
+    },
+    {
+      "database": "Crossref Documentation",
+      "query": "REST API — Endpoints /works/{doi}",
+      "date": "2026-12-03",
+      "result": "确认接口的返回范围为对应 DOI 的元数据记录。",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "一、核对文献身份",
+      "paragraphs": [
+        [
+          "引文复核可以从一个具体的问题入手。读者手中的记录究竟指向哪篇作品？",
+          {
+            "id": "C1",
+            "type": "fact",
+            "label": "DOI 可查询对应书目记录",
+            "text": "Crossref 的 REST API 能按 DOI 返回一条登记作品的元数据记录。",
+            "evidence": [
+              {
+                "source": "S1",
+                "relation": "support",
+                "locator": "Endpoints 表，/works/{doi} 一行",
+                "reading": "文档把这个端点定义为单个 Crossref DOI 的元数据记录。"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C2",
+            "type": "fact",
+            "label": "两处记录可交叉核对",
+            "text": "以 FAIR 原则论文为例，Crossref 与 PubMed 记录都指向 Wilkinson 等人发表于 2016 年的同一篇文章。",
+            "evidence": [
+              {
+                "source": "S2",
+                "relation": "support",
+                "locator": "出版 PDF 首页",
+                "reading": "出版物题名、首位作者、年份与两个站点的 DOI 记录一致。",
+                "verification_note": "与书目核对记录比对"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "二、定位原文与访问边界",
+      "paragraphs": [
+        [
+          {
+            "id": "C3",
+            "type": "fact",
+            "label": "可获取性允许授权条件",
+            "text": "FAIR 原则在可获取性条款中允许必要的身份认证和授权，并单列原始数据不可用时仍应保留元数据可访问性的要求。",
+            "evidence": [
+              {
+                "source": "S2",
+                "relation": "support",
+                "locator": "Box 2，A1.2 和 A2",
+                "reading": "原文分别规定必要时可设置认证和授权，以及数据不再可用时元数据仍可访问。"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "heading": "三、把核验结果带回正文",
+      "paragraphs": [
+        [
+          {
+            "id": "C4",
+            "type": "inference",
+            "label": "按两步完成引文复核",
+            "text": "因此，可先交叉核对文献身份，再到原文确认具体措辞、适用条件与定位。遇到材料访问限制，应限定相应论断的可核验范围。",
+            "premises": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "evidence": [
+              {
+                "source": "S2",
+                "relation": "qualify",
+                "locator": "Box 2，A1.2",
+                "reading": "认证与授权条件会影响读者是否能打开被引材料，需要在记录中交代。"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "这是用于验证导出和引文追踪的示例短稿。研究范围仅包含一个文献实例和 Crossref 的公开接口文档。",
+    "未发现可核实的外部反证。本文用可获取性的条件说明论点的适用范围。"
+  ]
+}
