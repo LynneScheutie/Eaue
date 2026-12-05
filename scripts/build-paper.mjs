@@ -8,18 +8,25 @@ import { DEFAULT_FONT, LATIN_FONT, renderDocx } from "./render-docx.mjs";
 import { renderMap } from "./render-map.mjs";
 import { verifySourceIdentities } from "./verify-sources.mjs";
 
+export function submissionFilename(paper) {
+  const title = paper.title.replace(/[\\/:*?"<>|]/gu, "_").trim();
+  if (!title) throw new Error("文章题目不能为空，无法生成提交版文件名");
+  return `${title}.docx`;
+}
+
 async function run() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
       "east-asian-font": { type: "string", default: DEFAULT_FONT },
       "layout-verified": { type: "boolean", default: false },
+      "no-mindmap": { type: "boolean", default: false },
       offline: { type: "boolean", default: false },
       "doi-cache": { type: "string" },
     },
   });
   if (positionals.length !== 2) {
-    throw new Error("使い方：node scripts/build-paper.mjs research.json 出力先 [--east-asian-font NAME] [--layout-verified] [--offline] [--doi-cache PATH]");
+    throw new Error("使い方：node scripts/build-paper.mjs research.json 出力先 [--east-asian-font NAME] [--layout-verified] [--no-mindmap] [--offline] [--doi-cache PATH]");
   }
   const [input, target] = positionals;
   const output = resolve(target);
@@ -39,7 +46,7 @@ async function run() {
     }),
     renderDocx(published, eastAsia),
     renderDocx(published, eastAsia, { submission: true }),
-    renderMap(published),
+    values["no-mindmap"] ? null : renderMap(published),
   ]);
   const [researchText, submissionText] = await Promise.all([readGeneratedText(word), readGeneratedText(submission)]);
   for (const text of [researchText, submissionText]) {
@@ -67,13 +74,13 @@ async function run() {
   const staging = mkdtempSync(join(parent, ".eaue-"));
   try {
     writeFileSync(join(staging, "论文.docx"), word, { flag: "wx" });
-    writeFileSync(join(staging, "论文（提交版）.docx"), submission, { flag: "wx" });
-    writeFileSync(join(staging, "论文思维导图.html"), map, { encoding: "utf8", flag: "wx" });
+    writeFileSync(join(staging, submissionFilename(paper)), submission, { flag: "wx" });
+    if (map !== null) writeFileSync(join(staging, "论文思维导图.html"), map, { encoding: "utf8", flag: "wx" });
     writeFileSync(join(staging, "paper.json"), snapshot, { flag: "wx" });
     writeFileSync(join(staging, "build-manifest.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
     const saved = JSON.parse(readFileSync(join(staging, "build-manifest.json"), "utf8"));
-    if (saved.paper_sha256 !== sha256(readFileSync(join(staging, "paper.json"))) || !matchesOutput(staging, saved) ||
-        sha256(map) !== sha256(readFileSync(join(staging, "论文思维导图.html")))) {
+    if (saved.paper_sha256 !== sha256(readFileSync(join(staging, "paper.json"))) || !matchesOutput(staging, saved, paper) ||
+        (map !== null && sha256(map) !== sha256(readFileSync(join(staging, "论文思维导图.html"))))) {
       throw new Error("保存後の成果物が構築内容と一致しません");
     }
     if (existsSync(output)) throw new Error(`出力先がすでに存在します：${output}`);

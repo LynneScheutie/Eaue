@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { readPaper } from "./evidence.mjs";
-import { matchesOutput, SCRIPT_VERSION, scriptHash, sha256 } from "./paper-snapshot.mjs";
+import { matchesOutput, SCRIPT_VERSION, scriptHash, sha256, submissionFilename } from "./paper-snapshot.mjs";
 
 // Align unchanged paragraphs first, so one insertion does not shift every later comparison.
 function reportDifferences(expected, actual, label) {
@@ -77,7 +77,7 @@ async function run() {
     console.warn(`警告：当前脚本与构建时版本或指纹不同（构建时 ${manifest.script_version}，当前 ${SCRIPT_VERSION}）。`);
   }
   const paper = readPaper(JSON.parse(input.toString("utf8")), { publicSnapshot: true, legacySnapshot: manifest.schema_version < 5, warn: () => {} });
-  if (!full && sameRenderer && matchesOutput(output, manifest)) {
+  if (!full && sameRenderer && matchesOutput(output, manifest, paper)) {
     console.log("paper.json、两版 Word 与构建时的文件和文本指纹均一致。");
     return;
   }
@@ -85,7 +85,7 @@ async function run() {
   await checkWord(output, paper, manifest.fonts.east_asian, manifest.word_text_sha256, "论文.docx", { legacy });
   if (manifest.schema_version >= 2) {
     await checkWord(output, paper, manifest.fonts.east_asian,
-      manifest.submission_word_text_sha256, "论文（提交版）.docx", { submission: true, legacy, includeResearchDetails: manifest.schema_version < 4 });
+      manifest.submission_word_text_sha256, submissionFilename(paper), { submission: true, legacy, includeResearchDetails: manifest.schema_version < 4 });
   }
 }
 

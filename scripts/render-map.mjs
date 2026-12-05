@@ -47,7 +47,7 @@ function citation(item) {
     <div class="citation-title"><span class="relation ${relation}">${RELATION[relation]}</span>
       <a href="#${source.id}">${source.id} ${escape(source.title)}</a></div>
     <p class="locator">${legalHtml(source, locator)}</p>
-    ${item.verification_note ? '<p class="detail">核对记录：' + escape(item.verification_note) + '</p>' : ""}<p>${escape(reading)}</p>
+    ${item.verification_note ? "<p class=\"detail\">核对记录：" + escape(item.verification_note) + "</p>" : ""}${reading ? "<p>" + escape(reading) + "</p>" : ""}
     <p class="detail">${ACCESS[source.access]} · 核验 ${escape(source.checkedOn)} ${external(url || source.url, "原文")}</p>
   </li>`;
 }

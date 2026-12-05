@@ -1,34 +1,48 @@
-# research.json
+# research.json（编译产物）
 
-[入力例](../examples/research.json) · [引注](legal-citation.md)
+这个文件由 `compile` 从 `paper.tex`、`sources.md`、`audit.md` 生成，**不手写、不手改**。写作格式见 [paper.tex](paper-tex.md)，来源与核验格式见 [台账](ledger.md)。
 
-## 論文
-
-必須は title, abstract, keywords[], research_question, thesis, thesis_claims[], state, sections[], sources[], search_log[], limitations[]。完成稿 final は命題を支えるC番号が必要。審査稿 review は具体的な限界を記す。任意項目は subtitle, author（自稿のみ）, target_words（本文の漢字各1字、連続英数字1語）。
-
-各章に heading, paragraphs[]。段落は接続文と論点の配列（句読点込み）。
-
-```json
-[{"id":"C1","type":"fact","text":"…","evidence":[{"source":"S1","relation":"support","locator":"第32页","reading":"…"}]}]
+```sh
+node scripts/compile.mjs 任务目录
 ```
 
-- 事実・数値は fact、直接引用は quote。support 必須、quote は全文必須。推論 inference は premises[] に循環しない前提C番号を記す。label は任意。
-- 本文順にC1から脚注と同番、初出順にS1から採番。relation は support / qualify / counter。同じ出典・関係の箇所は統合。locator は提出用の位置、reading は裏付け内容。任意の url は該当箇所、verification_note はスキャン頁等の作業メモ。
-- counter がなければ limitations に「未发现可核实的外部反证」と反例の根拠を記す。任意の counterexample は situation, grounds[]（C番号）, weakened_premise, revision。
+## 用途
 
-## 出典
+- 抽样与润色：`workflow.mjs sample`、`stage.mjs prose`、`stage.mjs apply` 可直接读 `.tex`，不必先编译。
+- 导出：`build-paper.mjs` 和 `workflow.mjs export` 读 `research.json`。
+- 版面核验：`check-drift.mjs` 读交付目录里的 `paper.json` 快照。
 
-id, kind, work, language, authors, title, venue（出版社・誌名・文号等）, published（使用版の西暦年または日付）, access（fulltext / abstract / metadata）, accessed_on（YYYY-MM-DD）を記す。metadata は索引専用。版次は edition、報告期間や改正時点は version。citation は自動生成。旧入力は原典で新項目を補い、手入力の citation を削る。
+## 结构
 
-- 公開資料は url または doi。checks[] は実際に開いた原典・公式目録の provider, url, date, title, author（筆頭者の姓または機関）, year（4桁文字列）。DOI 付きは独立二機関で照合し各記録に doi を付す。訳本は引注規則の追加項目必須。
-- 提供ファイルは local_file（入力基準のパス、非公開）、file_sha256、local_reference（公開識別名）。機密パスは公開欄に書かない。
-- 報道は全文URLと news に channel（official_site / official_account）, publisher, official_url（公式サイト上の身元確認先）を記す。[報道の裏付け](literature-search.md#報道と公式発表の扱い)必須。
-- search_log[] は database, query, date, result と任意の url。手元資料のみなら空配列可。
+必填字段 `title, abstract, keywords[], research_question, thesis, thesis_claims[], state, sections[], sources[], search_log[], limitations[]`。完成稿 `final` 的命题需要 C 号支撑；审阅稿 `review` 要记具体限界。可选 `subtitle, author（仅自稿）, target_words, format`。
 
-## 出力
+`sections[]` 每章含 `heading, paragraphs[]`；段落是散文与论点的混合数组，散文为字符串，论点为：
 
-Word二版は表題16、著者14、本文・要旨・見出し12、脚注・文献10.5pt。format で statusLabel（final は null で非表示可）, abstractLabel, keywordLabel, keywordSeparator, limitationsHeading を設定する。提出版は内部番号・作業メモ・リンク機能を除き、書誌・位置・DOIを残す。研究版は照合リンクと字数付き。
+```json
+{"id":"C1","type":"fact","text":"…","evidence":[{"source":"S1","relation":"support","locator":"第32页"}]}
+```
 
-- --east-asian-font でフォント指定。--layout-verified は同一条件で両版全頁を確認後に限る。未確認時は記録版・HTML・公開JSONに注記する。
-- DOI 登録情報はオンライン照合し --doi-cache 指定先または入力隣の .eaue-cache.json を更新。通信不能時だけキャッシュ再照合可。不一致は停止。--offline でも書誌・照合記録・ファイルハッシュを検証する。
-- 再検査は node scripts/check-drift.mjs 出力先。指紋が変わった場合と --full 指定時は再構築し段落・脚注を比較する。
+- `fact` 用于事实与数值，`quote` 用于直接引文（须 fulltext），`inference` 用 `premises[]` 记前提 C 号。
+- 本文顺次编号：C1 起按出现顺序，S1 起按首次引用顺序。`compile` 已按位置重排，台账写最终编号。
+- `relation` 取 support / qualify / counter。同一出处的多个定位合并。
+- 没有 `counter` 时 `limitations` 须写明「未发现可核实的外部反证」。
+
+## 输出设置
+
+Word 两版为表题 16、著者 14、正文与摘要标题 12、脚注文献 10.5pt。`format` 可设 `statusLabel`（final 时设为 null 可隐藏）、`abstractLabel`、`keywordLabel`、`keywordSeparator`、`limitationsHeading`。
+
+两版的差别：
+
+| 项目 | 研究版 | 提交版 |
+|---|---|---|
+| 参考文献编号 | `[S1]` 内部编号 | `【1】` 起连续编号 |
+| 页下脚注 | 带 C 号、证据关系及完整引注 | 使用原生连续脚注，每次写全出处与定位，转述加“参见” |
+| 研究局限 | 保留 | 不写 |
+| 字数行 | 有 | 无 |
+| 核对链接与作业备忘 | 有 | 无 |
+
+提出版去掉内部编号、作业备忘和链接，保留书志、位置与 DOI。
+
+- `--east-asian-font` 指定字体。`--layout-verified` 仅在同一条件下核过两版全页后使用，否则在记录版、HTML 和公开 JSON 加注记。
+- DOI 登记信息联网核对，更新 `--doi-cache` 指定位置或输入旁的 `.eaue-cache.json`。仅在无法联网时用缓存复查；不一致即停止。`--offline` 仍校验书志、核对记录与文件哈希。
+- 复查用 `node scripts/check-drift.mjs 输出目录`。指纹变化或指定 `--full` 时重建并比对段落与脚注。

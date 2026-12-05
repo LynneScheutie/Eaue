@@ -22,11 +22,17 @@ export function unregisteredNumbers(value) {
 }
 const NON_SIMPLIFIED = /[ぁ-んァ-ヶ國際臺灣體論證學與為實開發關應權後見說讀寫頁號點廣產業務庫資據價數設計擇備讓獲過還這個們時會將進對從長總綜網絡風險範圍機術經濟處測試運轉錄歷獨參標題綱檔獻獎審閱約優續層費額幣競爭減壓擴擋規劃準舉劑評斷譯義簡驅級編礎滿確貢協調護觀則維聯並斂隨強視異廠區積熱損嚴緊覈驗醫療龍門馬東魚鳥師線連萬億誰聽難現選問頭親舊單質]/u;
 const NO_EXTERNAL_COUNTER = /(?:未(?:能)?(?:发现|找到|取得|核实)|没有|缺少|缺乏|无)[^。！？\n]{0,24}外部反证/u;
+const CONCLUSION_HEADING = /(?:结语|结论|总结)/u;
+
+export function expectedSectionCount(targetWords) {
+  if (!Number.isSafeInteger(targetWords) || targetWords < 1000) return null;
+  return Math.max(4, Math.min(10, Math.ceil(targetWords / 1000)));
+}
 
 export const RELATION = { support: "支持", qualify: "限定", counter: "反向证据" };
 export const ACCESS = { fulltext: "正文或原件", abstract: "摘要", metadata: "仅书目" };
 export const CLAIM_TYPE = { fact: "文献事实", quote: "直接引文", inference: "作者推论" };
-export const NEWS_CHANNEL = { official_site: "机构官网", official_account: "机构官方账号" };
+export const NEWS_CHANNEL = { official_site: "机构官网", official_account: "机构官方账号", public_account: "实名公开账号" };
 
 const socialSites = [
   "x.com", "twitter.com", "facebook.com", "instagram.com", "threads.net", "threads.com",
@@ -184,15 +190,19 @@ function readNews(raw, url, access, path) {
   if (channel === "official_site" && (isSocialLink(url) || !sameSite(website(url), website(officialUrl)))) {
     fail(path, "の記事 URL が発信機関の公式サイトと一致しません");
   }
-  if (channel === "official_account" && sameSite(website(url), website(officialUrl))) {
+  if (channel !== "official_site" && sameSite(website(url), website(officialUrl))) {
     fail(path, "には投稿の URL とアカウントを案内する機関公式サイトの URL が必要です");
   }
-  return { channel, publisher, officialUrl };
+  const identity = channel === "public_account"
+    ? specific(text(record.identity, path + ".identity"), path + ".identity")
+    : undefined;
+  if (channel === "public_account" && !isSocialLink(url)) fail(path, "须登记可打开的公开社交媒体原帖");
+  return { channel, publisher, officialUrl, identity };
 }
 
 function checkSocialLink(link, sourceUrl, news, path) {
-  if (isSocialLink(link) && (news?.channel !== "official_account" || withoutFragment(link) !== withoutFragment(sourceUrl))) {
-    fail(path, "の投稿は機関の公式アカウントと確認した個別の出典として登録してください");
+  if (isSocialLink(link) && (!["official_account", "public_account"].includes(news?.channel) || withoutFragment(link) !== withoutFragment(sourceUrl))) {
+    fail(path, "の投稿はを確認済みの公式・実名公開アカウントの出典として登録してください");
   }
 }
 
@@ -324,7 +334,9 @@ function readClaim(raw, path, sources, footnote, legacy) {
       relation: choice(row.relation, RELATION, `${at}.relation`),
       locator: source.kind ? specific(text(row.locator, at + ".locator"), at + ".locator") : text(row.locator, at + ".locator"),
       ...(row.verification_note != null && { verification_note: text(row.verification_note, at + ".verification_note") }),
-      reading: simplified(row.reading, `${at}.reading`),
+      // reading is an optional memo shown only in the mind map; the footnote renders locator.
+      reading: typeof row.reading === "string" && row.reading.trim()
+        ? simplified(row.reading, `${at}.reading`) : "",
       url,
     };
   });
@@ -459,6 +471,18 @@ export function readPaper(input, { publicSnapshot = false, legacySnapshot = fals
   });
   if (targetWords !== null && Math.abs(bodyCount - targetWords) / targetWords > 0.03) {
     fail("target_words", `の許容差は ±3% です。本文 ${bodyCount} 字、目標 ${targetWords} 字です`);
+  }
+  const expectedSections = expectedSectionCount(targetWords);
+  if (expectedSections !== null) {
+    if (sections.length !== expectedSections) {
+      fail("sections", `目标 ${targetWords} 字应有 ${expectedSections} 个正文部分（含结语/结论），实际为 ${sections.length} 个`);
+    }
+    const conclusionIndexes = sections
+      .map(({ heading }, index) => CONCLUSION_HEADING.test(heading) ? index : -1)
+      .filter((index) => index >= 0);
+    if (conclusionIndexes.length !== 1 || conclusionIndexes[0] !== sections.length - 1) {
+      fail("sections", "结语或结论必须且只能位于 sections 的最后一项，之后不得追加正文部分");
+    }
   }
   verifyPremises(claims);
   const citedSources = new Set();

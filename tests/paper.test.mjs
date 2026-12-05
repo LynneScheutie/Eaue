@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readDocxText } from "../scripts/docx-text.mjs";
-import { readPaper, unregisteredNumbers } from "../scripts/evidence.mjs";
-import { LAYOUT_NOTICE, sha256 } from "../scripts/paper-snapshot.mjs";
+import { expectedSectionCount, readPaper, unregisteredNumbers } from "../scripts/evidence.mjs";
+import { LAYOUT_NOTICE, sha256, submissionFilename } from "../scripts/paper-snapshot.mjs";
 import { verifySourceIdentities } from "../scripts/verify-sources.mjs";
 import { OOXMLZip } from "../vendor/docx.mjs";
 
@@ -34,6 +34,22 @@ function build(input, output, ...args) {
   assert.equal(result.status, 0, result.stderr);
 }
 
+test("section count follows target words", () => {
+  assert.equal(expectedSectionCount(999), null);
+  assert.equal(expectedSectionCount(1000), 4);
+  assert.equal(expectedSectionCount(8000), 8);
+  assert.equal(expectedSectionCount(12000), 10);
+});
+
+test("section order rejects content after the conclusion", () => {
+  const data = readJson(casePath);
+  const last = data.sections.length - 1;
+  [data.sections[last].heading, data.sections[last - 1].heading] = [
+    data.sections[last - 1].heading, data.sections[last].heading,
+  ];
+  assert.throws(() => readPaper(data), /结语或结论必须且只能位于 sections 的最后一项/u);
+});
+
 test("case fixture retains the paper and its source locators", () => {
   const paper = readPaper(readJson(casePath));
   assert.equal(paper.abstract.match(/\p{Unified_Ideograph}/gu).length, 232);
@@ -57,7 +73,7 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   const second = join(base, "second");
   build(casePath, out);
   build(casePath, second);
-  const submissionName = "论文（提交版）.docx";
+  const submissionName = submissionFilename(readJson(join(out, "paper.json")));
   assert.deepEqual(readdirSync(out).sort(), ["build-manifest.json", "paper.json", "论文.docx", submissionName, "论文思维导图.html"].sort());
 
   const manifest = readJson(join(out, "build-manifest.json"));
@@ -120,9 +136,16 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   const submissionXml = await submissionZip.file("word/document.xml").async("string");
   const bodyEnd = paragraphs.indexOf("参考文献");
   assert.deepEqual(submission.paragraphs.slice(0, bodyEnd), paragraphs.slice(0, bodyEnd));
-  assert.ok(submission.paragraphs.includes(record.limitations.find((limit) => limit !== LAYOUT_NOTICE)));
+  // The submission version carries neither the research limitations nor the word count.
+  assert.ok(!submission.paragraphs.includes(record.format.limitationsHeading));
+  for (const limit of record.limitations) assert.ok(!submission.paragraphs.includes(limit), limit);
   assert.ok(!submission.paragraphs.includes(LAYOUT_NOTICE));
   assert.ok(!submission.paragraphs.some((p) => p.startsWith("正文 8113 字") || /^\[S\d+\]/u.test(p)));
+  // Bibliography labels belong to the bibliography, and each source note is self-contained.
+  const submissionRefs = submission.paragraphs.slice(submission.paragraphs.indexOf("参考文献") + 1);
+  assert.deepEqual(submissionRefs.map((p) => p.match(/^【(\d+)】/u)?.[1]),
+    Array.from({ length: 19 }, (_, i) => String(i + 1)));
+  assert.equal(submission.paragraphs.at(-1), submissionRefs.at(-1));
   assert.deepEqual(Object.keys(submission.footnotes).map(Number), expectedIds);
   assert.deepEqual([...submissionXml.matchAll(/<w:footnoteReference w:id="(\d+)"\/>/gu)].map((hit) => Number(hit[1])), expectedIds);
   assert.match(submissionXml, /<w:footnotePr><w:pos w:val="pageBottom"\/><\/w:footnotePr>/u);
@@ -137,7 +160,7 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   }
   assert.equal(submission.footnotes[4][0].trim(), "参见本文脚注 1、2、3、8。");
   for (const [id, lines] of Object.entries(submission.footnotes)) {
-    assert.doesNotMatch(lines.join(""), /\[[CS]\d+\]|查看出处/u, id);
+    assert.doesNotMatch(lines.join(""), /\[[CS]\d+\]|【\d+】|查看出处/u, id);
   }
   for (const claim of readPaper(record, { publicSnapshot: true }).claims.values()) {
     const submittedNote = submission.footnotes[claim.footnote].join(" ");
@@ -401,7 +424,8 @@ test("translated edition, co-translators and every pinpoint survive both DOCX fi
   writeFileSync(input, JSON.stringify(translatedFixture()));
   build(input, out);
   const expected = "[英]甲·乙：《测试书名》（第2版），丙一、丁二译，测试出版社2020年版";
-  for (const name of ["论文.docx", "论文（提交版）.docx"]) {
+  const translated = translatedFixture();
+  for (const name of ["论文.docx", submissionFilename(translated)]) {
     const { paragraphs, footnotes } = await readDocxText(readFileSync(join(out, name)));
     assert.ok(paragraphs.some((p) => p.includes(expected + "。")));
     const note = footnotes[1].join("");
@@ -477,7 +501,7 @@ test("a saved footnote edit triggers the full comparison, including escaped char
   build(input, out);
   const full = cli("check-drift.mjs", "--full", out);
   assert.equal(full.status, 0, full.stderr);
-  const path = join(out, "论文（提交版）.docx");
+  const path = join(out, submissionFilename(data));
   const zip = await OOXMLZip.loadAsync(readFileSync(path));
   const xml = await zip.file("word/footnotes.xml").async("string");
   zip.file("word/footnotes.xml", xml.replace("第3段", "第8段"));

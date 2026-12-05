@@ -56,7 +56,7 @@ function submissionSourceRuns(source, { locator, includeResearchDetails = false 
     ? source.citation.slice(0, -versionSuffix.length)
     : source.citation;
   const details = [citation.replace(/[。.]$/u, ""), source.doi && `DOI ${source.doi}`,
-    !source.url && source.localReference].filter(Boolean).join("，");
+    !source.url && source.localReference, locator].filter(Boolean).join("，");
   return [new TextRun(/[。.!?！？][”’]?$/u.test(details) ? details : `${details}。`)];
 }
 
@@ -66,12 +66,11 @@ function submissionNote(claim, claims, includeResearchDetails) {
     const numbers = claim.premises.map((id) => claims.get(id).footnote).join("、");
     children.push(new TextRun(`参见本文脚注 ${numbers}。`));
   }
-  const cited = new Set();
-  for (const { source, locator } of claim.evidence) {
-    if (!source.kind && !includeResearchDetails && cited.has(source.id)) continue;
-    if (!includeResearchDetails && cited.size) children.push(new TextRun(" "));
-    cited.add(source.id);
-    if (source.kind && claim.type !== "quote") children.push(new TextRun("参见"));
+  for (const [index, { source, locator }] of claim.evidence.entries()) {
+    if (!includeResearchDetails && index > 0) children.push(new TextRun(" "));
+    if (source.kind && claim.type !== "quote") {
+      children.push(new TextRun(source.language === "zh" ? "参见" : "参见 "));
+    }
     children.push(...submissionSourceRuns(source, { locator, includeResearchDetails }));
   }
   return { children: [new Paragraph({ style: "FootnoteText", children })] };
@@ -112,7 +111,8 @@ function front(label, value, size) {
 export function renderDocx(paper, eastAsia, { submission = false, legacy = false, includeResearchDetails = false } = {}) {
   const { abstractLabel, keywordLabel, keywordSeparator, limitationsHeading } = paper.format;
   const statusLabel = submission ? (paper.state === "review" ? "论文审阅稿" : null) : paper.format.statusLabel;
-  const limitations = submission ? paper.limitations.filter((limit) => limit !== LAYOUT_NOTICE) : paper.limitations;
+  // The submission version carries no research limitations; they belong to the research version.
+  const limitations = submission ? [] : paper.limitations;
   const font = { ascii: LATIN_FONT, hAnsi: LATIN_FONT, eastAsia };
   const target = paper.targetWords === null ? "" : `；目标 ${paper.targetWords} 字`;
   const count = `正文 ${paper.bodyCount} 字（不含标题与参考文献${target}）`;
@@ -145,21 +145,19 @@ export function renderDocx(paper, eastAsia, { submission = false, legacy = false
     }));
     for (const content of section.paragraphs) children.push(paragraph(content));
   }
-  const cited = new Set();
-  for (const claim of paper.claims.values()) {
-    for (const entry of claim.evidence) cited.add(entry.source.id);
-  }
-  if (cited.size) {
+  // Bibliography numbering is independent of the continuous Word footnote numbers.
+  const ordered = [...new Set([...paper.claims.values()].flatMap((claim) =>
+    claim.evidence.map((entry) => entry.source.id)))]
+    .sort((left, right) => Number(left.slice(1)) - Number(right.slice(1)));
+  const bibliography = new Map(ordered.map((id, index) => [id, index + 1]));
+  if (ordered.length) {
     children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, text: "参考文献" }));
-    const ordered = [...cited].sort((left, right) => Number(left.slice(1)) - Number(right.slice(1)));
-    const bibliographyRuns = submission
-      ? (source) => submissionSourceRuns(source, { includeResearchDetails })
-      : sourceRuns;
     for (const id of ordered) {
-      children.push(new Paragraph({
-        style: legacy ? undefined : "EaueBibliography",
-        children: bibliographyRuns(paper.sources.get(id)),
-      }));
+      const source = paper.sources.get(id);
+      const runs = submission
+        ? [new TextRun(`【${bibliography.get(id)}】`), ...submissionSourceRuns(source, { includeResearchDetails })]
+        : sourceRuns(source);
+      children.push(new Paragraph({ style: legacy ? undefined : "EaueBibliography", children: runs }));
     }
   }
   if (limitations.length) {

@@ -6,6 +6,12 @@ const skillFile = (path) => new URL(`../${path}`, import.meta.url);
 export const SCRIPT_VERSION = JSON.parse(readFileSync(skillFile("package.json"), "utf8")).version;
 export const LAYOUT_NOTICE = "未逐页核对版面。";
 
+export function submissionFilename(paper) {
+  const title = paper.title.replace(/[\\/:*?"<>|]/gu, "_").trim();
+  if (!title) throw new Error("文章题目不能为空，无法生成提交版文件名");
+  return `${title}.docx`;
+}
+
 export function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
 }
@@ -18,10 +24,10 @@ export function outputFingerprint(manifest, word, submission) {
   ]));
 }
 
-export function matchesOutput(dir, manifest) {
+export function matchesOutput(dir, manifest, paper = null) {
   return manifest.schema_version === 5 && Boolean(manifest.output_sha256) &&
     manifest.output_sha256 === outputFingerprint(manifest,
-      readFileSync(join(dir, "论文.docx")), readFileSync(join(dir, "论文（提交版）.docx")));
+      readFileSync(join(dir, "论文.docx")), readFileSync(join(dir, submissionFilename(paper ?? { title: manifest.title }))));
 }
 
 export function scriptHash() {
@@ -45,7 +51,7 @@ function sourceSnapshot(source) {
     local_reference: source.localReference || undefined, file_sha256: source.fileHash || undefined,
     checks: source.checks.map(({ doi, year, ...check }) => ({ ...check, doi: doi || undefined, year: year || undefined })),
     news: source.news && {
-      channel: source.news.channel, publisher: source.news.publisher, official_url: source.news.officialUrl,
+      channel: source.news.channel, publisher: source.news.publisher, official_url: source.news.officialUrl, identity: source.news.identity,
     },
   };
 }
