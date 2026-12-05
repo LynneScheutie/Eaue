@@ -1,0 +1,1218 @@
+{
+  "title": "生存先于道德，但何以为生存？",
+  "subtitle": "从中国人工智能发展谈国际竞争中的生存本位现实主义",
+  "abstract": "当先进算力成为国家竞争资源，什么损失足以让生存优先？本文以2017—2025年的中国人工智能发展为例，对读产业规划、出口管制原文、企业申报与模型报告，考察外部限制如何经由投入依赖影响公共功能。DeepSeek展示了研发团队在既有硬件条件下调整技术路线的能力，长期供给与服务恢复仍需独立证据。本文主张，生存优先适用于核心功能将跌破最低水平的情形，应以国家自主行动、社会基本服务和个人免受严重伤害为尺度。如果供给、维护和替代同时受阻，短期集中资源可以优先，但须保留基本保护、记录与复核。长期韧性来自可验证的替代路径、持续学习和有限的跨国合作。",
+  "keywords": [
+    "生存本位现实主义",
+    "中国人工智能",
+    "出口管制",
+    "技术依赖",
+    "人类安全"
+  ],
+  "research_question": "在2017—2025年的中国人工智能竞争中，外部技术限制何时会使核心功能面临生存风险，国家可以优先保护何种能力？",
+  "thesis": "生存优先适用于核心功能可预见地跌破最低运行水平的情形。应保护国家自主行动、社会基本服务、个人免受严重伤害，并保全替代和纠错能力。可信的紧急状态可以容许短期集中资源，条件是保持基本保护、记录责任并按可验证的恢复条件复核。",
+  "thesis_claims": [
+    "C8",
+    "C18",
+    "C23",
+    "C27",
+    "C29",
+    "C31"
+  ],
+  "state": "final",
+  "target_words": 8000,
+  "format": {
+    "statusLabel": null,
+    "abstractLabel": "摘要　",
+    "keywordSeparator": "、",
+    "limitationsHeading": "研究局限",
+    "keywordLabel": "关键词　"
+  },
+  "sections": [
+    {
+      "heading": "一、问题的提出",
+      "paragraphs": [
+        [
+          "如果失去一代先进芯片就意味着失去生存，那么能否证明少买芯片的一方将无法维持基本社会功能？如果仍能训练出有竞争力的模型，这是否又意味着原先担心的依赖已经消失？围绕中国人工智能发展的争论，问题往往在这两个判断之间摆动。前一个判断容易把技术落后直接提升为存亡危机，后一个判断容易把一次成功研制当成长期供给的保证。题目所说的“生存先于道德”承认危急时刻的取舍具有顺序。真正困难的是，国家凭什么判断危急已经到来，以及保全一种能力的代价最后由谁承担。"
+        ],
+        [
+          {
+            "id": "C1",
+            "type": "fact",
+            "text": "2017年中国国务院已把人工智能界定为新的国际竞争焦点，同时把产业升级、民生、国防和治理纳入同一份发展规划。",
+            "evidence": [
+              {
+                "source": "S1",
+                "relation": "support",
+                "locator": "《规划》一、二（一）至（三）",
+                "reading": "形势和需求部分提出国际竞争并列出芯片等差距，战略目标涵盖产业、民生与国家安全，基本原则同时强调市场与开放。"
+              }
+            ],
+            "label": "中国规划先于这轮管制"
+          },
+          {
+            "id": "C2",
+            "type": "fact",
+            "text": "2022年美国商务部工业与安全局对部分先进计算芯片、相关计算机产品、半导体制造物项和特定最终用途增设出口管制。",
+            "evidence": [
+              {
+                "source": "S2",
+                "relation": "support",
+                "locator": "87 FR 62186–62188，概要与第一节",
+                "reading": "规则概要交代先进计算集成电路、相关计算机商品、制造物项以及超级计算机和半导体最终用途的管制。",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=1"
+              }
+            ],
+            "label": "美国2022年规则涉及多类投入与用途"
+          },
+          {
+            "id": "C3",
+            "type": "fact",
+            "text": "2024年底，DeepSeek团队发表技术报告，称其用英伟达H800完成了DeepSeek-V3的正式训练。",
+            "evidence": [
+              {
+                "source": "S3",
+                "relation": "support",
+                "locator": "第1节、表1及第3.1节",
+                "reading": "作者列出正式训练的H800计算时长，并在计算集群段明确使用英伟达H800。",
+                "url": "https://arxiv.org/html/2412.19437v1#S1"
+              }
+            ],
+            "label": "V3正式训练使用H800"
+          },
+          "三个节点提出了同一个识别难题。把它们排成时间线很容易，逐一辨认其含义却需要区分政策目标、投入约束与企业产出。中国的产业战略早于这轮美国管制，企业在限制存在时取得成果，也只说明这项研发在其实际获得的条件下能够完成。"
+        ],
+        [
+          {
+            "id": "C4",
+            "type": "inference",
+            "text": "本文主张，生存优先应适用于核心功能可预见地跌破最低运行水平的情形。人工智能领域值得优先保护的是在外部冲击下维持这些功能、找到替代方案并纠正错误的能力。",
+            "premises": [
+              "C1",
+              "C2",
+              "C3",
+              "C8"
+            ],
+            "label": "生存优先以核心功能为尺度"
+          },
+          "这里的核心功能包括共同体免于外部强制的行动能力，以及社会在基本医疗、公共管理等领域连续提供服务的能力。研发、维修、人才培养和知识交流关乎这些功能能否再生产。个人的生活安全既是衡量国家行动的尺度，也会被技术政策反过来影响。"
+        ],
+        [
+          "本文以2017—2025年为观察期。选择2017年是因为国务院在该年发布全国性规划，止于2025年是为了把后续应用政策和模型报告纳入同一研究窗口。以中美为主线，借荷兰的设备许可说明第三国节点的作用，再以跨国安全声明检验竞争是否容许合作。本文采用政策原文与技术报告的对读来识别机制，讨论的是公开材料足以支持的判断层级。以下所称的“生存本位现实主义”是本文提出的分析框架，用来解释何时应把生存置于其他目标之前，以及这种优先顺序由哪些条件约束。"
+        ]
+      ]
+    },
+    {
+      "heading": "二、生存的主体与优先顺序",
+      "paragraphs": [
+        [
+          {
+            "id": "C5",
+            "type": "fact",
+            "text": "霍布斯在《利维坦》中把建立共同权力与个人免于相互威胁联系起来，并在论主权者职责时将人民的安全理解为包括通过合法劳动获得的生活条件。",
+            "evidence": [
+              {
+                "source": "S4",
+                "relation": "support",
+                "locator": "第十七章首段、第三十章首段",
+                "reading": "第十七章以保存人与改善生活说明建立共同权力的目的，第三十章开头把主权者所促成的人民安全扩展到合法劳动可以取得的生活条件。"
+              }
+            ],
+            "label": "霍布斯把安全连到人民的生活"
+          },
+          "这为讨论提供了两个起点。首先，公共权力能够集中资源，因而可以保护分散的个人无力独自保障的条件。其次，权力采取行动的理由来自它所保护的生活。领土与秩序有重要的工具价值。若某项安全政策能够延长一个机构的存续，却让普通人越来越难获得基本服务，政策便需要另行证明其收益。共同体能否生存，还要看形成共同体的生活关系能否维系。"
+        ],
+        [
+          {
+            "id": "C6",
+            "type": "fact",
+            "text": "沃尔兹把国家存续视为实现其他目标的前提，并把生存动机用作国际政治结构理论的出发点。",
+            "evidence": [
+              {
+                "source": "S5",
+                "relation": "support",
+                "locator": "ch. 5, pp. 91–92",
+                "reading": "沃尔兹把生存作为国家追求其他目标的必要前提，也承认具体国家的目标可以高度不同。",
+                "url": "https://pages.ucsd.edu/~bslantchev/courses/ps240/03%20Anarchy%2C%20Hierarchy%2C%20and%20Sovereignty/Waltz%20-%20Theory%20of%20International%20Politics%20%28Ch%205-8%29.pdf#page=8",
+                "verification_note": "扫描第8–9页"
+              }
+            ],
+            "label": "国家生存是结构理论的起点"
+          },
+          "在缺少一个能够普遍保证各国安全的上级权威时，国家不能把最坏情形下的安全完全交给他国的善意。这使得冗余、可信的替代路线和跨期准备具有价值。但是，从结构压力推知国家会考虑自助，仍不足以判断应选哪项工具。同样面对供给风险，一国可以储备、分散采购、开发代用品，或者降低完成一个公共任务所需的计算量。结构解释这些选择为何上议程，具体优先顺序则取决于哪项措施能在窗口期内奏效。"
+        ],
+        [
+          {
+            "id": "C7",
+            "type": "fact",
+            "text": "联合国开发计划署《1994年人类发展报告》把人类安全落实到免受长期威胁和日常生活突发中断，并讨论经济、健康与个人等方面的安全。",
+            "evidence": [
+              {
+                "source": "S6",
+                "relation": "support",
+                "locator": "第2章第22–25页",
+                "reading": "报告以长期威胁和日常生活突发中断两方面界定人类安全，并讨论经济、健康、个人等类别。"
+              }
+            ],
+            "label": "人类安全涵盖日常功能"
+          },
+          "据此，本文在国家层面追问自主决策和组织公共行动的能力，在社会层面追问基本服务及学习和修复能力，在个人层面考察生命、基本生计及可行的救济。三者在良好情况下彼此加强。若政府以保护国家为由让依赖公共服务的人承担较大风险，就需要比较三者的受益和负担。相反，若维持基本制度直接保障了众多个体免于严重伤害，国家行动的优先性便有更具体的理由。"
+        ],
+        [
+          {
+            "id": "C8",
+            "type": "inference",
+            "text": "生存优先是一项针对严重且时限明确的功能中断的判断。要主张这种优先地位，应说明保护对象、正常和最低运行水平、预期中断的持续时间，以及替代方案能否及时到位。",
+            "premises": [
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "label": "将存亡判断落到功能、时限和替代方案"
+          },
+          "例如，同一项算力供应变化可能让某家公司的新模型推迟，也可能使一项没有人工后备的公共服务发生长时间停摆。两者有不同的受影响群体、损害强度和恢复条件。把公司亏损、产业落后和人民遭受严重生活损害一同称为“生存”，会使政策从轻重缓急的比较变成谁更擅长提出紧急诉求的竞争。"
+        ],
+        [
+          "“先于”也需要区分时机与授权。在可信且迫近的危险中，有些关于便利、效率或分配的日常权衡可以延后。若维持生命本身依赖正确信息、最低限度的信任和有效救济，保护这些条件就要与应急并行。要求简要记录决策依据、让紧急措施依条件终止，往往允许政府先行动，再以可查的证据证明措施仍有必要。生存的事实判断由此产生公共后果，而选择谁获得优先保护的责任仍由作出决定的人承担。"
+        ]
+      ]
+    },
+    {
+      "heading": "三、从安全困境到算力依赖",
+      "paragraphs": [
+        [
+          {
+            "id": "C9",
+            "type": "fact",
+            "text": "杰维斯指出，一国旨在提升自身安全的行动可能降低他国的安全感。安全困境的强弱随攻防条件和攻防行为能否区分而变化。",
+            "evidence": [
+              {
+                "source": "S7",
+                "relation": "support",
+                "locator": "169, 186–187, 211",
+                "reading": "作者分析自助措施的跨国安全外部性，并以攻防优势和行为能否区分组合出合作面临的不同条件。"
+              }
+            ],
+            "label": "安全困境随攻防条件而变化"
+          },
+          "人工智能基础设施难以用设备名称一刀切地识别用途。通用算力、先进模型和研究人才都能用于多种任务，供应方即使把特定措施解释为针对军事用途，需求方也会估计其对民用研发、人才留用和长期投资的影响。需求方宣布推进自主能力时，供应方又可能将此理解为未来竞争压力的证据。双方有各自的威胁判断，政策互动仍可能放大原有的不确定性。"
+        ],
+        [
+          {
+            "id": "C10",
+            "type": "fact",
+            "text": "法雷尔和纽曼的武器化相互依赖研究表明，全球网络的枢纽分布可能不对称。对关键节点有管辖或影响力且具备执行能力的国家，可以借这些节点限制其他行为体的接入。",
+            "evidence": [
+              {
+                "source": "S8",
+                "relation": "support",
+                "locator": "44–45, 55–56",
+                "reading": "作者提出限制接入的机制，指出网络中心度必须与管辖或影响力及国内执行制度结合。"
+              }
+            ],
+            "label": "可管辖的网络枢纽可以限制接入"
+          },
+          "解释力来自一系列可验证的环节。要知道谁能决定提供哪类设备或服务，哪一环有资格供货的替代者，以及替代所需时间。如果两国都参与同一产业，它们的相互依赖仍可能高度不对称。总贸易额无法告诉我们一个具体投入突然缺失时怎样恢复。对人工智能来说，模型权重、训练芯片、制造设备和软件环境也有各自的替代周期。"
+        ],
+        [
+          {
+            "id": "C11",
+            "type": "inference",
+            "text": "把安全困境与网络依赖结合起来，可以提出一条检验路径。限制通过某个可控节点改变投入的可得性，投入短缺经由特定生产环节影响服务，而服务跌破最低运行水平才构成生存风险。",
+            "premises": [
+              "C8",
+              "C9",
+              "C10"
+            ],
+            "label": "投入受限须经功能中断才触及生存"
+          },
+          "第一步应查明规则范围与供给反应，第二步应查明库存、迁移和替代，第三步才估计威胁涉及谁以及持续多久。链条可以在任何一环断开。被管制的投入如果能够被其他硬件或不同研发路线及时替代，或者最终用途本就容许较低配置，竞争劣势可以维持在产业问题层面。反过来，一项看起来商业价值不大的部件，也可能因为更换周期很长而对一项公共功能格外重要。"
+        ],
+        [
+          "这条路径把短期缓冲和长期学习放在一起比较。库存能够延后中断，如果无法维修或补充，时间只会推迟同一次危机。增加国内产能可以缩短部分供货周期，但若新体系依然共用难以替代的零件或工具，供应统计上的多元化就掩盖了故障来源相同的事实。应用方能否迁移数据、保留人工流程，和供给方能否增产一样值得检验。以模型排行判断能否生存，相当于从链条末端挑选一个可见成绩，然后略去其中最重要的中断和恢复条件。"
+        ],
+        [
+          "判断依赖程度还要防止把替代品按产地简单相加。设有两家名义上独立的服务商，若二者的设备来自同一制造节点，并共用一套无法迁移的驱动或维护体系，则二者很难为同一次供给冲击相互备份。再设有一个能够持续运转的低配置方案，其性能不足以承担研究机构的全部任务，却能在一定时间内保证关键服务，那么这项方案的价值应通过保留了哪些功能来计算。对生产者和公共采购者使用同一个先进程度的指标，会把这种备用价值遗漏掉。数字化程度较低有时带来效率损失，有时也意味着中断时仍有另一套办事流程。"
+        ],
+        [
+          "框架也使竞争目标可以被反驳。如果在切断某项投入后，基本公共功能仍能在可容忍时间内恢复，受损的可能是经济效率、前沿研究速度或国际市场份额。相反，即使原有排名多年未变，如果维护工作依赖一个无法安排替换的外部节点，稳定也可能只是暂时的。判断应随更长周期的采购、维修和部署证据更新，政策制定者既要解释何时介入，也要说明什么证据会使其撤回干预。"
+        ]
+      ]
+    },
+    {
+      "heading": "四、从中国的产业布局到外部设备管制",
+      "paragraphs": [
+        [
+          "2017年规划的时间顺序很重要。",
+          {
+            "id": "C12",
+            "type": "fact",
+            "text": "其政策文本已经承认原创成果、关键设备、高端芯片和基础软件方面的差距，同时要求市场主体发挥作用并开展国际研发合作。",
+            "evidence": [
+              {
+                "source": "S1",
+                "relation": "support",
+                "locator": "《规划》一末段、二（二）",
+                "reading": "原文自述原创成果、设备、芯片和软件等差距，列举市场主导与开源开放的原则。"
+              }
+            ],
+            "label": "中国原有产业目标包括补短板及开放合作"
+          },
+          "这给“管制迫使中国发展人工智能”的单线解释造成困难。管制可以加重某些投入的稀缺性，并推动参与者重新排序。较早的规划显示，即使没有后来这轮规则，中国也有追求产业升级和技术能力的理由。政策目标之间可以相互支持，也会争夺同一批人才、预算和时间。"
+        ],
+        [
+          {
+            "id": "C13",
+            "type": "fact",
+            "text": "中国2023年施行的《生成式人工智能服务管理暂行办法》把面向境内公众提供的服务纳入适用范围，并就防止歧视、训练数据处理和投诉举报机制作出规定。",
+            "evidence": [
+              {
+                "source": "S9",
+                "relation": "support",
+                "locator": "第2、4、7、15条",
+                "reading": "第2条规定公众服务适用范围，第4和第7条涵盖反歧视和训练数据义务，第15条规定投诉举报机制。"
+              }
+            ],
+            "label": "生成式人工智能服务同时承担多项义务"
+          },
+          "同一政策工具可能带来不同方向的后果。对公众服务设定数据和内容义务，可以在提供者与用户之间分配责任。处于持续变化的产品领域，范围清晰的要求有助于预估合规成本，边界含混的要求则可能使较小的参与者承担更高的判断成本。具体后果取决于执行、反馈和调整。本条文只能证明制度作出了怎样的安排。谁实际获得救济，仍需看案件记录和执行数据。"
+        ],
+        [
+          {
+            "id": "C14",
+            "type": "fact",
+            "text": "2025年国务院“人工智能+”行动意见把政策范围延伸到科技、产业、消费、民生、治理和全球合作，并同时部署基础支撑能力与安全能力。",
+            "evidence": [
+              {
+                "source": "S10",
+                "relation": "support",
+                "locator": "二、三，尤其第（四）、（六）至（十四）项",
+                "reading": "文件列出六类重点行动，并以模型、数据、算力和安全能力等作为支撑。"
+              }
+            ],
+            "label": "人工智能+回应应用、投入和安全"
+          },
+          "从文件可以看出，政策议程既包含模型及其投入，也包含应用能否普及。训练一个前沿模型能够提供部分技术选择，但在基层机构部署和维持服务需要合适的预算、人才、数据质量和责任制度。政策写明目标有助于判断决策者准备保护哪些功能。判断它是否实现，需另有运行、覆盖和受益群体的资料。"
+        ],
+        [
+          {
+            "id": "C15",
+            "type": "fact",
+            "text": "与2022年的管制相比，美国2023年针对先进计算和超级计算的修订调整了受控芯片的技术判据，并引入性能密度门槛。",
+            "evidence": [
+              {
+                "source": "S11",
+                "relation": "support",
+                "locator": "88 FR 73458（概要）、73474（3A090判据）",
+                "reading": "第3A090项新增性能密度判据，与处理性能指标共同用于划分受控范围。",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=17"
+              }
+            ],
+            "label": "美国2023年修订纳入性能密度"
+          },
+          {
+            "id": "C16",
+            "type": "fact",
+            "text": "荷兰2023年的部长规章也规定，对其附件所列的先进半导体制造设备实施出口许可。",
+            "evidence": [
+              {
+                "source": "S12",
+                "relation": "support",
+                "locator": "第1、2、6条及附件",
+                "reading": "第2条设定先进半导体制造设备的出口许可，第1条和附件确定物项范围，第6条确定生效日期。"
+              }
+            ],
+            "label": "荷兰许可覆盖列名制造设备"
+          },
+          "两份规定涉及不同对象。芯片规则约束部分成品及相关用途的获取，设备许可影响制造投入。规则文本可以帮助定位哪些环节受到管辖，实际获批、供货、库存、安全边际以及由此造成的研发延误均需独立记录。将许可要求直接等同于所有交易停止，会夸大直接证据能够推出的结论。"
+        ],
+        [
+          {
+            "id": "C17",
+            "type": "fact",
+            "text": "经合组织对半导体价值链的研究发现，关键投入存在地域集中，不同经济体在若干环节有分工，部分贸易依赖随时间加深。",
+            "evidence": [
+              {
+                "source": "S13",
+                "relation": "support",
+                "locator": "第7–8页，执行摘要和导言",
+                "reading": "报告将若干投入集中、分工及部分贸易依赖上升视为供应韧性的相关因素。",
+                "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf#page=7"
+              }
+            ],
+            "label": "半导体投入存在地域集中"
+          },
+          {
+            "id": "C18",
+            "type": "inference",
+            "text": "因而，同一供应风险可能要求在芯片、设备和研发软件上采取不同回应。衡量自主能力应看关键节点失灵后能否恢复功能，并计算替代发生的时间和代价。",
+            "premises": [
+              "C10",
+              "C11",
+              "C15",
+              "C16",
+              "C17",
+              "C19"
+            ],
+            "label": "按断供后的恢复能力衡量自主"
+          },
+          "假如更换芯片只需要有限的软件适配，采购多元化就可能提供较好保障。假如替换设备需要长时间验证和配套，短期可用的缓冲与长期研发应分别核算。被重新安排的资金与人员也有机会成本，过早统一路线会让其他潜在替代技术失去试错机会。这个判断可以解释为何政策既要针对集中依赖，又应保留竞争与开放的渠道。"
+        ],
+        [
+          {
+            "id": "C19",
+            "type": "fact",
+            "text": "英伟达在截至2025年4月27日的季度报告中披露，4月美国政府通知公司向中国出口H20需获许可，公司为与H20有关的超额库存及采购义务确认了45亿美元费用。",
+            "evidence": [
+              {
+                "source": "S14",
+                "relation": "support",
+                "locator": "第I部分第2项，Management’s Discussion and Analysis，Revenue段",
+                "reading": "公司披露4月9日获知出口许可要求，并把45亿美元费用归于H20超额库存和采购义务。"
+              },
+              {
+                "source": "S15",
+                "relation": "qualify",
+                "locator": "第I部分第2项，Management’s Discussion and Analysis，Export Controls段",
+                "reading": "公司称当年8月已获得可向部分中国客户发货的许可，截至该报告当时尚无这类发货。"
+              }
+            ],
+            "label": "H20许可变化出现供应商侧成本"
+          },
+          "这个供应商侧的记录补上了法规和技术报告之间的一层。许可变化可以在市场端产生可观察的成本。账面费用仍不能换算成中国某个研发组织减少了多少算力，也不能推定H800项目的实际供货，因为涉及的产品、时间和会计口径各异。在评估冲击时，需要把供给方成本、中国客户取得替代品的速度，以及最终服务的变化分别观察。规则只有通过这些环节传导，才会成为本文意义上的生存风险。"
+        ]
+      ]
+    },
+    {
+      "heading": "五、DeepSeek的能力边界与竞争解释",
+      "paragraphs": [
+        [
+          {
+            "id": "C20",
+            "type": "fact",
+            "text": "DeepSeek-V3报告把表1的官方正式训练量列为278.8万H800 GPU小时，按每GPU小时2美元估算为557.6万美元。报告说明，这项核算排除了此前的研究和消融实验。",
+            "evidence": [
+              {
+                "source": "S3",
+                "relation": "support",
+                "locator": "第1节、表1及表后成本口径",
+                "reading": "正式训练分为预训练、上下文扩展和后训练，合计278.8万H800 GPU小时。美元金额为按假设租金计算，排除既往研究和消融。",
+                "url": "https://arxiv.org/html/2412.19437v1#S1"
+              }
+            ],
+            "label": "557.6万美元是V3正式训练的估算"
+          },
+          "换算中的单价是报告假设，GPU小时也只是选定阶段的资源用量。该数字可以回答特定训练周期消耗了多少计算时间，无法直接回答整个研发生态花费多少，或复制同样能力需要多少固定投入。即使能买到同类硬件，数据制作、失败尝试和训练后服务的预算仍需另行核算。以这笔估算作为全成本去比较其他公司的预算，会把范围完全不同的账目放在一起。"
+        ],
+        [
+          {
+            "id": "C21",
+            "type": "fact",
+            "text": "DeepSeek-V3技术报告列出稀疏专家模型、低精度训练和计算通信调度等设计。后续发表的DeepSeek-R1论文进一步报告了在V3基础模型上采用强化学习等方法改善可验证任务上的推理表现，并公开了较小的蒸馏模型。",
+            "evidence": [
+              {
+                "source": "S3",
+                "relation": "support",
+                "locator": "第2.1.2、3.2.1、3.3节",
+                "reading": "报告说明稀疏专家架构、计算通信重叠和FP8混合精度训练各自发挥的作用。",
+                "url": "https://arxiv.org/html/2412.19437v1#S3"
+              },
+              {
+                "source": "S16",
+                "relation": "support",
+                "locator": "Results、DeepSeek-R1、Distillation三节",
+                "reading": "原文说明以V3-Base为起点，以强化学习等方法提升若干可验证任务成绩，另公开小型蒸馏模型。"
+              }
+            ],
+            "label": "架构、训练和蒸馏提供不同适应途径"
+          },
+          "从这组材料可以区分两条途径。第一条是在一组可得的设备上改变训练方法，提高同一投入能够支持的研发产出。第二条是把部分模型能力转移到更小的模型中，扩大可以尝试部署的组织范围。蒸馏得到的模型仍需要任务验证，基础模型开发也有自身的硬件和数据条件。两条途径增加了可供选择的方案，它们对具体行业的价值要由实际工作负载决定。"
+        ],
+        [
+          {
+            "id": "C22",
+            "type": "fact",
+            "text": "斯坦福大学《2025人工智能指数报告》按研究人员所属机构所在地归类，记录2024年美国和中国分别产出40个和15个入选的代表性模型。报告也指出，部分公开测试上的中美模型差距较上一年收窄。",
+            "evidence": [
+              {
+                "source": "S17",
+                "relation": "support",
+                "locator": "第1章图1.3.1及脚注16；报告发布页重点发现第4项",
+                "reading": "按研究人员所属机构所在地归类，2024年入选样本中美国40个、中国15个。以MMLU和HumanEval等测试为例，报告指出较上一期的表现差距收窄。 发布页可由来源索引进入。",
+                "url": "https://hai.stanford.edu/assets/files/hai_ai_index_report_2025.pdf#page=47",
+                "verification_note": "PDF第47页"
+              }
+            ],
+            "label": "代表性模型数量与测试差距各有口径"
+          },
+          "代表性模型由特定数据集遴选，其数量和某一测试的表现衡量不同维度。即使入选数量相差明显，个别系统也能在若干题型上接近。对使用者而言，准确率还需与任务失败的后果、算力成本和运行可靠性合看。拿单项测试替代产业实力，用模型数替代关键流程的服务连续性，都会遗漏关心的问题。"
+        ],
+        [
+          {
+            "id": "C23",
+            "type": "inference",
+            "text": "DeepSeek的证据支持在既有硬件条件下存在提高研发效率的空间，也同时说明该实例仍使用了外部供应的芯片。由此可以确认适应途径的存在，长期供给的韧性仍待补货、维护和迁移证据检验。",
+            "evidence": [
+              {
+                "source": "S3",
+                "relation": "qualify",
+                "locator": "第3.1节计算集群",
+                "reading": "报告只给出一次已完成项目的计算基础，无法由此证明后续供货或应用迁移能力。",
+                "url": "https://arxiv.org/html/2412.19437v1#S3.SS1"
+              }
+            ],
+            "premises": [
+              "C3",
+              "C17",
+              "C20",
+              "C21"
+            ],
+            "label": "研发适应可以与外部硬件依赖并存"
+          },
+          "V3团队能够取得H800的具体采购时点、数量和后续的可替换性，本文材料无法重建。一次训练成功只观察到了研发链条成功通过的那一组投入条件。不同存量、不同资金能力的组织承受冲击时会有不同结果。前沿进展可以给寻找替代路线争取时间，能否延续还取决于窗口期结束前是否形成第二套可运行的方案。"
+        ],
+        [
+          {
+            "id": "C24",
+            "type": "inference",
+            "text": "政策压力、企业竞争与既有创新积累都能解释开发者为何追求算力效率。技术报告与政策时间线不足以识别出口管制对DeepSeek创新的净因果效应。",
+            "premises": [
+              "C1",
+              "C2",
+              "C20",
+              "C21",
+              "C22",
+              "C23",
+              "C19",
+              "C12"
+            ],
+            "label": "企业创新存在多种可并存的解释"
+          },
+          "如果管制是主要驱动力，需要看到强度改变后受影响组织相对可比组织如何调整，或者看到采购遭遇的新约束如何具体改变技术选择。如果市场竞争是主要解释，单位服务成本、用户需求与产品差异也会带来研发动力。若要证明国家规划决定了公司成果，还需要能把政策工具与研发投入连起来的证据。几个机制可以并存，也可能在不同研发阶段占据不同位置。这里能够成立的较窄判断，是供给受限制与创新继续出现可以同时发生，因此政策效果至少需要按投入和任务分别评估。"
+        ],
+        [
+          "公开权重的社会价值也有条件。地方机构使用可部署的模型时，仍要考虑本地语言、流程适配、维护人员、推理负载与服务停摆时的责任。如果评估、迁移与维护知识掌握在许多组织手中，能力扩散就可能减轻对单一提供者的依赖。如果众多部署共享一个无法替换的服务或软硬件底座，表面的应用多样仍会传导同一种冲击。衡量能否生存，需要观察能力在组织之间如何分布，以及稀缺环节出问题时有没有人能够接手。"
+        ]
+      ]
+    },
+    {
+      "heading": "六、竞争中的安全合作与社会约束",
+      "paragraphs": [
+        [
+          {
+            "id": "C25",
+            "type": "fact",
+            "text": "2023年《布莱切利宣言》把部分前沿人工智能风险描述为跨国问题，主张开展安全研究和合作，参与方名单同时列有中国和美国。",
+            "evidence": [
+              {
+                "source": "S18",
+                "relation": "support",
+                "locator": "正文第5至9段及参与方名单",
+                "reading": "宣言把前沿风险与国际合作相连，主张风险研究及政策协作，双方均列入参与者。"
+              }
+            ],
+            "label": "中美参与前沿安全共同声明"
+          },
+          {
+            "id": "C26",
+            "type": "fact",
+            "text": "中国外交部发布的《全球人工智能治理倡议》同时提出尊重各国发展权、开展风险评估并扩大对发展中国家的支持。",
+            "evidence": [
+              {
+                "source": "S19",
+                "relation": "support",
+                "locator": "“为此，我们倡议”下第4、5、11项",
+                "reading": "倡议反对排他性发展壁垒，支持按风险开展评估，并提出增进发展中国家的参与及能力。"
+              }
+            ],
+            "label": "中国倡议同时提出发展机会与风险治理"
+          },
+          "两份文件表达了交集，也体现了议题差异。《宣言》将前沿模型的特定风险和评估安排放在显著位置，中国倡议也强调开放参与及机会分配。从声明可以确认这些问题被公开列入共同议程。实际减少了多少风险，还要看参与方交付了哪些可核查成果、是否持续投入、出现争议时如何处理。"
+        ],
+        [
+          {
+            "id": "C27",
+            "type": "inference",
+            "text": "如果竞争双方能从更早发现事故和更可靠的评估中同时获益，且能够把合作涉及的信息范围约定清楚，有限合作可以成为维护各自生存条件的一种手段。",
+            "premises": [
+              "C8",
+              "C9",
+              "C25",
+              "C26"
+            ],
+            "label": "可验证的有限合作能补充自助"
+          },
+          "例如，可以先明确评估用语、报告格式和意外事件的通知条件，并约定哪些信息须由有权限的主体处理。共同标准降低误读的前提在于各方能检查方法适用于哪些情境，至少能确认报告所测的对象与声明相符。即使协议文字平衡，若只有一方有资源提供或认证评估，另一方仍可能形成新的依赖。合作的范围、交换义务和退出办法因此需要具体设计。"
+        ],
+        [
+          "若将安全合作理解为必须先解决竞争，就会错过风险本身提供的行动理由。例如，对基础设施中断和公共服务恢复的观察不必要求各方分享整个训练流程。各方首先要评估现有信息披露会增加何种风险，再决定哪些共享内容可以互惠，哪些领域只适合维持通报。可验证性降低依赖诚意的程度，同时给各方保留调整政策的余地。对缺少算力而更依赖跨国服务的小国而言，谁有资格参与标准制定也会影响其后续的选择。"
+        ],
+        [
+          "向内的约束同样具有现实意义。以辅助诊疗为例，医院采购较强的模型，确实可能扩大有限人员能够提供的帮助。若系统无法解释适用边界，也没有可接续的人工流程，判断错误或供应中断的负担就容易由患者承担。判断一项部署是否增强了能力，至少应观察关键场景的错误率、服务中断后的恢复时间、人工处理是否能接续，以及有多少受影响的人能找到申诉渠道。保证这些条件需要投入资源，它们维护的正是技术治理试图保护的人与服务。"
+        ],
+        [
+          "公共采购可以把这种约束落实在验收阶段。以基层医疗为例，机构可在平常有意停用模型一段时间，观察有限人员能否接续重点流程，并比较备用方案运行时对高需求患者的影响。药事、诊断、挂号等环节出现问题的后果相差很大，因而应由专业人员分别核定切换条件。风险较低的行政任务可以容忍较长中断，某些临床决策则需要明确的人工责任。作出这种区分能避免用一个总评估分数掩盖实际的恢复困难，也使采购者具备约束供应商的能力。从这个角度看，社会韧性能够通过具体制度和练习获得，而恰好获得一台更快的机器只会改变其中一个变量。"
+        ],
+        [
+          "这也使道德判断有了可查问的内容。一家机构省下的维护成本，可能变成另一家机构需要增加的人手。一次中央平台的统一部署，可能提升平均效率，同时让偏远地区在连接不稳定时更难获得服务。将收益和成本落实到受影响的群体，可以揭示哪些安排只是重分配了脆弱性。只要维持最低服务所需的人员、反馈和责任被纳入项目考核，安全与民生就能进入同一套检验，公共讨论也有更具体的事实依据。"
+        ]
+      ]
+    },
+    {
+      "heading": "七、最强反例与应急边界",
+      "paragraphs": [
+        [
+          {
+            "id": "C28",
+            "type": "inference",
+            "text": "一种足以动摇本文主张的情形是，芯片、维护和替代采购同时受阻，库存将在替代方案成熟前用尽，一项已依赖计算平台的基本公共服务因此即将停摆。",
+            "evidence": [
+              {
+                "source": "S18",
+                "relation": "qualify",
+                "locator": "paras. beginning “Many risks” and “In furtherance of this agenda”",
+                "reading": "部分跨国安全合作本身仍有公开的议程，长时间同时失去维护和替代供给属于条件推演。"
+              }
+            ],
+            "premises": [
+              "C11",
+              "C15",
+              "C16",
+              "C17",
+              "C23",
+              "C19"
+            ],
+            "label": "最强反例是替代成熟前发生关键服务中断"
+          },
+          "这个情形由官方规则可覆盖不同环节、供应存在集中、企业实例仍使用外部芯片等证据引出。它是一项有依据的条件推演。设想一个区域的关键服务已经集中在少数供应商，短期内无法迁移，原有人工流程也因人员调度而不足。在这种时限下，维持开放选择与扩大协商可能需要时间，决策者必须考虑迅速调配资源，以降低有证据支持的严重损失。"
+        ],
+        [
+          {
+            "id": "C29",
+            "type": "inference",
+            "text": "这个反例要求对生存优先作两项修正。紧急期可以集中有限资源、暂缓部分常规程序。应急决定仍应保留基本保护和可追溯的责任，并在可行替代出现或最低服务恢复后重新审查。",
+            "premises": [
+              "C7",
+              "C8",
+              "C27",
+              "C28"
+            ],
+            "label": "紧急集中资源须以最低保护与复核为条件"
+          },
+          "若确有服务先于替代方案而中断的证据，立刻保留现有能力具有正当性。若要停掉其他项目以重新分配算力，还应估计这些项目分别保护哪些人，有无成本更小的安排。至少要留下受威胁功能、证据来源、负责人员和应急期限。紧急期的裁量权由这种记录和复核义务约束。若应急手段破坏后续修复能力，制定者还应证明新增的长期风险为何值得承担。"
+        ],
+        [
+          {
+            "id": "C30",
+            "type": "inference",
+            "text": "实际判断可以围绕最低服务水平、可容忍中断时长、替代或修复时间展开，并把减轻风险的收益与措施本身的损害同时列入复核。",
+            "premises": [
+              "C8",
+              "C11",
+              "C18",
+              "C29"
+            ],
+            "label": "用服务水平、中断时间和替代演练复核"
+          },
+          "具体而言，先核查停止供应以后哪项服务会被触及，从现有业务记录估计失效时间，再比较人工后备、低算力运行、迁移采购与临时调配。可以用恢复率和待处理事项衡量服务，用实际完成的迁移演练衡量替代能力。当一项措施延续时，应根据这些信息交代新的必要性。若风险只体现为产品延迟或份额下滑，通常可用产业工具应对，无须启动同等强度的应急授权。"
+        ],
+        [
+          "危急程度还取决于措施的可逆性。可以在限定时段内优先供给最迫切的服务，并同时保留两条替代路线。若为了短期集中而长期取消其他团队取得资源和验证方法的机会，政策会让未来复核更困难。对外措施也应比较误判的代价。把范围扩至尚无直接风险证据的投入，可能让其他国家把临时安排理解成长期封锁，并引发进一步限制。即使国家无法核实对方的全部意图，也可以公开适用条件、事后检验若干可观察结果，并允许低风险场景按可审核的程序获得豁免。危机初期的信息会少于日常治理，应急安排因而需要预定下次审查所要补齐的证据。"
+        ],
+        [
+          "反例也提出一项经验挑战。如果未来有记录显示，某些基本公共功能长期只有一种前沿模型可用，而跨国依赖在中断之前完全无法分散，本文对可替代性的判断就需要下调。相反，如果关键服务能在反复冲击中靠常规迁移、有限合作和人工后备维持，紧急例外适用的空间就会缩小。现有公开记录提供了讨论何处容易受限和何处可能调整的线索。要判断接近生存门槛的程度，最需要补充的是服务端实际恢复时间、硬件维护周期和备用流程的可执行性。"
+        ]
+      ]
+    },
+    {
+      "heading": "八、结论",
+      "paragraphs": [
+        [
+          {
+            "id": "C31",
+            "type": "inference",
+            "text": "生存可以优先，前提是能够说明谁的哪项核心功能面临严重中断，以及何时会跌破最低水平。在此意义上，中国人工智能竞争中应当保全的是国家维持自主行动、社会延续基本服务、个人免受严重伤害，以及共同体在冲击中寻找替代和纠正错误的能力。",
+            "premises": [
+              "C4",
+              "C8",
+              "C18",
+              "C23",
+              "C27",
+              "C29",
+              "C30"
+            ],
+            "label": "生存优先保护拒绝强制、持续服务及恢复能力"
+          },
+          "这一结论允许在可信危机中给予短期集中措施优先地位，也要求紧急行动受到基本保护、记录和到期复核的约束。短期配置的成效，应由基本功能能否恢复判断。长期发展的成效，则要看下一次冲击来临时是否有更多可验证的选择。"
+        ],
+        [
+          "2017年的规划与后续政策表明，工业追赶、民生应用和治理在中国政策中并存。美国和荷兰的措施表明，不同法域可以分别影响成品和设备等投入。DeepSeek的报告提供了在既有条件下实现算法和工程适应的实例。横跨这些层次的证据，足以反驳以某一项模型成绩判定一国生存能力的说法。它同时指明后续研究应去取得什么资料，即真实的供给恢复和功能连续性证据。"
+        ],
+        [
+          "题目问“何以为生存”，答案最终落在受保护的生活条件上。能自主决策的国家要有维持关键功能的资源。能延续的社会要有容错、学习和共同解决问题的制度。所谓保全生存，除了为一次危机争取时间，还要让危机过后的人有能力恢复服务、追究失误，并选择下一条可行的路。"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "authors": "国务院",
+      "title": "国务院关于印发新一代人工智能发展规划的通知",
+      "venue": "国发〔2017〕35号",
+      "published": "2017",
+      "access": "fulltext",
+      "url": "https://app.www.gov.cn/govdata/gov/201707/20/408540/article.html",
+      "checks": [
+        {
+          "provider": "中国政府网",
+          "url": "https://app.www.gov.cn/govdata/gov/201707/20/408540/article.html",
+          "date": "2026-12-03",
+          "title": "国务院关于印发新一代人工智能发展规划的通知",
+          "author": "国务院",
+          "year": "2017"
+        }
+      ],
+      "id": "S1",
+      "accessed_on": "2026-12-03",
+      "kind": "document",
+      "language": "zh",
+      "work": "original"
+    },
+    {
+      "authors": "Bureau of Industry and Security",
+      "title": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification",
+      "venue": "Federal Register 87, no. 197",
+      "published": "2022-10-13",
+      "access": "fulltext",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf",
+      "checks": [
+        {
+          "provider": "美国政府出版局 GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf",
+          "date": "2026-12-03",
+          "title": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification",
+          "author": "Bureau of Industry and Security",
+          "year": "2022"
+        }
+      ],
+      "id": "S2",
+      "accessed_on": "2026-12-03",
+      "kind": "document",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "DeepSeek-AI et al.",
+      "title": "DeepSeek-V3 Technical Report",
+      "venue": "arXiv:2412.19437v1",
+      "published": "2024",
+      "access": "fulltext",
+      "url": "https://arxiv.org/html/2412.19437v1",
+      "doi": "10.48550/arXiv.2412.19437",
+      "checks": [
+        {
+          "provider": "arXiv",
+          "url": "https://arxiv.org/abs/2412.19437v1",
+          "date": "2026-12-03",
+          "title": "DeepSeek-V3 Technical Report",
+          "author": "DeepSeek-AI",
+          "year": "2024",
+          "doi": "10.48550/arXiv.2412.19437"
+        },
+        {
+          "provider": "DataCite",
+          "url": "https://api.datacite.org/dois/10.48550/arxiv.2412.19437",
+          "date": "2026-12-03",
+          "title": "DeepSeek-V3 Technical Report",
+          "author": "DeepSeek-AI",
+          "year": "2024",
+          "doi": "10.48550/arXiv.2412.19437"
+        }
+      ],
+      "id": "S3",
+      "accessed_on": "2026-12-03",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Thomas Hobbes",
+      "title": "Leviathan",
+      "venue": "Clarendon Press",
+      "published": "1909",
+      "access": "fulltext",
+      "url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/869/Hobbes_0161_EBk_v6.0.pdf",
+      "checks": [
+        {
+          "provider": "Liberty Fund, Online Library of Liberty",
+          "url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/869/Hobbes_0161_EBk_v6.0.pdf",
+          "date": "2026-12-03",
+          "title": "Leviathan",
+          "author": "Thomas Hobbes",
+          "year": "1909"
+        }
+      ],
+      "id": "S4",
+      "accessed_on": "2026-12-03",
+      "version": "原著初版1651年",
+      "kind": "book",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Kenneth N. Waltz",
+      "title": "Theory of International Politics",
+      "venue": "Addison-Wesley",
+      "published": "1979",
+      "access": "fulltext",
+      "url": "https://pages.ucsd.edu/~bslantchev/courses/ps240/03%20Anarchy%2C%20Hierarchy%2C%20and%20Sovereignty/Waltz%20-%20Theory%20of%20International%20Politics%20%28Ch%205-8%29.pdf",
+      "checks": [
+        {
+          "provider": "加州大学圣迭戈分校课程原书扫描",
+          "url": "https://pages.ucsd.edu/~bslantchev/courses/ps240/03%20Anarchy%2C%20Hierarchy%2C%20and%20Sovereignty/Waltz%20-%20Theory%20of%20International%20Politics%20%28Ch%205-8%29.pdf",
+          "date": "2026-12-03",
+          "title": "Theory of International Politics",
+          "author": "Kenneth N. Waltz",
+          "year": "1979"
+        }
+      ],
+      "id": "S5",
+      "accessed_on": "2026-12-03",
+      "kind": "book",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "United Nations Development Programme",
+      "title": "Human Development Report 1994",
+      "venue": "Oxford University Press",
+      "published": "1994",
+      "access": "fulltext",
+      "url": "https://hdr.undp.org/system/files/documents/hdr1994encompletenostats.pdf",
+      "checks": [
+        {
+          "provider": "联合国开发计划署",
+          "url": "https://hdr.undp.org/content/human-development-report-1994",
+          "date": "2026-12-03",
+          "title": "Human Development Report 1994",
+          "author": "United Nations Development Programme",
+          "year": "1994"
+        }
+      ],
+      "id": "S6",
+      "accessed_on": "2026-12-03",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Robert Jervis",
+      "title": "Cooperation under the Security Dilemma",
+      "venue": "World Politics",
+      "published": "1978",
+      "access": "fulltext",
+      "url": "https://www.columbia.edu/itc/sipa/S6800/courseworks/cooperation_under_dilemma.pdf",
+      "doi": "10.2307/2009958",
+      "checks": [
+        {
+          "provider": "JSTOR 期刊原刊",
+          "url": "https://www.jstor.org/stable/i308703",
+          "date": "2026-12-03",
+          "title": "Cooperation under the Security Dilemma",
+          "author": "Jervis",
+          "year": "1978",
+          "doi": "10.2307/2009958"
+        },
+        {
+          "provider": "Crossref",
+          "url": "https://api.crossref.org/works/10.2307/2009958",
+          "date": "2026-12-03",
+          "title": "Cooperation under the Security Dilemma",
+          "author": "Jervis",
+          "year": "1978",
+          "doi": "10.2307/2009958"
+        }
+      ],
+      "id": "S7",
+      "accessed_on": "2026-12-03",
+      "volume": "30",
+      "first_page": "167",
+      "kind": "journal",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Henry Farrell and Abraham L. Newman",
+      "title": "Weaponized Interdependence: How Global Economic Networks Shape State Coercion",
+      "venue": "International Security",
+      "published": "2019",
+      "access": "fulltext",
+      "url": "https://sites.tufts.edu/fletcherrussia/files/2019/08/Farrell-and-Newman-2019-IS-Weaponised-Interdependence.pdf",
+      "doi": "10.1162/isec_a_00351",
+      "checks": [
+        {
+          "provider": "哈佛大学贝尔弗中心",
+          "url": "https://www.belfercenter.org/publication/weaponized-interdependence-how-global-economic-networks-shape-state-coercion",
+          "date": "2026-12-03",
+          "title": "Weaponized Interdependence: How Global Economic Networks Shape State Coercion",
+          "author": "Farrell",
+          "year": "2019",
+          "doi": "10.1162/isec_a_00351"
+        },
+        {
+          "provider": "Crossref",
+          "url": "https://api.crossref.org/works/10.1162/isec_a_00351",
+          "date": "2026-12-03",
+          "title": "Weaponized Interdependence: How Global Economic Networks Shape State Coercion",
+          "author": "Farrell",
+          "year": "2019",
+          "doi": "10.1162/isec_a_00351"
+        }
+      ],
+      "id": "S8",
+      "accessed_on": "2026-12-03",
+      "volume": "44",
+      "first_page": "42",
+      "kind": "journal",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "国家互联网信息办公室等七部门",
+      "title": "生成式人工智能服务管理暂行办法",
+      "venue": "第15号令",
+      "published": "2023",
+      "access": "fulltext",
+      "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+      "checks": [
+        {
+          "provider": "中国网信网",
+          "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+          "date": "2026-12-03",
+          "title": "生成式人工智能服务管理暂行办法",
+          "author": "国家互联网信息办公室等七部门",
+          "year": "2023"
+        }
+      ],
+      "id": "S9",
+      "accessed_on": "2026-12-03",
+      "kind": "law",
+      "language": "zh",
+      "work": "original"
+    },
+    {
+      "authors": "国务院",
+      "title": "国务院关于深入实施“人工智能+”行动的意见",
+      "venue": "国发〔2025〕11号",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://hbca.miit.gov.cn/xwdt/szyw/art/2025/art_e9f2b181839e47a8a6602f0e6e125398.html",
+      "checks": [
+        {
+          "provider": "工业和信息化部湖北省通信管理局",
+          "url": "https://hbca.miit.gov.cn/xwdt/szyw/art/2025/art_e9f2b181839e47a8a6602f0e6e125398.html",
+          "date": "2026-12-03",
+          "title": "国务院关于深入实施“人工智能+”行动的意见",
+          "author": "国务院",
+          "year": "2025"
+        }
+      ],
+      "id": "S10",
+      "accessed_on": "2026-12-03",
+      "kind": "document",
+      "language": "zh",
+      "work": "original"
+    },
+    {
+      "authors": "Bureau of Industry and Security",
+      "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+      "venue": "Federal Register 88, no. 205",
+      "published": "2023-10-25",
+      "access": "fulltext",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf",
+      "checks": [
+        {
+          "provider": "美国政府出版局 GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf",
+          "date": "2026-12-03",
+          "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+          "author": "Bureau of Industry and Security",
+          "year": "2023"
+        }
+      ],
+      "id": "S11",
+      "accessed_on": "2026-12-03",
+      "kind": "document",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Minister voor Buitenlandse Handel en Ontwikkelingssamenwerking",
+      "title": "Regeling geavanceerde productieapparatuur voor halfgeleiders",
+      "venue": "Staatscourant 2023, 18212",
+      "published": "2023",
+      "access": "fulltext",
+      "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.html",
+      "checks": [
+        {
+          "provider": "荷兰政府官方公报",
+          "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.html",
+          "date": "2026-12-03",
+          "title": "Regeling geavanceerde productieapparatuur voor halfgeleiders",
+          "author": "Minister voor Buitenlandse Handel en Ontwikkelingssamenwerking",
+          "year": "2023"
+        }
+      ],
+      "id": "S12",
+      "accessed_on": "2026-12-03",
+      "pattern": "{authors}, {title}, {venue} ({published})",
+      "kind": "document",
+      "language": "other",
+      "work": "original"
+    },
+    {
+      "authors": "OECD",
+      "title": "Mapping the semiconductor value chain",
+      "venue": "OECD Science, Technology and Industry Policy Papers, No. 182",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf",
+      "doi": "10.1787/4154cdbf-en",
+      "checks": [
+        {
+          "provider": "OECD Publishing",
+          "url": "https://www.oecd.org/en/publications/mapping-the-semiconductor-value-chain_4154cdbf-en.html",
+          "date": "2026-12-03",
+          "title": "Mapping the semiconductor value chain",
+          "author": "OECD",
+          "year": "2025",
+          "doi": "10.1787/4154cdbf-en"
+        },
+        {
+          "provider": "Crossref",
+          "url": "https://api.crossref.org/works/10.1787/4154cdbf-en",
+          "date": "2026-12-03",
+          "title": "Mapping the semiconductor value chain",
+          "author": "OECD",
+          "year": "2025",
+          "doi": "10.1787/4154cdbf-en"
+        }
+      ],
+      "id": "S13",
+      "accessed_on": "2026-12-03",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "NVIDIA Corporation",
+      "title": "Form 10-Q",
+      "venue": "美国证券交易委员会 EDGAR",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm",
+      "checks": [
+        {
+          "provider": "美国证券交易委员会 EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm",
+          "date": "2026-12-03",
+          "title": "Form 10-Q",
+          "author": "NVIDIA Corporation",
+          "year": "2025"
+        }
+      ],
+      "id": "S14",
+      "accessed_on": "2026-12-03",
+      "version": "季度截至 2025-04-27",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "NVIDIA Corporation",
+      "title": "Form 10-Q",
+      "venue": "美国证券交易委员会 EDGAR",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm",
+      "checks": [
+        {
+          "provider": "美国证券交易委员会 EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm",
+          "date": "2026-12-03",
+          "title": "Form 10-Q",
+          "author": "NVIDIA Corporation",
+          "year": "2025"
+        }
+      ],
+      "id": "S15",
+      "accessed_on": "2026-12-03",
+      "version": "季度截至 2025-07-27",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Daya Guo et al.",
+      "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "venue": "Nature",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://www.nature.com/articles/s41586-025-09422-z",
+      "doi": "10.1038/s41586-025-09422-z",
+      "checks": [
+        {
+          "provider": "Nature",
+          "url": "https://www.nature.com/articles/s41586-025-09422-z?error=cookies_not_supported&code=16c2303b-a9ed-48cb-b91e-81a98233b280",
+          "date": "2026-12-03",
+          "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+          "author": "Guo",
+          "year": "2025",
+          "doi": "10.1038/s41586-025-09422-z"
+        },
+        {
+          "provider": "美国国家医学图书馆 PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40962978/",
+          "date": "2026-12-03",
+          "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+          "author": "Guo",
+          "year": "2025",
+          "doi": "10.1038/s41586-025-09422-z"
+        }
+      ],
+      "id": "S16",
+      "accessed_on": "2026-12-03",
+      "volume": "645",
+      "first_page": "633",
+      "kind": "journal",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "Nestor Maslej et al.",
+      "title": "Artificial Intelligence Index Report 2025",
+      "venue": "Stanford Institute for Human-Centered Artificial Intelligence",
+      "published": "2025",
+      "access": "fulltext",
+      "url": "https://hai.stanford.edu/assets/files/hai_ai_index_report_2025.pdf#page=47",
+      "checks": [
+        {
+          "provider": "斯坦福大学 HAI",
+          "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+          "date": "2026-12-03",
+          "title": "Artificial Intelligence Index Report 2025",
+          "author": "Nestor Maslej",
+          "year": "2025"
+        }
+      ],
+      "id": "S17",
+      "accessed_on": "2026-12-03",
+      "kind": "report",
+      "language": "en",
+      "work": "original"
+    },
+    {
+      "authors": "AI Safety Summit 参与方",
+      "title": "The Bletchley Declaration by Countries Attending the AI Safety Summit, 1-2 November 2023",
+      "venue": "GOV.UK",
+      "published": "2023",
+      "access": "fulltext",
+      "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+      "checks": [
+        {
+          "provider": "英国政府 GOV.UK",
+          "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+          "date": "2026-12-03",
+          "title": "The Bletchley Declaration by Countries Attending the AI Safety Summit, 1-2 November 2023",
+          "author": "AI Safety Summit 参与方",
+          "year": "2023"
+        }
+      ],
+      "id": "S18",
+      "accessed_on": "2026-12-03",
+      "kind": "document",
+      "language": "en",
+      "work": "original",
+      "version": "updated 13 February 2025"
+    },
+    {
+      "authors": "中华人民共和国外交部（发布）",
+      "title": "全球人工智能治理倡议",
+      "venue": "中华人民共和国外交部",
+      "published": "2023年10月20日",
+      "access": "fulltext",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/gjjjs_674249/gjzzyhygk_674253/dmgh_674605/xgxw_674611/202310/t20231020_11164831.shtml",
+      "checks": [
+        {
+          "provider": "中华人民共和国外交部",
+          "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/gjjjs_674249/gjzzyhygk_674253/dmgh_674605/xgxw_674611/202310/t20231020_11164831.shtml",
+          "date": "2026-12-03",
+          "title": "全球人工智能治理倡议",
+          "author": "中华人民共和国外交部（发布）",
+          "year": "2023"
+        }
+      ],
+      "id": "S19",
+      "accessed_on": "2026-12-03",
+      "kind": "web",
+      "language": "zh",
+      "work": "original"
+    }
+  ],
+  "search_log": [
+    {
+      "database": "网络横向检索、Liberty Fund、加州大学圣迭戈分校、JSTOR、Crossref",
+      "query": "Hobbes Leviathan safety chapter XXX；Waltz Theory of International Politics survival is a prerequisite；Jervis Cooperation under the Security Dilemma；Farrell Newman Weaponized Interdependence",
+      "date": "2026-12-03",
+      "result": "复核经典原著相关章节和两篇机制论文的出版记录。以原文区分描述性前提和规范优先权。",
+      "url": "https://www.jstor.org/stable/i308703"
+    },
+    {
+      "database": "中国政府网、中国网信网、工业和信息化部所属机构、外交部",
+      "query": "新一代人工智能发展规划 国发2017 35；生成式人工智能服务管理暂行办法；人工智能+ 国发2025 11；全球人工智能治理倡议",
+      "date": "2026-12-03",
+      "result": "以2017—2025年中文原文确认规划、规则和倡议，摘取适用范围、政策目标与合作措辞。",
+      "url": "https://app.www.gov.cn/govdata/gov/201707/20/408540/article.html"
+    },
+    {
+      "database": "美国 Federal Register、GovInfo、SEC EDGAR、荷兰政府公报",
+      "query": "2022-21658；2023-23055 3A090 performance density；NVIDIA H20 fiscal 2026 Form 10-Q；Regeling geavanceerde productieapparatuur voor halfgeleiders",
+      "date": "2026-12-03",
+      "result": "核对美国规则原始刊载、公司申报的许可及费用，以及荷兰语规章的许可条款和附件。研究以历史版本解释机制。",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf"
+    },
+    {
+      "database": "arXiv、DataCite、Nature、PubMed、斯坦福大学 HAI",
+      "query": "DeepSeek-V3 2.788M H800；DeepSeek-R1 Guo 09422-z；AI Index 2025 40 15 2024 MMLU HumanEval",
+      "date": "2026-12-03",
+      "result": "核对V3预印本第一版、R1期刊版、代表性模型来源和测试口径。采用作者报告的可识别训练数据，保留其核算范围。",
+      "url": "https://arxiv.org/abs/2412.19437v1"
+    },
+    {
+      "database": "经合组织、联合国开发计划署、英国政府网站及日文索引初查",
+      "query": "Mapping the semiconductor value chain；Human Development Report 1994；Bletchley Declaration；米中 半導体 輸出管理 オランダ",
+      "date": "2026-12-03",
+      "result": "核对价值链报告、人类安全框架与宣言原文。针对日语文献做了初步检索，实质证据采用已核实的中文、英文和荷兰文原始材料。",
+      "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023"
+    }
+  ],
+  "limitations": [
+    "研究时段为2017—2025年。出口管制和许可记录按文中所引历史版本解读。实质分析集中于中国、美国和荷兰的部分环节，公开材料主要使用中文、英文和荷兰文。未实施系统综述或完整的跨国比较。",
+    "公开材料未提供DeepSeek的完整成本、逐批采购记录和长期维修数据，也未提供可用于识别出口管制净因果效应的可比组织资料。官方文件表明规则或目标，技术报告与公司申报各自受核算口径约束。",
+    "危机情形是依据已核实材料推演的条件性反例。对公共服务是否接近中断阈值的判断，需要补充实际部署、人工后备、灾备演练和恢复时长资料。",
+    "未发现可核实的外部反证。最强反例为作者依据正文已经使用的证据提出的条件推演。"
+  ],
+  "counterexample": {
+    "situation": "一种足以动摇本文主张的情形是，芯片、维护和替代采购同时受阻，库存将在替代方案成熟前用尽，一项已依赖计算平台的基本公共服务因此即将停摆。",
+    "grounds": [
+      "C11",
+      "C15",
+      "C16",
+      "C17",
+      "C23",
+      "C19"
+    ],
+    "weakened_premise": "当关键服务的中断早于替代和维修，危机处置无法等待常规协商或长期分散供给。",
+    "revision": "这个反例要求对生存优先作两项修正。紧急期可以集中有限资源、暂缓部分常规程序。应急决定仍应保留基本保护和可追溯的责任，并在可行替代出现或最低服务恢复后重新审查。"
+  }
+}

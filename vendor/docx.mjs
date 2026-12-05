@@ -16102,6 +16102,7 @@ class SectionProperties extends XmlComponent {
     grid: { linePitch = 360, charSpace, type: gridType } = {},
     headerWrapperGroup = {},
     footerWrapperGroup = {},
+    footnotePosition,
     lineNumbers,
     titlePage,
     verticalAlign,
@@ -16112,6 +16113,11 @@ class SectionProperties extends XmlComponent {
     super("w:sectPr");
     this.addHeaderFooterGroup(HeaderFooterType.HEADER, headerWrapperGroup);
     this.addHeaderFooterGroup(HeaderFooterType.FOOTER, footerWrapperGroup);
+    if (footnotePosition) {
+      const footnoteProperties = new XmlComponent("w:footnotePr");
+      footnoteProperties.addChildElement(new StringValueElement("w:pos", footnotePosition));
+      this.root.push(footnoteProperties);
+    }
     if (type2) {
       this.root.push(createSectionType(type2));
     }
@@ -23070,3 +23076,6 @@ export {
   universalMeasureValue,
   unsignedDecimalNumber
 };
+
+// eaue uses the bundled ZIP and XML readers to compare Word document text.
+export { JSZip as OOXMLZip, toJson as parseOOXML };

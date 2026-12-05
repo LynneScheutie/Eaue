@@ -1,33 +1,37 @@
-# Essay Automatic Writer Eisice
+# Eaue Episteme 2.1
 
-EAUE 是面向简体中文课程论文的 Agent Skill。给出主题和目标字数，它会拟定合适的题目，从中选出范围清楚的一题，再整理资料、撰写和校对。默认交付一份带脚注的 Word 定稿，资料不足之处会在文中标明。
+面向简体中文课程论文的 Agent Skill：按题目和目标字数确定章节，检索并三轮核验法学引注，用纯文本 LaTeX 写作，定稿后导出两版 Word，可选 HTML 与 PPT。
 
 ## 安装
 
-在 Codex 项目目录中运行以下命令。
+在项目根目录运行：
 
 ```sh
 git clone https://github.com/LynneScheutie/eaue.git .agents/skills/eaue
 ```
 
-运行环境需要 Node.js。Word 导出所需组件已随仓库提供。[Codex 技能安装说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+调用 `$eaue`，给出题目和字数，例如「题目：比较法中的比例原则，正文 3000 字」。每篇论文使用独立任务目录，续接见 [阶段入口](references/workflow.md)。
 
-## 使用
+## 结构
 
-在 Codex 中调用 `$eaue`，并给出主题和字数。
+| 目录 | 内容 |
+|---|---|
+| `references/` | 阶段入口、写作格式、台账与交付规则 |
+| `scripts/` | 编译、抽样、Word 渲染与 DOI 核验脚本（Node.js 22） |
+| `examples/` | 完整用例与任务目录样例 |
+| `tests/` | 流程与导出测试 |
 
-```text
-$eaue 主题：城市公共图书馆，字数：1800 字
+写作阶段只产出三个纯文本文件：正文 `paper.tex`，来源 `sources.md`，核验 `audit.md`。正文只留 `\src{S3@第32页}` 这类位置标记，引注由脚本按台账展开。`compile` 生成 `research.json`，再渲染为研究版与提交版 Word。
+
+```sh
+node scripts/compile.mjs 任务目录
+node scripts/build-paper.mjs 任务目录/research.json 输出目录
 ```
 
-如果有指定课程、写作重点或引注格式，可以一并说明。没有特别要求时，在询问后回复「按默认」即可。
+提交版 Word 的文件名直接使用文章题目；研究版固定为 `论文.docx`。
 
-## Lite 版
+## 测试
 
-Lite 适合范围明确的基础课程论文。它缩短选题、提纲和润色流程，照常核对出处、正文论断和 Word 脚注。主题和字数齐全后即可开始，课程或格式要求可随主题一并给出。
-
-把 [`skills/eaue-lite`](skills/eaue-lite) 整个文件夹复制到项目的 `.agents/skills/`，然后在 Codex 中调用。
-
-```text
-$eaue-lite 主题：城市公共图书馆，字数：1200 字
+```sh
+npm test
 ```
