@@ -1,0 +1,10 @@
+{
+  "name": "eaue-oratio",
+  "version": "1.0.0",
+  "description": "中文通用文章与演讲写作：文体档案、结构设计、事实核验、纯文本起草、朗读与语体打磨、Markdown 与 Word 交付",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Eaue Oratio 1.0",
+    "shortDescription": "通用文章与演讲稿写作、事实核验和 Word 交付"
+  }
+}

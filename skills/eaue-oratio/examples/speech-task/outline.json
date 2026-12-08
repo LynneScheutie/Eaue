@@ -1,0 +1,11 @@
+{
+  "title": "把复杂讲简单",
+  "genre": "演讲稿",
+  "sections": [
+    { "heading": "开场", "purpose": "用一次具体失败建立可信度", "words": 142 },
+    { "heading": "主体一", "purpose": "给出「一句话」方法与改写案例", "words": 287 },
+    { "heading": "主体二", "purpose": "说明证据标准，用可核对数字替换形容词", "words": 187 },
+    { "heading": "收束", "purpose": "给听众一个当场能做的动作", "words": 109 }
+  ],
+  "total_words": 725
+}
