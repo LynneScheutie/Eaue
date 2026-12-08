@@ -5,7 +5,6 @@ import { readGeneratedText } from "./docx-text.mjs";
 import { readPaper } from "./evidence.mjs";
 import { LAYOUT_NOTICE, matchesOutput, outputFingerprint, paperSnapshot, SCRIPT_VERSION, scriptHash, sha256 } from "./paper-snapshot.mjs";
 import { DEFAULT_FONT, LATIN_FONT, renderDocx } from "./render-docx.mjs";
-import { renderMap } from "./render-map.mjs";
 import { verifySourceIdentities } from "./verify-sources.mjs";
 
 export function submissionFilename(paper) {
@@ -20,13 +19,12 @@ async function run() {
     options: {
       "east-asian-font": { type: "string", default: DEFAULT_FONT },
       "layout-verified": { type: "boolean", default: false },
-      "no-mindmap": { type: "boolean", default: false },
       offline: { type: "boolean", default: false },
       "doi-cache": { type: "string" },
     },
   });
   if (positionals.length !== 2) {
-    throw new Error("使い方：node scripts/build-paper.mjs research.json 出力先 [--east-asian-font NAME] [--layout-verified] [--no-mindmap] [--offline] [--doi-cache PATH]");
+    throw new Error("使い方：node scripts/build-paper.mjs research.json 出力先 [--east-asian-font NAME] [--layout-verified] [--offline] [--doi-cache PATH]");
   }
   const [input, target] = positionals;
   const output = resolve(target);
@@ -40,13 +38,12 @@ async function run() {
   const snapshot = JSON.stringify(paperSnapshot(paper), null, 2) + "\n";
   // Render directly from the public snapshot. Private paths stay in the verification pass.
   const published = readPaper(JSON.parse(snapshot), { publicSnapshot: true, warn: () => {} });
-  const [doiVerification, word, submission, map] = await Promise.all([
+  const [doiVerification, word, submission] = await Promise.all([
     verifySourceIdentities(paper.sources, dirname(resolve(input)), {
       offline: values.offline, cachePath: values["doi-cache"],
     }),
     renderDocx(published, eastAsia),
     renderDocx(published, eastAsia, { submission: true }),
-    values["no-mindmap"] ? null : renderMap(published),
   ]);
   const [researchText, submissionText] = await Promise.all([readGeneratedText(word), readGeneratedText(submission)]);
   for (const text of [researchText, submissionText]) {
@@ -75,12 +72,10 @@ async function run() {
   try {
     writeFileSync(join(staging, "论文.docx"), word, { flag: "wx" });
     writeFileSync(join(staging, submissionFilename(paper)), submission, { flag: "wx" });
-    if (map !== null) writeFileSync(join(staging, "论文思维导图.html"), map, { encoding: "utf8", flag: "wx" });
     writeFileSync(join(staging, "paper.json"), snapshot, { flag: "wx" });
     writeFileSync(join(staging, "build-manifest.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
     const saved = JSON.parse(readFileSync(join(staging, "build-manifest.json"), "utf8"));
-    if (saved.paper_sha256 !== sha256(readFileSync(join(staging, "paper.json"))) || !matchesOutput(staging, saved, paper) ||
-        (map !== null && sha256(map) !== sha256(readFileSync(join(staging, "论文思维导图.html"))))) {
+    if (saved.paper_sha256 !== sha256(readFileSync(join(staging, "paper.json"))) || !matchesOutput(staging, saved, paper)) {
       throw new Error("保存後の成果物が構築内容と一致しません");
     }
     if (existsSync(output)) throw new Error(`出力先がすでに存在します：${output}`);

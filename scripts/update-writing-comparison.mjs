@@ -107,7 +107,7 @@ const table = [
     `| ${name} | ${configurationLabels[configuration] ?? configuration} | ${rawScore.toFixed(2)} | ${normalized.toFixed(1)} | **${index.toFixed(1)}** |`),
 ];
 
-const readmePath = new URL('../README.md', import.meta.url);
+const readmePath = new URL('../skills/eaue-lite/README.md', import.meta.url);
 const readme = readFileSync(readmePath, 'utf8');
 const start = '<!-- writing-comparison:start -->';
 const end = '<!-- writing-comparison:end -->';

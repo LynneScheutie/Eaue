@@ -33,8 +33,8 @@ export function matchesOutput(dir, manifest, paper = null) {
 export function scriptHash() {
   const files = [
     "package.json", "scripts/build-paper.mjs", "scripts/check-drift.mjs", "scripts/docx-text.mjs", "scripts/evidence.mjs", "scripts/legal-citation.mjs", "scripts/paper-snapshot.mjs",
-    "scripts/render-docx.mjs", "scripts/render-map.mjs", "scripts/verify-sources.mjs",
-    "assets/map.css", "assets/map.js", "vendor/docx.mjs",
+    "scripts/render-docx.mjs", "scripts/verify-sources.mjs",
+    "vendor/docx.mjs",
   ];
   return sha256(JSON.stringify(files.map((file) => [file, sha256(readFileSync(skillFile(file)))])));
 }

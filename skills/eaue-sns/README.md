@@ -4,10 +4,12 @@
 
 ## 使い方
 
-リポジトリへのアクセス権がある場合は、プロジェクトのルートで次のコマンドを実行します。配布用のフォルダを使う場合は、展開した `eaue-sns` フォルダを `.agents/skills/` に置いてください。
+本リポジトリは複数のスキルをフォルダ別にまとめたものです。`skills/eaue-sns` のフォルダだけを `.agents/skills/eaue-sns` にコピーします。
 
 ```sh
-git clone https://github.com/LynneScheutie/Eaue-SNS.git .agents/skills/eaue-sns
+git clone https://github.com/LynneScheutie/Eaue.git /tmp/eaue-src
+mkdir -p .agents/skills
+cp -R /tmp/eaue-src/skills/eaue-sns .agents/skills/
 ```
 
 `$eaue-sns` を指定し、議題・立場・素材・媒体・目標字数を添えてください。媒体が指定されなければ一般の公開コラム体、字数が指定されなければ約 1200 字を既定にします。書き直しでは、元の読者・語り口・主要な主張を引き継ぎます。

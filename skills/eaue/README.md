@@ -1,53 +1,53 @@
-# エウアエン · Eaue Episteme
+# Eaue Episteme
 
-出典を起点に、大学レポートから法学引注まで一貫して組み立てる執筆スキル。同じ入力から、脚注付きの Word 二版・オフラインの論証マップ・検証記録をまとめて出力します。
+以出处为起点写作简体中文论文的技能：纯文本写正文与台账，脚本编译后出两版带页下脚注的 Word，并留一份可复核的构建记录。
 
-## できること
+## 能写什么
 
-- 題目と字数だけから、脚注付きの簡体字中国語レポート（Word 二版）を組み立てる
-- 文献調査を並行して走らせ、原著者・訳者・版・該当頁を照合する
-- 法学引注に沿って、出典と該当箇所を毎回示す
-- 章ごとの論点と出典の対応を可視化する、オフラインで動く HTML 論証マップ
-- 生成物の取り違えや改変を検知する（build-manifest / snapshot）
+题目加目标字数就能成稿，也能接着已有稿件改；大学论文、课程报告、法学引注风格的论述都在范围内。正文控制在目标字数 ±3%，章节数由字数决定，结语固定收在最后。
 
-## 動作環境
+## 能核什么
 
-Node.js 22。
+按《法学引注手册》第二版核对身份、版本、原文位置与论点支持关系。原著署原作者，译本查原作者、译者全员、发行版次及同版页码；公开社媒新闻要求有确定结果与独立原始资料。构建时按 DOI、URL 验证来源身份，落盘后可用 `check-drift` 复核成果有没有被改动。
 
-## 導入
+## 工作方式
+
+正文 `paper.tex`、来源 `sources.md`、核验 `audit.md` 三份纯文本，一行一条。正文只留 `\src{S3@第32页}` 位置标记，引注全文由脚本从台账展开，模型不参与排版。
 
 ```sh
-git clone https://github.com/LynneScheutie/Eaue-Episteme.git .agents/skills/eaue
+node scripts/compile.mjs 任务目录        # 三份文本 → research.json
+node scripts/build-paper.mjs research.json 输出目录 --east-asian-font 宋体
+node scripts/check-drift.mjs 输出目录    # 构建后复核
 ```
 
-フォルダを `.agents/skills/eaue` に置いても同じように動きます。
+两版 Word 的差别：研究版带 `[S1]` 内部编号、核对链接、字数行与研究局限；提交版参考文献表用 `【1】` 起连续编号，省略研究局限。
 
-## 使い方
+## 安装
 
-依頼例　`$eaue 学術引文の検証方法、1800字`
+本仓库是按技能分目录的合集，装进 `.agents/skills/eaue` 时只取 `skills/eaue` 这一层：
 
 ```sh
-node scripts/build-paper.mjs research.json 出力先
+git clone https://github.com/LynneScheutie/Eaue.git /tmp/eaue-src
+mkdir -p .agents/skills
+cp -R /tmp/eaue-src/skills/eaue .agents/skills/
 ```
 
-入力は `research.json` にまとめます。保存時に出典との照合が自動で走り、段落・脚注・改頁、マップの章と出典対応を確認します。Word を直接手直しせず、入力から作り直すのが前提です。
+运行需要 Node.js 22；Word 生成库已随包附带，见 [vendor/LICENSES.txt](vendor/LICENSES.txt)。
 
-## 構成
+## 目录
 
-- [SKILL.md](SKILL.md) — 執筆・引注・納品の手順
-- `references/` — 文献調査（[literature-search](references/literature-search.md)）、研究データ（[research-data](references/research-data.md)）、法学引注（[legal-citation](references/legal-citation.md)）
-- `examples/` — `research.json`、`case-cn-ai.json`
-- `scripts/` — 組版（`build-paper`）、Word 出力（`render-docx`）、マップ生成（`render-map`）、出典検証（`verify-sources`）、差分検知（`check-drift`）、引注処理（`legal-citation`）、根拠整理（`evidence`）、記録（`paper-snapshot`）、作業先管理（`paper-workspace`）、本文抽出（`docx-text`）
-- `tests/` — 回帰テスト
-- `assets/` — マップの CSS と JS
-- `vendor/` — docx 生成（[LICENSES.txt](vendor/LICENSES.txt)）
+- `SKILL.md` — 写作、核验与交付要求
+- `references/` — 版面标记、台账、来源、检索、数据与引注规则
+- `examples/` — 可直接编译的示例任务与输入样例
+- `scripts/` — 编译、两版 Word 渲染、来源核验、成果复核
+- `tests/` — 回归测试
 
-## テスト
+## 测试
 
 ```sh
 npm test
 ```
 
-## 設計参考
+## 设计参考
 
 [ペーパーワーク](https://github.com/jingzhe060905/paperwork) · [オープンドラフト](https://github.com/federicodeponte/opendraft) · [学術論文執筆スキル](https://github.com/xcl2005/academic-paper-writing-skill)

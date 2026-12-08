@@ -74,11 +74,10 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   build(casePath, out);
   build(casePath, second);
   const submissionName = submissionFilename(readJson(join(out, "paper.json")));
-  assert.deepEqual(readdirSync(out).sort(), ["build-manifest.json", "paper.json", "论文.docx", submissionName, "论文思维导图.html"].sort());
+  assert.deepEqual(readdirSync(out).sort(), ["build-manifest.json", "paper.json", "论文.docx", submissionName].sort());
 
   const manifest = readJson(join(out, "build-manifest.json"));
   const record = readJson(join(out, "paper.json"));
-  const trace = readFileSync(join(out, "论文思维导图.html"), "utf8");
   assert.equal(manifest.input_sha256, sha256(readFileSync(casePath)));
   assert.equal(manifest.paper_sha256, sha256(readFileSync(join(out, "paper.json"))));
   assert.match(manifest.script_version, /^\d+\.\d+\.\d+$/u);
@@ -88,8 +87,8 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   assert.equal(manifest.layout_verified, false);
   assert.equal(manifest.doi_verification.mode, "offline");
   assert.ok(record.limitations.includes(LAYOUT_NOTICE));
-  assert.ok(trace.includes(LAYOUT_NOTICE));
-  assert.ok(trace.includes('id="counterexample"'));
+  assert.equal(record.limitations.filter((line) => line === LAYOUT_NOTICE).length, 1);
+  assert.ok(record.counterexample.grounds.length > 0);
 
   const docxPath = join(out, "论文.docx");
   const bytes = readFileSync(docxPath);
@@ -98,7 +97,6 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   const documentXml = await packageZip.file("word/document.xml").async("string");
   const coreXml = await packageZip.file("docProps/core.xml").async("string");
   assert.ok(coreXml.includes(`<dc:title>${record.title}——${record.subtitle}</dc:title>`));
-  assert.ok(trace.includes(`<h1>${record.title}——${record.subtitle}</h1>`));
   assert.deepEqual(paragraphs.slice(0, 5), [
     record.title, record.subtitle, "作者（待填写）", record.format.abstractLabel + record.abstract,
     record.format.keywordLabel + record.keywords.join(record.format.keywordSeparator),
@@ -115,12 +113,9 @@ test("build, rebuild and detect a changed sentence in the saved DOCX", async (t)
   const expectedIds = Array.from({ length: 31 }, (_, i) => i + 1);
   assert.deepEqual(printed, expectedIds);
   assert.deepEqual(Object.keys(footnotes).map(Number), expectedIds);
-  const labels = { fact: "文献事实", quote: "直接引文", inference: "作者推论" };
-  for (const { id, type } of rawClaims(record)) {
-    const article = `<article class="proof" id="${id}" data-proof="${id}">\n    <p class="eyebrow">${id} · ${labels[type]} · Word 脚注 ${id.slice(1)}</p>`;
-    assert.ok(trace.includes(article), id);
-  }
-  assert.ok(trace.includes('href="#C8" data-claim="C8">C8（脚注 8）'));
+  const partIds = record.sections.flatMap((section) => section.paragraphs.flat())
+    .filter((part) => typeof part === "object" && part.id).map((part) => part.id).sort();
+  assert.deepEqual(partIds, rawClaims(record).map(({ id }) => id).sort());
   const refs = paragraphs.slice(paragraphs.indexOf("参考文献") + 1, paragraphs.indexOf(record.format.limitationsHeading));
   assert.deepEqual(refs.map((p) => p.match(/^\[(S\d+)\]/u)?.[1]), Array.from({ length: 19 }, (_, i) => `S${i + 1}`));
   assert.ok(refs.some((p) => p.includes("季度截至 2025-04-27")));
@@ -417,7 +412,7 @@ function translatedFixture() {
   return data;
 }
 
-test("translated edition, co-translators and every pinpoint survive both DOCX files, HTML and drift check", async (t) => {
+test("translated edition, co-translators and every pinpoint survive both DOCX files and drift check", async (t) => {
   const dir = scratch(t);
   const input = join(dir, "translated.json");
   const out = join(dir, "out");
@@ -433,8 +428,8 @@ test("translated edition, co-translators and every pinpoint survive both DOCX fi
     assert.doesNotMatch(note, /参见/u);
     assert.equal(note.includes("扫描第45页"), name === "论文.docx");
   }
-  const map = readFileSync(join(out, "论文思维导图.html"), "utf8").split('<script type="application/json"')[0];
-  assert.ok(map.includes(expected + "，第31页。") && map.includes(expected + "，第52页。"));
+  const citations = readJson(join(out, "paper.json")).sources[0].citation ?? "";
+  assert.ok(citations.includes(expected));
   assert.equal(readJson(join(out, "paper.json")).sources[0].checks[0].translators, "丙一、丁二");
   const drift = cli("check-drift.mjs", out);
   assert.equal(drift.status, 0, drift.stderr);
