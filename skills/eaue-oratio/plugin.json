@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "eaue-oratio",
   "version": "1.0.0",
-  "description": "中文通用文章与演讲写作：文体档案、结构设计、事实核验、纯文本起草、朗读与语体打磨、Markdown 与 Word 交付",
+  "description": "中国語の汎用文章とスピーチ原稿：文体档案、構成設計、事実検証、プレーンテキスト起草、朗読と語体調整、Markdown と Word 納品",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Eaue Oratio 1.0",
-        "shortDescription": "通用文章与演讲稿写作、事实核验和 Word 交付"
+        "shortDescription": "汎用文章とスピーチ原稿の作成、事実検証、Word 納品"
       }
     }
   }

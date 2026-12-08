@@ -1,30 +1,30 @@
 # Eaue Episteme
 
-以出处为起点写作简体中文论文的技能：纯文本写正文与台账，脚本编译后出两版带页下脚注的 Word，并留一份可复核的构建记录。
+出典を起点に簡体字中国語の論文を書き上げる技能です。本文と台帳はプレーンテキストで書き、スクリプトでコンパイルしたあと、ページ脚注付きの Word を二版出力し、あとから検証できるビルド記録を残します。
 
-## 能写什么
+## 書けるもの
 
-题目加目标字数就能成稿，也能接着已有稿件改；大学论文、课程报告、法学引注风格的论述都在范围内。正文控制在目标字数 ±3%，章节数由字数决定，结语固定收在最后。
+題目と目標字数だけで成稿でき、既存の原稿を引き継いで直すこともできます。大学の論文、課程レポート、法学引注スタイルの論述が範囲です。本文は目標字数の ±3% に収め、章数は字数から決まり、結語は必ず最後に置きます。
 
-## 能核什么
+## 検証できるもの
 
-按《法学引注手册》第二版核对身份、版本、原文位置与论点支持关系。原著署原作者，译本查原作者、译者全员、发行版次及同版页码；公开社媒新闻要求有确定结果与独立原始资料。构建时按 DOI、URL 验证来源身份，落盘后可用 `check-drift` 复核成果有没有被改动。
+『法学引注手册』第2版に沿って、身元・版・原典の位置・論点の支持関係を確認します。原著は原作者名、翻訳書は原作者・訳者全員・版次・同一版のページを確認します。公開SNSのニュースは確定した結果と独立した一次資料を要求します。ビルド時に DOI・URL で出典の身元を検証し、書き出し後は `check-drift` で成果物が改変されていないか確認できます。
 
-## 工作方式
+## 進め方
 
-正文 `paper.tex`、来源 `sources.md`、核验 `audit.md` 三份纯文本，一行一条。正文只留 `\src{S3@第32页}` 位置标记，引注全文由脚本从台账展开，模型不参与排版。
+本文 `paper.tex`、出典 `sources.md`、検証 `audit.md` の3つのプレーンテキスト、1行1項目で書きます。本文には `\src{S3@第32页}` の位置マーカーだけを残し、引注の全文はスクリプトが台帳から展開します。モデルは組版に関与しません。
 
 ```sh
-node scripts/compile.mjs 任务目录        # 三份文本 → research.json
-node scripts/build-paper.mjs research.json 输出目录 --east-asian-font 宋体
-node scripts/check-drift.mjs 输出目录    # 构建后复核
+node scripts/compile.mjs タスクディレクトリ
+node scripts/build-paper.mjs research.json 出力先 --east-asian-font 宋体
+node scripts/check-drift.mjs 出力先
 ```
 
-两版 Word 的差别：研究版带 `[S1]` 内部编号、核对链接、字数行与研究局限；提交版参考文献表用 `【1】` 起连续编号，省略研究局限。
+Word 二版の違い：研究版は `[S1]` の内部番号、照合リンク、字数行、研究上の限界を含みます。提出版は文末参考文献を `【1】` からの連番にし、研究上の限界を省きます。
 
-## 安装
+## インストール
 
-本仓库是按技能分目录的合集，装进 `.agents/skills/eaue` 时只取 `skills/eaue` 这一层：
+本リポジトリは技能ごとのフォルダ構成なので、`.agents/skills/eaue` に入れるときは `skills/eaue` の階層だけを使います。
 
 ```sh
 git clone https://github.com/LynneScheutie/Eaue.git /tmp/eaue-src
@@ -32,22 +32,22 @@ mkdir -p .agents/skills
 cp -R /tmp/eaue-src/skills/eaue .agents/skills/
 ```
 
-运行需要 Node.js 22；Word 生成库已随包附带，见 [vendor/LICENSES.txt](vendor/LICENSES.txt)。
+実行には Node.js 22 が必要です。Word 生成ライブラリは同梱されています（[vendor/LICENSES.txt](vendor/LICENSES.txt)）。
 
-## 目录
+## ディレクトリ
 
-- `SKILL.md` — 写作、核验与交付要求
-- `references/` — 版面标记、台账、来源、检索、数据与引注规则
-- `examples/` — 可直接编译的示例任务与输入样例
-- `scripts/` — 编译、两版 Word 渲染、来源核验、成果复核
-- `tests/` — 回归测试
+- `SKILL.md` — 執筆・検証・納品の要件
+- `references/` — 版面マーカー、台帳、出典、検索、データ、引注のルール
+- `examples/` — そのままコンパイルできるサンプルタスクと入力例
+- `scripts/` — コンパイル、Word 二版の描画、出典検証、成果物の再確認
+- `tests/` — 回帰テスト
 
-## 测试
+## テスト
 
 ```sh
 npm test
 ```
 
-## 设计参考
+## 設計参考
 
 [ペーパーワーク](https://github.com/jingzhe060905/paperwork) · [オープンドラフト](https://github.com/federicodeponte/opendraft) · [学術論文執筆スキル](https://github.com/xcl2005/academic-paper-writing-skill)

@@ -1,6 +1,6 @@
 ---
 name: eaue
-description: 按题目与字数写作、核验并审校简体中文论文，以纯文本 LaTeX 与来源台账成稿，编译后交付两版 Word。
+description: 題目と目標字数から簡体字中国語の論文を書き、検証と校閲をへてプレーンテキストの LaTeX と出典台帳で仕上げ、コンパイル後に Word 二版を納品する。
 ---
 
 # Eaue Episteme

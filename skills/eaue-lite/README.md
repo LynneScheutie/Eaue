@@ -24,7 +24,7 @@ $eaue-lite テーマ：都市の公共図書館、目標字数：1200 字
 
 ## 標準版との違い
 
-調査・法学引注・来源検証まで含む標準版は `skills/eaue`（Eaue Episteme）にあります。
+調査・法学引注・出典検証まで含む標準版は `skills/eaue`（Eaue Episteme）にあります。
 
 <a name="model-writing-comparison"></a>
 

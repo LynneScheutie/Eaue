@@ -1,14 +1,14 @@
 # Eaue Oratio 1.0
 
-中文、英文、日文、韩文通用文章与演讲稿写作技能。与 Eaue Episteme 同构：阶段化流程、纯文本正文、台账核验、脚本编译、Markdown 与 Word 同源交付。区别在文体——论文归 `eaue`，社媒短稿归 `eaue-sns`，这里管日常文章与上台说话。
+中国語・英語・日本語・韓国語の汎用文章とスピーチ原稿を書く技能です。Eaue Episteme と同じ構造で、段階的な流れ、プレーンテキストの本文、台帳での検証、スクリプトでのコンパイル、Markdown と Word の同一原稿からの納品を備えます。違いは文体——論文は `eaue`、SNS の短稿は `eaue-sns`、ここは日常の文章と人前で話す原稿を扱います。
 
-## 能写什么
+## 書けるもの
 
-演讲稿、致辞、主持词、讲话稿、议论文、时评、叙事散文、随笔、科普说明、书评影评，以及用户给范文的其它文体。按[文体档案](references/plan.md#文体档案)确认语体、结构与语速，再动笔。
+スピーチ原稿、祝辞、司会進行、挨拶、議論文、時評、叙事随筆、エッセイ、科普説明、書評・映画評、そして利用者が見本を渡したその他の文体。まず[文体档案](references/plan.md#文体档案)で語体・構成・話速を確認してから書き始めます。
 
-## 安装
+## インストール
 
-本体仓库按技能分目录，装进 `.agents/skills/eaue-oratio` 时只取这一层：
+本体は技能ごとのフォルダ構成なので、`.agents/skills/eaue-oratio` に入れるときはこの階層だけを使います。
 
 ```sh
 git clone https://github.com/LynneScheutie/Eaue.git /tmp/eaue-src
@@ -16,49 +16,49 @@ mkdir -p .agents/skills
 cp -R /tmp/eaue-src/skills/eaue-oratio .agents/skills/
 ```
 
-Codex 侧用 `plugin.json` 指向本目录即可，不再复制第二份。运行需要 Node.js 22。
+Codex 側は `plugin.json` を本ディレクトリに向ければ、二つ目のコピーは要りません。実行には Node.js 22 が必要です。
 
-## 结构
+## 構成
 
-| 目录 | 内容 |
+| ディレクトリ | 内容 |
 |---|---|
-| `SKILL.md` | 技能入口：需求、只写纯文本、事实核验、交付 |
-| `references/` | 阶段规则：`workflow` `plan` `format` `sources` `draft` `revise` `delivery` |
-| `scripts/` | Node.js 22 脚本：编译、语体检查、导出、检查点、同步 |
-| `vendor/` | 打包的 docx 生成库（MIT，见 `LICENSES.txt`） |
-| `tests/` | `node --test` 用例，覆盖解析、编译、导出、检查点、lint |
-| `examples/speech-task/` | 可直接编译导出的示例任务 |
+| `SKILL.md` | 技能の入口：要件、プレーンテキストだけを書くこと、事実検証、納品 |
+| `references/` | 段階ルール：`workflow` `plan` `format` `sources` `draft` `revise` `delivery` |
+| `scripts/` | Node.js 22 のスクリプト：コンパイル、語体チェック、書き出し、チェックポイント、同期 |
+| `vendor/` | 同梱の docx 生成ライブラリ（MIT、`LICENSES.txt` 参照） |
+| `tests/` | `node --test` の用例：解析、コンパイル、書き出し、チェックポイント、lint |
+| `examples/speech-task/` | そのままコンパイル・書き出しできるサンプルタスク |
 
-## 流程
+## 流れ
 
-1. 登记需求，定文体档位（`request.json`）。
-2. 定题目与结构，确认交付选项（`outline.json`、`job.json`）。
-3. 建任务目录：`node scripts/stage.mjs init 父目录 request.json`。
-4. 查资料写 `sources.md`，两轮核验后在正文用 `[S1@第 45 页]` 引用。
-5. 分节写 `article.txt`，只写「`# 小节` + 段落」。
-6. `node scripts/compile.mjs 任务目录` 看字数、时长与结构偏差。
-7. `node scripts/lint.mjs 任务目录` 看长句、空话、重复、数字读法。
-8. 定稿：`job.json` 的 `status` 改 `final`，再导出。
+1. 要件を登録し、文体の段位を決める（`request.json`）。
+2. 題目と構成を決め、納品オプションを確認する（`outline.json`、`job.json`）。
+3. タスクディレクトリを作る：`node scripts/stage.mjs init 親ディレクトリ request.json`。
+4. 資料を調べて `sources.md` を書き、二巡の検証のあと本文で `[S1@第 45 页]` の形で引用する。
+5. 節ごとに `article.txt` を書く。書くのは「`# 小節` ＋ 段落」だけ。
+6. `node scripts/compile.mjs タスクディレクトリ` で字数・長さ・構成のずれを見る。
+7. `node scripts/lint.mjs タスクディレクトリ` で長文、空語、重複、数字の読み方を見る。
+8. 定稿：`job.json` の `status` を `final` にしてから書き出す。
 
 ```sh
-node scripts/export.mjs 任务目录 交付目录 [--large-print]
+node scripts/export.mjs タスクディレクトリ 納品ディレクトリ [--large-print]
 ```
 
-交付目录得到 `文章原文.md` 与 `<题目>.docx`；`job.json` 的 `options` 里 `cue_card`、`slides_outline`、`large_print` 为真时加 `提词卡.md`、`幻灯片大纲.md`、大字朗读版。
+納品ディレクトリには `文章原文.md` と `<題目>.docx` ができ、`job.json` の `options` で `cue_card`、`slides_outline`、`large_print` を真にすると `提词卡.md`、`幻灯片大纲.md`、大字朗読版が加わります。
 
-Word 规格：A4，上下 2.54 cm、左右 2.5 cm，黑体标题、宋体正文（12 磅）、1.5 倍行距、首行缩进 2 字符、页脚居中页码、文末「注释」区，引注在正文用上标序号。
+Word の仕様：A4、上下 2.54 cm・左右 2.5 cm、見出しは黒体、本文は宋体 12 ポンド、1.5 倍行間、先頭行 2 字下げ、フッター中央にページ番号、文末に「注釈」欄、引注は本文中で上付き番号。
 
-## 测试
+## テスト
 
 ```sh
 npm test
 ```
 
-## 分工
+## 分担
 
-- `eaue`（Eaue Episteme）：学术论文、法学引注、来源核验。
-- `eaue-lite`：短篇课程报告。
-- `eaue-sns`：微信公众号、知乎、小红书等公开社媒短稿。
-- `eaue-oratio`：日常文章、演讲稿、致辞、主持词、评论与说明文。
+- `eaue`（Eaue Episteme）：学術論文、法学引注、出典検証。
+- `eaue-lite`：短い課程レポート。
+- `eaue-sns`：微信公衆号、知乎、小紅書など公開SNS向けの短稿。
+- `eaue-oratio`：日常の文章、スピーチ原稿、祝辞、司会、評論と説明文。
 
-第三方许可见 `vendor/LICENSES.txt`，转发时保留原许可与署名。
+サードパーティのライセンスは `vendor/LICENSES.txt` にあります。再配布時は原ライセンスとクレジットを残してください。
