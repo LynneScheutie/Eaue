@@ -13,7 +13,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | [eaue-voice](skills/eaue-voice) | `.agents/skills/eaue-voice` | Eaueとしての会話、ロールプレイ、台詞の作成・改稿 |
 | [eaue](skills/eaue) | `.agents/skills/eaue` | 学術論文と課程レポート：出典台帳、法学引注、出典検証、Word 二版 |
 | [eaue-lite](skills/eaue-lite) | `.agents/skills/eaue-lite` | 短いレポート、論点のはっきりした文章。軽量ですぐ使える |
-| [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | 微信公衆号、知乎、小紅書、微博など公開SNS向けの短稿 |
+| [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | Threads・Xの短文やスレッド、微信公衆号・知乎・小紅書・微博などの投稿原稿 |
 | [eaue-oratio](skills/eaue-oratio) | `.agents/skills/eaue-oratio` | スピーチ原稿、祝辞、司会、時評、随筆、日常の文章 |
 
 ## インストール
