@@ -36,6 +36,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | SNS投稿の執筆 | `eaue-sns` | [点点（Dots API 開放プラットフォーム）](https://dots.ai/platform/)、[Grok 4.7](https://grok.com/) |
 | 論文の執筆（標準モード） | `eaue` | OpenAI の [GPT-6.3 Astra](https://chatgpt.com/)（ChatGPT） |
 | スピーチ原稿の執筆 | `eaue-oratio` | [Grok 4.7](https://grok.com/)、[Gemini 4 Neon](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)（Google AI Studio） |
+| 小说创作与续写 | `eaue-novel` | Claude Opus 5.5、Qwen 4 Max |
 
 Grok と ChatGPT のリンクは各サービスのトップページを開きます。ログイン後、モデル一覧に上記のモデルがあれば選んでください。
 
