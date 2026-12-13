@@ -26,6 +26,16 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | Threads・Xの短文やスレッド、微信公衆号・知乎・小紅書・微博などの投稿原稿 |
 | [eaue-oratio](skills/eaue-oratio) | `.agents/skills/eaue-oratio` | スピーチ原稿、祝辞、司会、時評、随筆、日常の文章 |
 
+### 用途別のおすすめモデル
+
+作者が実際に使ってみて、現時点で各用途に最も合うと感じたモデルです。
+
+| 用途 | スキル | おすすめモデル |
+|---|---|---|
+| SNS投稿の執筆 | `eaue-sns` | 小紅書の「点点」（中国大陸）、Grok 4.7 |
+| 論文の執筆（標準モード） | `eaue` | OpenAI の Astra 6.3 |
+| スピーチ原稿の執筆 | `eaue-oratio` | Grok 4.7、Gemini4 neon |
+
 ## インストール
 
 本体は技能ごとにフォルダが分かれています。使うフォルダだけをコピーし、リポジトリ全体を技能ディレクトリに入れないでください。
