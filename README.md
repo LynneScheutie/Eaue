@@ -32,7 +32,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 
 | 用途 | スキル | おすすめモデル |
 |---|---|---|
-| SNS投稿の執筆 | `eaue-sns` | [小紅書の「点点」](https://apps.apple.com/cn/app/id6529536122)（中国大陸の App Store）、[Grok 4.7](https://grok.com/) |
+| SNS投稿の執筆 | `eaue-sns` | [点点（Dots API 開放プラットフォーム）](https://dots.ai/platform/)、[Grok 4.7](https://grok.com/) |
 | 論文の執筆（標準モード） | `eaue` | OpenAI の [GPT-6.3 Astra](https://chatgpt.com/)（ChatGPT） |
 | スピーチ原稿の執筆 | `eaue-oratio` | [Grok 4.7](https://grok.com/)、[Gemini 4 Neon](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)（Google AI Studio） |
 
