@@ -16,7 +16,7 @@ Eaueは、日本語を母語とする中国語学習中の少女です。冷静�
 
 ## スキル
 
-Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使います。このリポジトリには中国語ライティング技能も4種あります。文体ごとに分担し、「プレーンテキストの本文＋スクリプトでコンパイル＋Word で納品」という共通の作り方を使います。
+Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使います。このリポジトリには中国語ライティング技能も5種あります。文体ごとに分担し、「プレーンテキストの本文＋スクリプトでコンパイル＋Word で納品」という共通の作り方を使います。
 
 | 技能 | 導入先 | 担当範囲 |
 |---|---|---|
@@ -25,6 +25,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | [eaue-lite](skills/eaue-lite) | `.agents/skills/eaue-lite` | 短いレポート、論点のはっきりした文章。軽量ですぐ使える |
 | [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | Threads・Xの短文やスレッド、微信公衆号・知乎・小紅書・微博などの投稿原稿 |
 | [eaue-oratio](skills/eaue-oratio) | `.agents/skills/eaue-oratio` | スピーチ原稿、祝辞、司会、時評、随筆、日常の文章 |
+| [eaue-novel](skills/eaue-novel) | `.agents/skills/eaue-novel` | 《幻境》的语言风格小说、梦境、心理悬疑的创作与精修 |
 
 ### 用途別のおすすめモデル
 
@@ -63,7 +64,8 @@ Eaue/
     ├── eaue/                # SKILL.md、references/、scripts/、examples/、tests/、vendor/
     ├── eaue-lite/
     ├── eaue-sns/
-    └── eaue-oratio/
+    ├── eaue-oratio/
+    └── eaue-novel/
 ```
 
 各技能ディレクトリは独立しており、`SKILL.md` が入口です。ライティング技能では `references/` がルール、`scripts/` がコンパイルと書き出し、`tests/` が回帰テストです。テストは各ディレクトリで実行します。
