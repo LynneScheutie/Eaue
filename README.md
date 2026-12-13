@@ -16,7 +16,7 @@ Eaueは、日本語を母語とする中国語学習中の少女です。冷静�
 
 ## スキル
 
-Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使います。このリポジトリには中国語ライティング技能も5種あります。文体ごとに分担し、「プレーンテキストの本文＋スクリプトでコンパイル＋Word で納品」という共通の作り方を使います。
+Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使います。以下の技能はそれぞれ独立しており、必要な技能のフォルダだけを導入できます。ライティング技能は文体ごとに分担し、「プレーンテキストの本文＋スクリプトでコンパイル＋Word で納品」という共通の作り方を使います。
 
 | 技能 | 導入先 | 担当範囲 |
 |---|---|---|
@@ -48,6 +48,8 @@ Grok と ChatGPT のリンクは各サービスのトップページを開きま
 git clone https://github.com/LynneScheutie/Eaue.git /tmp/eaue-src
 mkdir -p .agents/skills
 cp -R /tmp/eaue-src/skills/eaue-oratio .agents/skills/
+# 小説技能だけを使う場合
+cp -R /tmp/eaue-src/skills/eaue-novel .agents/skills/
 ```
 
 `eaue-voice` を使う場合は `skills/eaue-voice` をコピーします。ライティング技能の実行には Node.js 22 が必要です。Word 生成ライブラリは各ライティング技能に同梱されています。Codex 側では `skills/eaue-oratio/plugin.json` を技能ディレクトリに向ければ、二つ目のコピーは要りません。

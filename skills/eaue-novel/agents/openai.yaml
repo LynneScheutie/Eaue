@@ -1,3 +1,4 @@
 interface:
   display_name: "Eaue Novel"
   short_description: "以《幻境》的叙事手法创作、续写和精修中文小说与章节"
+  default_prompt: "使用 $eaue-novel 按照《幻境》的语言指纹创作或精修一段中文小说。"
