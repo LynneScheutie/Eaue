@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eaue Swarm"
+  short_description: "swarm / cook / giga cook / Astra'd 多智能体并行执行与验收"
+  default_prompt: "使用 $eaue-swarm 把当前任务拆给子智能体并行执行，给我简短进度与验证证据。"

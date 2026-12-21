@@ -26,6 +26,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | Threads・Xの短文やスレッド、微信公衆号・知乎・小紅書・微博などの投稿原稿 |
 | [eaue-oratio](skills/eaue-oratio) | `.agents/skills/eaue-oratio` | スピーチ原稿、祝辞、司会、時評、随筆、日常の文章 |
 | [eaue-novel](skills/eaue-novel) | `.agents/skills/eaue-novel` | 《幻境》的语言风格小说、梦境、心理悬疑的创作与精修 |
+| [eaue-swarm](skills/eaue-swarm) | `.agents/skills/eaue-swarm` | 多智能体并行协作：swarm、cook、giga cook、Astra'd 工作简写 |
 
 ### 用途別のおすすめモデル
 
@@ -138,6 +139,7 @@ Eaue/
     ├── eaue-sns/
     ├── eaue-oratio/
     ├── eaue-novel/
+    ├── eaue-swarm/          # SKILL.md、README.md、agents/、plugin.json
     └── lex-*/               # 法学学习技能 20 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
 ```
 
