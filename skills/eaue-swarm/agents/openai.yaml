@@ -1,4 +1,4 @@
 interface:
   display_name: "Eaue Swarm"
-  short_description: "swarm / cook / giga cook / Astra'd 多智能体并行执行与验收"
-  default_prompt: "使用 $eaue-swarm 把当前任务拆给子智能体并行执行，给我简短进度与验证证据。"
+  short_description: "自动进入的多智能体协作：像 Skydive 直接入手，按任务规模自动 swarm / mega swarm"
+  default_prompt: "读取当前现场并自动判断规模：多步骤任务直接 swarm，大任务 mega swarm，完成并验证。"

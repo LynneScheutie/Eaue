@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "eaue-swarm",
   "version": "1.0.0",
-  "description": "Eaue 多智能体协作：swarm、cook、giga cook 与 Astra'd 工作简写，拆解任务、并行执行、合并结果并验证交付",
+  "description": "Eaue 自动多智能体协作：像 Skydive 直接入手，按规模自动 swarm / mega swarm，支持 cook、giga cook 与 Astra'd，拆解任务、并行执行、合并结果并验证交付",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Eaue Swarm 1.0",
-        "shortDescription": "swarm / cook / giga cook / Astra'd 多智能体并行执行与验收"
+        "shortDescription": "自动进入的 Skydive 式多智能体协作：swarm / mega swarm"
       }
     }
   }
