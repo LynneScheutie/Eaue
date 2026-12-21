@@ -1,4 +1,4 @@
-// lex-legal-english 核心解析、校验与渲染逻辑。
+// lex-legal 核心解析、校验与渲染逻辑。
 // 只用 node: 内置模块；不联网；不依赖当前工作目录。
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -455,7 +455,7 @@ export function renderMarkdown(result) {
 
 // 渲染 Anki 兼容卡片 TSV。
 export function renderTsv(result) {
-  const tags = "lex-legal-english";
+  const tags = "lex-legal";
   const rows = ["#separator:tab", "#html:false", "#columns:Front\tBack\tTags"];
   for (const t of result.terms) {
     rows.push(`${t.english}\t${t.translation}｜${t.meaning}｜${t.confusion}\t${tags}`);

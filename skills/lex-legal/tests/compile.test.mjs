@@ -92,7 +92,7 @@ test("示例任务端到端编译成功，交付文件齐全且内容正确", ()
   for (const row of tsv.slice(3)) {
     const cols = row.split("\t");
     assert.equal(cols.length, 3);
-    assert.ok(cols[2].startsWith("lex-legal-english"));
+    assert.ok(cols[2].startsWith("lex-legal"));
   }
 
   const json = JSON.parse(read(dir, "english.json"));
@@ -378,6 +378,6 @@ test("TSV 渲染：表头三列，术语卡与问答卡逐行三列", () => {
     assert.equal(cols.length, 3);
     assert.ok(cols[0].length > 0);
     assert.ok(cols[1].length > 0);
-    assert.ok(cols[2].startsWith("lex-legal-english"));
+    assert.ok(cols[2].startsWith("lex-legal"));
   }
 });

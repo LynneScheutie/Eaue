@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const temp = () => mkdtempSync(join(tmpdir(), "lex-legal-english-"));
+export const temp = () => mkdtempSync(join(tmpdir(), "lex-legal-"));
 
 export function example() {
   const dir = temp();

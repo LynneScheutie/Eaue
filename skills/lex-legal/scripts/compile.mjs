@@ -1,4 +1,4 @@
-// lex-legal-english 编译入口：校验 → 生成交付物。
+// lex-legal 编译入口：校验 → 生成交付物。
 // 用法：node scripts/compile.mjs 任务目录 [--help]
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";

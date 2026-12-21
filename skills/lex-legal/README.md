@@ -1,4 +1,4 @@
-# Lex Legal English 法律英语实务与翻译
+# Lex Legal 法律英语实务与翻译
 
 面向法科生（本科、法考、保研、竞赛）的法律英语学习技能：给定英文或中文法律文本（判决、合同条款、法律文章、作文），支持长难句与术语分析、英译中、中译英、英文法律写作与英文写作批改五种模式，拆解主干与语法结构、辨析术语误译、产出双语对照译文或写作成品，并生成 Anki 兼容术语卡。
 
@@ -8,7 +8,7 @@
 - 法律翻译：逐段对照原文与译文，记录翻译说明；术语译名前后一致，避免常见误译。
 - 英文法律写作：按 memo / essay / letter 文体起草，遵循 IRAC 与 memo 结构，附自审意见。
 - 写作批改：逐条指出语法、搭配、术语、语气、结构问题，给出修改稿与理由。
-- 术语沉淀：从 `\term` 与 `\card` 自动生成三列 Anki 兼容卡片，标签以 `lex-legal-english` 开头。
+- 术语沉淀：从 `\term` 与 `\card` 自动生成三列 Anki 兼容卡片，标签以 `lex-legal` 开头。
 - 产出 `交付/法律英语笔记.md`、`交付/卡片.tsv`，任务目录另存 `english.json` 供复核衔接。
 
 ## 不适用什么
@@ -25,25 +25,25 @@
 通用 `.agents/skills/`：
 
 ```sh
-cp -R skills/lex-legal-english .agents/skills/
+cp -R skills/lex-legal .agents/skills/
 ```
 
 Claude Code：
 
 ```sh
-cp -R skills/lex-legal-english ~/.claude/skills/
+cp -R skills/lex-legal ~/.claude/skills/
 ```
 
 OpenAI Codex：
 
 ```sh
-cp -R skills/lex-legal-english ~/.codex/skills/
+cp -R skills/lex-legal ~/.codex/skills/
 ```
 
 仓库根目录提供 `scripts/install-skills.mjs`，可一键安装到多个 Agent（查看支持列表与用法：`node scripts/install-skills.mjs --list`）：
 
 ```sh
-node scripts/install-skills.mjs --agent all --skills lex-legal-english
+node scripts/install-skills.mjs --agent all --skills lex-legal
 ```
 
 运行脚本需要 Node.js ≥ 22，无第三方依赖。
