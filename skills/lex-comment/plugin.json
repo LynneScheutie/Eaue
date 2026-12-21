@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-comment",
+  "version": "1.0.0",
+  "description": "面向法科生的判例评释写作：裁判要旨提炼、裁判逻辑评析、学理争议与不同学说、比较法与类案、结论启示，引注身份与定位核验后交付评释文章",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Comment 判例评释",
+        "shortDescription": "裁判文书评释：要旨、评析、学理争议与引注核验"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lex Statute 法条精读"
+  short_description: "条文逐字核验与构成要件拆解，输出笔记和卡片"

@@ -42,6 +42,58 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 
 モデル名のリンクは各サービスの公式ページを開きます。ログイン後、モデル一覧に上記のモデルがあれば選んでください。
 
+## 法学学习技能系列 Lex
+
+面向法科生（本科课程、期末与法考、模拟法庭、课程论文与挑战杯）的 10 个独立技能。每个技能都能单独安装，也能首尾衔接成一整套学习流程；同一份技能目录可在 Claude Code、OpenAI Codex、Gemini CLI、opencode、dsh 与通用 `.agents/skills/` 中直接使用。脚本只需 Node.js 22，零第三方依赖。
+
+| 技能 | 导入位置 | 负责范围 | 主要交付 |
+|---|---|---|---|
+| [lex-case](skills/lex-case) | `.agents/skills/lex-case` | 案例研习：案例速览 + 请求权基础/鉴定式涵摄 | `交付/案例研习.md`、`交付/卡片.tsv` |
+| [lex-statute](skills/lex-statute) | `.agents/skills/lex-statute` | 法条精读：条文逐字核验、构成要件、体系关联、争议、易错点 | `交付/法条精读.md`、`交付/卡片.tsv` |
+| [lex-read](skills/lex-read) | `.agents/skills/lex-read` | 判例与论文精读：论证地图、批判评价、康奈尔笔记 | `交付/精读笔记.md`、`交付/卡片.tsv` |
+| [lex-search](skills/lex-search) | `.agents/skills/lex-search` | 法律检索：检索式、检索日志、来源台账、类案检索报告 | `交付/类案检索报告.md` |
+| [lex-drill](skills/lex-drill) | `.agents/skills/lex-drill` | 刷题与错题复盘：逐项解析、错因、Anki 卡片、间隔复习调度 | `交付/错题本.md`、`交付/卡片.tsv` |
+| [lex-moot](skills/lex-moot) | `.agents/skills/lex-moot` | 模拟法庭：主张-依据-证据、质证、辩论、法官问答、复盘评分 | `交付/庭审提纲.md`、`交付/法官问答.md` |
+| [lex-topic](skills/lex-topic) | `.agents/skills/lex-topic` | 选题与文献综述：候选打分、文献矩阵、研究缺口、开题报告 | `交付/开题报告.md` |
+| [lex-commonlaw](skills/lex-commonlaw) | `.agents/skills/lex-commonlaw` | 英美法判例与法律英语：IRAC brief、holding/dicta、术语卡 | `交付/case-brief.md`、`交付/术语卡.tsv` |
+| [lex-plan](skills/lex-plan) | `.agents/skills/lex-plan` | 法科生复习教练：三轮排程、每日任务、进度追踪与重排 | `交付/复习计划.md`、`交付/进度追踪.md` |
+| [lex-comment](skills/lex-comment) | `.agents/skills/lex-comment` | 判例评释写作：裁判要旨、学理评析、比较法、引注核验 | `交付/判例评释.md` |
+
+### 共通の約束（Lex 五步闭环）
+
+1. **准入校验**：必需输入缺失只问一次；仍缺就回「信息不全」并停止，不猜、不硬写。
+2. **建档**：任务目录里只写纯文本工作件（`notes.md`、`sources.md` 等），任务目录即状态，换会话或换 Agent 可续作。
+3. **起草**：按各技能 `references/format.md` 的轻标记写作，依据只留位置标记 `[S1@第32页]`，引注全文由脚本按 `sources.md` 台账展开。
+4. **脚本编译校验**：`node scripts/compile.mjs <任务目录>` 做硬门槛校验（结构、编号、交叉引用、台账字段、未核验标注）；不通过即非零退出且不落盘，通过才写到 `<任务目录>/交付/`。
+5. **交付与学习闭环**：交付目录只放成品；未核验项逐条提示；产出 `卡片.tsv`（Anki 兼容）或进度/复盘，形成可复习的闭环。
+
+**衔接关系**：`lex-search` 的台账与报告可喂给 `lex-case`、`lex-read`、`lex-comment`；`lex-case`、`lex-statute`、`lex-read`、`lex-moot`、`lex-commonlaw` 的 `卡片.tsv` 可交给 `lex-drill` 调度或 `lex-plan` 排期；`lex-topic` 的开题报告可交给 `eaue` 写全文；`lex-comment` 沿用 `eaue` 的纯文本+引注台账+校验交付思路。所有技能均为学习辅助，不构成法律意见；法条、案号、文献以官方文本为准。
+
+### 跨 Agent 安装与校验
+
+```sh
+# 列出仓库内技能和本机各 Agent 的技能目录
+node scripts/install-skills.mjs --list
+
+# 安装到所有已识别的用户级 Agent 目录（~/.agents、~/.claude、~/.codex、~/.gemini/config、~/.config/opencode、~/.dsh）
+node scripts/install-skills.mjs --agent all --skills lex-*
+
+# 只装到 Claude Code / 只装到当前项目的通用 .agents/skills
+node scripts/install-skills.mjs --agent claude --skills lex-*
+node scripts/install-skills.mjs --project . --skills lex-*
+
+# 检查全部技能包是否符合跨 Agent 契约，并跑全部回归测试
+node scripts/check-skills.mjs
+node scripts/test-skills.mjs lex-*
+
+# 仓库级工具脚本（安装器、校验器）自测
+node --test scripts/tests/*.test.mjs
+```
+
+详细设计说明（技能清单、统一工作流、跨 Agent 方案与验证结果）见 [docs/law-skills.md](docs/law-skills.md)。
+
+每个 `skills/lex-*` 目录都自带 `SKILL.md`（frontmatter 仅有 `name` 与 `description`，工具中立）、`README.md`、`plugin.json`、`agents/openai.yaml`、`package.json`、`references/`、`scripts/`、`examples/` 与 `tests/`；直接复制到任意 Agent 的技能目录也能独立工作。
+
 ## インストール
 
 本体は技能ごとにフォルダが分かれています。使うフォルダだけをコピーし、リポジトリ全体を技能ディレクトリに入れないでください。
@@ -63,14 +115,15 @@ Eaue/
 ├── README.md
 ├── assets/
 │   └── eaue-courtroom.png
-├── scripts/                 # リポジトリ保守用スクリプト（モデル別文章スコア表の更新）
+├── scripts/                 # リポジトリ保守用スクリプト（スコア表更新、install-skills、check-skills、test-skills）
 └── skills/
     ├── eaue-voice/          # SKILL.md
     ├── eaue/                # SKILL.md、references/、scripts/、examples/、tests/、vendor/
     ├── eaue-lite/
     ├── eaue-sns/
     ├── eaue-oratio/
-    └── eaue-novel/
+    ├── eaue-novel/
+    └── lex-*/               # 法学学习技能 10 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
 ```
 
 各技能ディレクトリは独立しており、`SKILL.md` が入口です。ライティング技能では `references/` がルール、`scripts/` がコンパイルと書き出し、`tests/` が回帰テストです。テストは各ディレクトリで実行します。

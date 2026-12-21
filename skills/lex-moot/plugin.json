@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-moot",
+  "version": "1.0.0",
+  "description": "模拟法庭准备与赛后复盘：主张—依据—证据三层结构、证据质证、三段论论证、反驳要点、法官问答训练与六维打分复盘",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Moot 模拟法庭",
+        "shortDescription": "庭前提纲、质证辩论准备与赛后复盘打分"
+      }
+    }
+  }
+}
