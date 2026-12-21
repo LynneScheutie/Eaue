@@ -4,10 +4,10 @@
 //
 // 用法示例：
 //   node scripts/install-skills.mjs --list
-//   node scripts/install-skills.mjs --agent claude --skills lex-*
+//   node scripts/install-skills.mjs --agent claude --skills "eaue-*"
 //   node scripts/install-skills.mjs --agent all --skills all --dry-run
-//   node scripts/install-skills.mjs --project . --skills lex-case,lex-statute
-//   node scripts/install-skills.mjs --target ~/.agents/skills --skills lex-* --link --force
+//   node scripts/install-skills.mjs --project . --skills eaue-case,eaue-statute
+//   node scripts/install-skills.mjs --target ~/.agents/skills --skills "eaue-email,eaue-memo" --link --force
 
 import {
   cpSync,
@@ -48,7 +48,7 @@ const HELP = `用法：node scripts/install-skills.mjs [选项]
                         ${Object.keys(AGENT_DIRS).join(" / ")} / all
   --target <目录>       安装到指定技能目录，可重复
   --project <目录>      安装到项目的 <目录>/.agents/skills
-  --skills <列表>       要安装的技能，逗号分隔；支持 * 通配（如 lex-*）；默认 lex-*；all 表示全部
+  --skills <列表>       要安装的技能，逗号分隔；支持 * 通配（如 "eaue-*"）；默认全部法学技能；all 表示仓库内全部
   --link                用符号链接代替复制（Windows 无权限时自动回退为复制）
   --force               目标已存在时先删除再安装
   --dry-run             只打印计划，不写磁盘
@@ -144,8 +144,19 @@ function globToRegExp(pattern) {
   return new RegExp(`^${escaped}$`);
 }
 
+function isLawSkill(name) {
+  const dir = join(SKILLS_ROOT, name);
+  return (
+    (name.startsWith("eaue-") || name.startsWith("lex-")) &&
+    existsSync(join(dir, "examples", "task")) &&
+    existsSync(join(dir, "references", "sources.md")) &&
+    existsSync(join(dir, "scripts", "compile.mjs")) &&
+    existsSync(join(dir, "package.json"))
+  );
+}
+
 function selectSkills(spec, available) {
-  if (!spec) spec = "lex-*";
+  if (!spec) return available.filter((n) => isLawSkill(n));
   const patterns = spec.split(",").map((s) => s.trim()).filter(Boolean);
   if (patterns.includes("all")) return available;
   const picked = new Set();
@@ -283,7 +294,7 @@ function main() {
 
   const selected = selectSkills(opts.skills, available);
   if (selected.length === 0) {
-    console.error(`没有匹配的技能：${opts.skills ?? "lex-*"}（仓库内现有：${available.join("、")}）`);
+    console.error(`没有匹配的技能：${opts.skills ?? "全部法学技能"}（仓库内现有：${available.join("、")}）`);
     process.exit(2);
   }
   let targets;

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-email",
+  "version": "1.0.0",
+  "description": "面向法科生与实习律师的法律邮件与消息起草：多收件人场景、中英文与双语正文、附件清单、精简消息版与发送前检查清单",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Email 法律邮件",
+        "shortDescription": "面向师生与实务场景的法律邮件及消息起草"
+      }
+    }
+  }
+}

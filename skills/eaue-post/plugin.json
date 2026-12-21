@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-post",
+  "version": "1.0.0",
+  "description": "面向法科生的法律科普与热点解读稿：围绕事件、新规、判决或常见法律误区，按公众号、小红书、知乎、微博风格组织争点、规则与分析，标注依据并经脚本核验后交付普法稿与来源核验清单",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Post 普法稿",
+        "shortDescription": "法律科普与热点解读：争点规则分析核验"
+      }
+    }
+  }
+}

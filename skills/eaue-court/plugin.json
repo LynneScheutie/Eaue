@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-court",
+  "version": "1.0.0",
+  "description": "庭审观摩与旁听报告：流程时间轴、参与方主张、争议焦点、程序与实体观察、疑问查证与学习收获",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Court 庭审观摩",
+        "shortDescription": "旁听笔记到流程争点与观察报告"
+      }
+    }
+  }
+}

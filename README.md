@@ -45,45 +45,62 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 
 ## 法学学习技能系列 Lex
 
-面向法科生（本科课程、期末与法考、模拟法庭、课程论文与挑战杯、律所实习与求职）的 20 个独立技能：基础研习 10 个 + 实务进阶 10 个。每个技能都能单独安装，也能首尾衔接成一整套学习流程；同一份技能目录可在 Claude Code、OpenAI Codex、Gemini CLI、opencode、dsh 与通用 `.agents/skills/` 中直接使用。脚本只需 Node.js 22，零第三方依赖。
+面向法科生（本科课程、期末与法考、模拟法庭、课程论文与挑战杯、律所实习与求职）的 30 个独立技能：基础研习 10 个 + 实务进阶 10 个 + 日常高频 10 个。技能目录统一使用 `eaue-` 前缀；每个技能都能单独安装，也能首尾衔接成一整套学习与实务流程；同一份技能目录可在 Claude Code、OpenAI Codex、Gemini CLI、opencode、dsh 与通用 `.agents/skills/` 中直接使用。脚本只需 Node.js 22，零第三方依赖。
+
+### 基础研习（第一批 10 个）
 
 | 技能 | 导入位置 | 负责范围 | 主要交付 |
 |---|---|---|---|
-| [lex-case](skills/lex-case) | `.agents/skills/lex-case` | 案例研习：案例速览 + 请求权基础/鉴定式涵摄 | `交付/案例研习.md`、`交付/卡片.tsv` |
-| [lex-statute](skills/lex-statute) | `.agents/skills/lex-statute` | 法条精读：条文逐字核验、构成要件、体系关联、争议、易错点 | `交付/法条精读.md`、`交付/卡片.tsv` |
-| [lex-read](skills/lex-read) | `.agents/skills/lex-read` | 判例与论文精读：论证地图、批判评价、康奈尔笔记 | `交付/精读笔记.md`、`交付/卡片.tsv` |
-| [lex-search](skills/lex-search) | `.agents/skills/lex-search` | 法律检索：检索式、检索日志、来源台账、类案检索报告 | `交付/类案检索报告.md` |
-| [lex-drill](skills/lex-drill) | `.agents/skills/lex-drill` | 刷题与错题复盘：逐项解析、错因、Anki 卡片、间隔复习调度 | `交付/错题本.md`、`交付/卡片.tsv` |
-| [lex-moot](skills/lex-moot) | `.agents/skills/lex-moot` | 模拟法庭：主张-依据-证据、质证、辩论、法官问答、复盘评分 | `交付/庭审提纲.md`、`交付/法官问答.md` |
-| [lex-topic](skills/lex-topic) | `.agents/skills/lex-topic` | 选题与文献综述：候选打分、文献矩阵、研究缺口、开题报告 | `交付/开题报告.md` |
-| [lex-commonlaw](skills/lex-commonlaw) | `.agents/skills/lex-commonlaw` | 英美法判例与法律英语：IRAC brief、holding/dicta、术语卡 | `交付/case-brief.md`、`交付/术语卡.tsv` |
-| [lex-plan](skills/lex-plan) | `.agents/skills/lex-plan` | 法科生复习教练：三轮排程、每日任务、进度追踪与重排 | `交付/复习计划.md`、`交付/进度追踪.md` |
-| [lex-comment](skills/lex-comment) | `.agents/skills/lex-comment` | 判例评释写作：裁判要旨、学理评析、比较法、引注核验 | `交付/判例评释.md` |
+| [eaue-case](skills/eaue-case) | `.agents/skills/eaue-case` | 案例研习：案例速览 + 请求权基础/鉴定式涵摄 | `交付/案例研习.md`、`交付/卡片.tsv` |
+| [eaue-statute](skills/eaue-statute) | `.agents/skills/eaue-statute` | 法条精读：条文逐字核验、构成要件、体系关联、争议、易错点 | `交付/法条精读.md`、`交付/卡片.tsv` |
+| [eaue-read](skills/eaue-read) | `.agents/skills/eaue-read` | 判例与论文精读：论证地图、批判评价、康奈尔笔记 | `交付/精读笔记.md`、`交付/卡片.tsv` |
+| [eaue-search](skills/eaue-search) | `.agents/skills/eaue-search` | 法律检索：检索式、检索日志、来源台账、类案检索报告 | `交付/类案检索报告.md` |
+| [eaue-drill](skills/eaue-drill) | `.agents/skills/eaue-drill` | 刷题与错题复盘：逐项解析、错因、Anki 卡片、间隔复习调度 | `交付/错题本.md`、`交付/卡片.tsv` |
+| [eaue-moot](skills/eaue-moot) | `.agents/skills/eaue-moot` | 模拟法庭：主张-依据-证据、质证、辩论、法官问答、复盘评分 | `交付/庭审提纲.md`、`交付/法官问答.md` |
+| [eaue-topic](skills/eaue-topic) | `.agents/skills/eaue-topic` | 选题与文献综述：候选打分、文献矩阵、研究缺口、开题报告 | `交付/开题报告.md` |
+| [eaue-commonlaw](skills/eaue-commonlaw) | `.agents/skills/eaue-commonlaw` | 英美法判例与法律英语：IRAC brief、holding/dicta、术语卡 | `交付/case-brief.md`、`交付/术语卡.tsv` |
+| [eaue-plan](skills/eaue-plan) | `.agents/skills/eaue-plan` | 法科生复习教练：三轮排程、每日任务、进度追踪与重排 | `交付/复习计划.md`、`交付/进度追踪.md` |
+| [eaue-comment](skills/eaue-comment) | `.agents/skills/eaue-comment` | 判例评释写作：裁判要旨、学理评析、比较法、引注核验 | `交付/判例评释.md` |
 
-#### 实务进阶（第二批 10 个）
+### 实务进阶（第二批 10 个）
 
 | 技能 | 导入位置 | 负责范围 | 主要交付 |
 |---|---|---|---|
-| [lex-draft](skills/lex-draft) | `.agents/skills/lex-draft` | 法律文书写作实训：起诉状/答辩状/代理词/律师函/法律意见书 | `交付/法律文书.md` |
-| [lex-contract](skills/lex-contract) | `.agents/skills/lex-contract` | 合同审阅与修改：逐条风险、法律依据、修改建议与示范条文 | `交付/合同审查意见书.md` |
-| [lex-cite](skills/lex-cite) | `.agents/skills/lex-cite` | 法学引注与格式校对：脚注/参考文献规范检查与自动规范化 | `交付/引注校对报告.md`、`交付/规范化文稿.md` |
-| [lex-exam](skills/lex-exam) | `.agents/skills/lex-exam` | 主观题答题训练：采分点拆解、作答诊断、示范作答与模板 | `交付/主观题复盘.md`、`交付/卡片.tsv` |
-| [lex-evidence](skills/lex-evidence) | `.agents/skills/lex-evidence` | 证据整理与质证：待证事实-证据矩阵、三性评估、证据链与补强 | `交付/证据分析.md`、`交付/质证提纲.md` |
-| [lex-client](skills/lex-client) | `.agents/skills/lex-client` | 客户访谈与法律咨询：访谈提纲、法律分析、方案比较、咨询意见书 | `交付/法律咨询意见书.md`（+ `访谈提纲.md`） |
-| [lex-negotiate](skills/lex-negotiate) | `.agents/skills/lex-negotiate` | 法律谈判与调解：利益地图、BATNA、方案包、让步阶梯、谈判剧本 | `交付/谈判方案.md` |
-| [lex-career](skills/lex-career) | `.agents/skills/lex-career` | 法律职业规划与求职：时间线、能力盘点、STAR 简历、面试准备 | `交付/职业规划.md`（+ `简历.md`、`面试准备.md`） |
-| [lex-present](skills/lex-present) | `.agents/skills/lex-present` | 课堂汇报与答辩展示：幻灯片大纲、带时间标记讲稿、预判问答 | `交付/汇报大纲.md`、`交付/讲稿.md` |
-| [lex-legal-english](skills/lex-legal-english) | `.agents/skills/lex-legal-english` | 法律英语实务与翻译：长难句拆解、术语辨析、双语对照、批改 | `交付/法律英语笔记.md`、`交付/卡片.tsv` |
+| [eaue-draft](skills/eaue-draft) | `.agents/skills/eaue-draft` | 法律文书写作实训：起诉状/答辩状/代理词/律师函/法律意见书 | `交付/法律文书.md` |
+| [eaue-contract](skills/eaue-contract) | `.agents/skills/eaue-contract` | 合同审阅与修改：逐条风险、法律依据、修改建议与示范条文 | `交付/合同审查意见书.md` |
+| [eaue-cite](skills/eaue-cite) | `.agents/skills/eaue-cite` | 法学引注与格式校对：脚注/参考文献规范检查与自动规范化 | `交付/引注校对报告.md`、`交付/规范化文稿.md` |
+| [eaue-exam](skills/eaue-exam) | `.agents/skills/eaue-exam` | 主观题答题训练：采分点拆解、作答诊断、示范作答与模板 | `交付/主观题复盘.md`、`交付/卡片.tsv` |
+| [eaue-evidence](skills/eaue-evidence) | `.agents/skills/eaue-evidence` | 证据整理与质证：待证事实-证据矩阵、三性评估、证据链与补强 | `交付/证据分析.md`、`交付/质证提纲.md` |
+| [eaue-client](skills/eaue-client) | `.agents/skills/eaue-client` | 客户访谈与法律咨询：访谈提纲、法律分析、方案比较、咨询意见书 | `交付/法律咨询意见书.md`（+ `访谈提纲.md`） |
+| [eaue-negotiate](skills/eaue-negotiate) | `.agents/skills/eaue-negotiate` | 法律谈判与调解：利益地图、BATNA、方案包、让步阶梯、谈判剧本 | `交付/谈判方案.md` |
+| [eaue-career](skills/eaue-career) | `.agents/skills/eaue-career` | 法律职业规划与求职：时间线、能力盘点、STAR 简历、面试准备 | `交付/职业规划.md`（+ `简历.md`、`面试准备.md`） |
+| [eaue-present](skills/eaue-present) | `.agents/skills/eaue-present` | 课堂汇报与答辩展示：幻灯片大纲、带时间标记讲稿、预判问答 | `交付/汇报大纲.md`、`交付/讲稿.md` |
+| [eaue-legal](skills/eaue-legal) | `.agents/skills/eaue-legal` | 法律英语实务与翻译：长难句拆解、术语辨析、双语对照、批改 | `交付/法律英语笔记.md`、`交付/卡片.tsv` |
+
+### 日常高频（第三批 10 个）
+
+| 技能 | 导入位置 | 负责范围 | 主要交付 |
+|---|---|---|---|
+| [eaue-email](skills/eaue-email) | `.agents/skills/eaue-email` | 法律邮件与消息：给导师/带教律师/当事人/对方律师/书记员的中英文邮件与微信消息 | `交付/邮件稿.md` |
+| [eaue-memo](skills/eaue-memo) | `.agents/skills/eaue-memo` | 法律研究备忘录：问题陈述、简要结论、事实、逐争点 IRAC 分析、反方与局限 | `交付/备忘录.md` |
+| [eaue-deadline](skills/eaue-deadline) | `.agents/skills/eaue-deadline` | 期限计算与程序日历：确定性算到期日、顺延、逾期警示、`.ics` 日历 | `交付/期限日历.md`、`交付/期限日历.ics` |
+| [eaue-amend](skills/eaue-amend) | `.agents/skills/eaue-amend` | 新旧条文对照：不漏条的变动对照、变动类型、修法影响、卡片 | `交付/修法对照表.md`、`交付/卡片.tsv` |
+| [eaue-archive](skills/eaue-archive) | `.agents/skills/eaue-archive` | 卷宗整理与归档：分组目录、连续页码、缺失材料、CSV 目录 | `交付/卷宗目录.md`、`交付/卷宗目录.csv` |
+| [eaue-dd](skills/eaue-dd) | `.agents/skills/eaue-dd` | 尽职调查清单：分类资料清单、已知红旗、资料缺口、CSV 清单 | `交付/尽职调查清单.md`、`交付/资料清单.csv` |
+| [eaue-minutes](skills/eaue-minutes) | `.agents/skills/eaue-minutes` | 会议纪要与待办：决议编号、待办表（负责人/截止日）、CSV 跟踪表 | `交付/会议纪要.md`、`交付/待办跟踪.csv` |
+| [eaue-post](skills/eaue-post) | `.agents/skills/eaue-post` | 法律科普稿：公众号/小红书/知乎/微博 风格的普法文、风险提示与核验清单 | `交付/普法稿.md` |
+| [eaue-outline](skills/eaue-outline) | `.agents/skills/eaue-outline` | 知识体系与复习提纲：树状大綱、重点法条、易混对比、自测题、卡片 | `交付/复习提纲.md`、`交付/卡片.tsv` |
+| [eaue-court](skills/eaue-court) | `.agents/skills/eaue-court` | 庭审观摩与旁听报告：流程时间轴、争点、程序与实体观察、疑问与收获 | `交付/庭审观摩报告.md` |
 
 ### 共通の約束（Lex 五步闭环）
 
 1. **准入校验**：必需输入缺失只问一次；仍缺就回「信息不全」并停止，不猜、不硬写。
 2. **建档**：任务目录里只写纯文本工作件（`notes.md`、`sources.md` 等），任务目录即状态，换会话或换 Agent 可续作。
 3. **起草**：按各技能 `references/format.md` 的轻标记写作，依据只留位置标记 `[S1@第32页]`，引注全文由脚本按 `sources.md` 台账展开。
-4. **脚本编译校验**：`node scripts/compile.mjs <任务目录>` 做硬门槛校验（结构、编号、交叉引用、台账字段、未核验标注）；不通过即非零退出且不落盘，通过才写到 `<任务目录>/交付/`。
-5. **交付与学习闭环**：交付目录只放成品；未核验项逐条提示；产出 `卡片.tsv`（Anki 兼容）或进度/复盘，形成可复习的闭环。
+4. **脚本编译校验**：`node scripts/compile.mjs <任务目录>` 做硬门槛校验（结构、编号、交叉引用、台账字段、未核验标注、隐私脱敏等）；不通过即非零退出且不落盘，通过才写到 `<任务目录>/交付/`。
+5. **交付与学习闭环**：交付目录只放成品；未核验项逐条提示；产出 `卡片.tsv`（Anki 兼容）、CSV 或 `.ics` 日历，形成可复习、可执行的闭环。
 
-**衔接关系**：`lex-search` 的台账与报告可喂给 `lex-case`、`lex-read`、`lex-comment`；`lex-case`、`lex-statute`、`lex-read`、`lex-moot`、`lex-exam`、`lex-legal-english` 的 `卡片.tsv` 与 `lex-commonlaw` 的 `术语卡.tsv` 可交给 `lex-drill` 调度或 `lex-plan` 排期；`lex-topic` 的开题报告可交给 `eaue` 写全文，也可交给 `lex-present` 做开题答辩；`lex-evidence`、`lex-search` 的产物可喂给 `lex-moot` 与 `lex-draft`；`lex-client` 的分析可衔接 `lex-negotiate`、`lex-draft`；`lex-comment` 延续 `eaue` 的纯文本+引注台账+校验交付思路，写完后可用 `lex-cite` 校对引注。所有技能均为学习辅助，不构成法律意见；法条、案号、文献以官方文本为准。
+**衔接关系**：`eaue-search` 的台账与报告可喂给 `eaue-case`、`eaue-read`、`eaue-comment`、`eaue-memo`；`eaue-case`、`eaue-statute`、`eaue-read`、`eaue-moot`、`eaue-exam`、`eaue-legal`、`eaue-amend`、`eaue-outline` 的 `卡片.tsv` 与 `eaue-commonlaw` 的 `术语卡.tsv` 可交给 `eaue-drill` 调度或 `eaue-plan` 排期；`eaue-topic` 的开题报告可交给 `eaue` 写全文，也可交给 `eaue-present` 做开题答辩；`eaue-evidence`、`eaue-search`、`eaue-dd`、`eaue-archive` 的产物可喂给 `eaue-moot`、`eaue-draft` 与 `eaue-minutes`；`eaue-client` 的分析可衔接 `eaue-negotiate`、`eaue-email`、`eaue-draft`；`eaue-deadline` 承接 `eaue-evidence`、`eaue-draft` 中的期限节点；`eaue-court` 的观察可转为 `eaue-comment` 的评释问题；`eaue-outline` 可交给 `eaue-present` 做复习汇报；`eaue-memo`、`eaue-post`、`eaue-comment` 写完后可用 `eaue-cite` 校对引注。所有技能均为学习辅助，不构成法律意见；法条、案号、文献以官方文本为准。
 
 ### 跨 Agent 安装与校验
 
@@ -91,16 +108,18 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 # 列出仓库内技能和本机各 Agent 的技能目录
 node scripts/install-skills.mjs --list
 
-# 安装到所有已识别的用户级 Agent 目录（~/.agents、~/.claude、~/.codex、~/.gemini/config、~/.config/opencode、~/.dsh）
-node scripts/install-skills.mjs --agent all --skills lex-*
+# 安装全部法学技能（共 30 个）到所有已识别的用户级 Agent 目录
+# （~/.agents、~/.claude、~/.codex、~/.gemini/config、~/.config/opencode、~/.dsh）
+node scripts/install-skills.mjs --agent all
 
-# 只装到 Claude Code / 只装到当前项目的通用 .agents/skills
-node scripts/install-skills.mjs --agent claude --skills lex-*
-node scripts/install-skills.mjs --project . --skills lex-*
+# 只装到 Claude Code / 只装到当前项目的通用 .agents/skills / 只装第三批
+node scripts/install-skills.mjs --agent claude
+node scripts/install-skills.mjs --project .
+node scripts/install-skills.mjs --agent claude --skills 'eaue-email,eaue-memo,eaue-deadline,eaue-amend,eaue-archive,eaue-dd,eaue-minutes,eaue-post,eaue-outline,eaue-court'
 
-# 检查全部技能包是否符合跨 Agent 契约，并跑全部回归测试
+# 检查全部技能包是否符合跨 Agent 契约，并跑全部法学技能的回归测试
 node scripts/check-skills.mjs
-node scripts/test-skills.mjs lex-*
+node scripts/test-skills.mjs
 
 # 仓库级工具脚本（安装器、校验器）自测
 node --test scripts/tests/*.test.mjs
@@ -108,7 +127,7 @@ node --test scripts/tests/*.test.mjs
 
 详细设计说明（技能清单、统一工作流、跨 Agent 方案与验证结果）见 [docs/law-skills.md](docs/law-skills.md)。
 
-每个 `skills/lex-*` 目录都自带 `SKILL.md`（frontmatter 仅有 `name` 与 `description`，工具中立）、`README.md`、`plugin.json`、`agents/openai.yaml`、`package.json`、`references/`、`scripts/`、`examples/` 与 `tests/`；直接复制到任意 Agent 的技能目录也能独立工作。
+每个 `skills/eaue-*` 法学技能目录都自带 `SKILL.md`（frontmatter 仅有 `name` 与 `description`，工具中立）、`README.md`、`plugin.json`、`agents/openai.yaml`、`package.json`、`references/`、`scripts/`、`examples/` 与 `tests/`；直接复制到任意 Agent 的技能目录也能独立工作。
 
 ## インストール
 

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-outline",
+  "version": "1.0.0",
+  "description": "法学知识体系与复习提纲：按科目与章节搭建树状知识大纲，整理重点法条、易混对比、易错点、主动回忆自测题与学习卡片",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Outline 复习提纲",
+        "shortDescription": "知识体系梳理与期末法考复习提纲"
+      }
+    }
+  }
+}

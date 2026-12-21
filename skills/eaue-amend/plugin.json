@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-amend",
+  "version": "1.0.0",
+  "description": "新旧条文对照与修法影响：逐条比对旧版新版法条，判定新增、删除、实质修改、文字调整与位置调整，分析构成要件、法律效果、程序与举证影响，输出对照表与学习卡片",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Amend 条文对照",
+        "shortDescription": "新旧法条逐条比对，输出变动对照表、影响分析和卡片"
+      }
+    }
+  }
+}

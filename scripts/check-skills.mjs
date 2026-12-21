@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 校验 Eaue 仓库里各技能包是否符合「跨 Agent 可移植」与 Lex 套件契约。
 // 用法：node scripts/check-skills.mjs [技能名或通配符...]
-// 无参数时检查 skills/ 下全部技能；默认只把 lex-* 的契约项当硬错误，eaue* 旧技能只给提示。
+// 无参数时检查 skills/ 下全部技能；法学技能（带 examples/task、references/sources.md 与 scripts/compile.mjs 的 eaue-* / lex-*）按契约硬校验，旧写作技能只给提示。
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -58,9 +58,21 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
+function isLawSkill(name) {
+  if (name.startsWith("lex-")) return true;
+  if (!name.startsWith("eaue-")) return false;
+  const dir = join(SKILLS_ROOT, name);
+  return (
+    existsSync(join(dir, "examples", "task")) &&
+    existsSync(join(dir, "references", "sources.md")) &&
+    existsSync(join(dir, "scripts", "compile.mjs"))
+  );
+}
+
 function checkSkill(name) {
   const dir = join(SKILLS_ROOT, name);
-  const isLex = name.startsWith("lex-");
+  const isLaw = isLawSkill(name);
+  const isLex = isLaw;
   const errors = [];
   const warnings = [];
   const err = (msg) => errors.push(msg);
@@ -84,7 +96,7 @@ function checkSkill(name) {
       else if (String(fm.fields.description).length > 1024) err("SKILL.md 的 description 超过 1024 字符");
       if (isLex) {
         const extra = keys.filter((k) => k !== "name" && k !== "description");
-        if (extra.length) err(`lex-* 的 SKILL.md frontmatter 只允许 name/description，多出：${extra.join(", ")}`);
+        if (extra.length) err(`法学技能的 SKILL.md frontmatter 只允许 name/description，多出：${extra.join(", ")}`);
         if (!/信息不全/u.test(text)) warn("SKILL.md 未出现输入缺失时的「信息不全」停止规则");
         if (!/Node\.js/u.test(text)) warn("SKILL.md 未提到 Node.js 运行要求");
       }
@@ -121,8 +133,8 @@ function checkSkill(name) {
       if (tests.length === 0) err("tests/ 下没有 *.test.mjs");
       else if (tests.length < 1) warn("tests/ 下没有测试文件");
     }
-    if (existsSync(join(dir, "vendor"))) err("lex-* 不应包含 vendor/（零第三方依赖）");
-    if (existsSync(join(dir, "workflow.enc"))) err("lex-* 不应包含加密 workflow.enc");
+    if (existsSync(join(dir, "vendor"))) err("法学技能不应包含 vendor/（零第三方依赖）");
+    if (existsSync(join(dir, "workflow.enc"))) err("法学技能不应包含加密 workflow.enc");
   }
 
   for (const [label, file, required] of [
@@ -163,7 +175,7 @@ function checkSkill(name) {
     }
   }
 
-  return { name, isLex, errors, warnings };
+  return { name, isLex: isLaw, errors, warnings };
 }
 
 function main() {
@@ -190,7 +202,7 @@ function main() {
   let warningCount = 0;
   for (const name of names) {
     const { isLex, errors, warnings } = checkSkill(name);
-    const tag = isLex ? "lex" : "legacy";
+    const tag = isLex ? "law" : "legacy";
     const status = errors.length ? "FAIL" : warnings.length ? "WARN" : "PASS";
     console.log(`${status.padEnd(4)} ${name.padEnd(14)} [${tag}]`);
     for (const e of errors) console.log(`       ✗ ${e}`);
@@ -198,7 +210,7 @@ function main() {
     errorCount += errors.length;
     warningCount += warnings.length;
   }
-  console.log(`\n检查 ${names.length} 个技能：${names.filter((n) => n.startsWith("lex-")).length} 个 lex-*；错误 ${errorCount}，提示 ${warningCount}。`);
+  console.log(`\n检查 ${names.length} 个技能：${names.filter((n) => isLawSkill(n)).length} 个法学技能；错误 ${errorCount}，提示 ${warningCount}。`);
   process.exit(errorCount ? 1 : 0);
 }
 

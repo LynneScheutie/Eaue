@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-dd",
+  "version": "1.0.0",
+  "description": "面向法科生的尽职调查清单与审查：分类资料清单、审查要点、已知红旗、资料缺口与追问清单，同步输出 CSV 清单",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex DD 尽职调查",
+        "shortDescription": "尽调资料清单、红旗与缺口追问"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-deadline",
+  "version": "1.0.0",
+  "description": "期限计算与程序日历：录入上诉期、举证期限、时效等事件与基准日，确定性计算到期日，支持顺延、逾期警示与可导入日历的 .ics 文件",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Deadline 期限日历",
+        "shortDescription": "程序期限计算与日历导出"
+      }
+    }
+  }
+}

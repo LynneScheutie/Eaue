@@ -1,5 +1,5 @@
 // 仓库级工具脚本的自测：node --test scripts/tests/*.test.mjs
-// 覆盖跨 Agent 安装器与技能包校验器；依赖仓库里已存在 lex-* 技能。
+// 覆盖跨 Agent 安装器与技能包校验器；依赖仓库里已存在法学技能（eaue-* / lex-*）。
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -20,36 +20,36 @@ function tempDir(t) {
   return dir;
 }
 
-test("install-skills：--project 复制安装 lex-case，重复安装跳过，--force --link 改为链接", (t) => {
+test("install-skills：--project 复制安装 eaue-case，重复安装跳过，--force --link 改为链接", (t) => {
   const dir = tempDir(t);
-  const first = run("install-skills.mjs", ["--project", dir, "--skills", "lex-case"]);
+  const first = run("install-skills.mjs", ["--project", dir, "--skills", "eaue-case"]);
   assert.equal(first.status, 0, first.stderr);
-  const dest = join(dir, ".agents", "skills", "lex-case");
+  const dest = join(dir, ".agents", "skills", "eaue-case");
   assert.ok(existsSync(join(dest, "SKILL.md")), "安装后应存在 SKILL.md");
   assert.ok(existsSync(join(dest, "references", "format.md")));
   assert.ok(existsSync(join(dest, "agents", "openai.yaml")));
 
-  const second = run("install-skills.mjs", ["--project", dir, "--skills", "lex-case"]);
+  const second = run("install-skills.mjs", ["--project", dir, "--skills", "eaue-case"]);
   assert.equal(second.status, 0);
   assert.match(second.stdout, /已存在，跳过/u);
 
-  const third = run("install-skills.mjs", ["--project", dir, "--skills", "lex-case", "--force", "--link"]);
+  const third = run("install-skills.mjs", ["--project", dir, "--skills", "eaue-case", "--force", "--link"]);
   assert.equal(third.status, 0, third.stderr);
   assert.ok(lstatSync(dest).isSymbolicLink(), "强制 + --link 后应为符号链接");
   const target = resolve(readlinkSync(dest));
-  assert.equal(target, join(REPO, "skills", "lex-case"));
+  assert.equal(target, join(REPO, "skills", "eaue-case"));
 });
 
-test("install-skills：--dry-run 不写磁盘，--list 列出 lex-* 技能", (t) => {
+test("install-skills：--dry-run 不写磁盘，--list 列出 eaue-* 技能", (t) => {
   const dir = tempDir(t);
-  const dry = run("install-skills.mjs", ["--project", dir, "--skills", "lex-*", "--dry-run"]);
+  const dry = run("install-skills.mjs", ["--project", dir, "--skills", "eaue-*", "--dry-run"]);
   assert.equal(dry.status, 0, dry.stderr);
   assert.match(dry.stdout, /预演/u);
   assert.ok(!existsSync(join(dir, ".agents")), "预演不应创建目录");
 
   const list = run("install-skills.mjs", ["--list"]);
   assert.equal(list.status, 0);
-  for (const name of ["lex-case", "lex-statute", "lex-read", "lex-search", "lex-drill", "lex-moot", "lex-topic", "lex-commonlaw", "lex-plan", "lex-comment", "lex-draft", "lex-contract", "lex-cite", "lex-exam", "lex-evidence", "lex-client", "lex-negotiate", "lex-career", "lex-present", "lex-legal-english"]) {
+  for (const name of ["eaue-case", "eaue-statute", "eaue-read", "eaue-search", "eaue-drill", "eaue-moot", "eaue-topic", "eaue-commonlaw", "eaue-plan", "eaue-comment", "eaue-draft", "eaue-contract", "eaue-cite", "eaue-exam", "eaue-evidence", "eaue-client", "eaue-negotiate", "eaue-career", "eaue-present", "eaue-legal", "eaue-email", "eaue-memo", "eaue-deadline", "eaue-amend", "eaue-archive", "eaue-dd", "eaue-minutes", "eaue-post", "eaue-outline", "eaue-court"]) {
     assert.ok(list.stdout.includes(name), `--list 应包含 ${name}`);
   }
 });
@@ -60,11 +60,11 @@ test("install-skills：未知 --agent 退出 2", () => {
   assert.match(res.stderr, /未知的 --agent/u);
 });
 
-test("check-skills：全部 lex-* 通过跨 Agent 契约校验", () => {
-  const res = run("check-skills.mjs", ["lex-*"]);
+test("check-skills：全部 eaue-* 法学技能通过跨 Agent 契约校验", () => {
+  const res = run("check-skills.mjs", ["eaue-*"]);
   assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
   assert.match(res.stdout, /错误 0/u);
-  assert.match(res.stdout, /检查 20 个技能/u);
+  assert.match(res.stdout, /30 个法学技能/u);
 });
 
 test("test-skills --help 正常退出", () => {

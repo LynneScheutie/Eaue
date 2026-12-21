@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-archive",
+  "version": "1.0.0",
+  "description": "面向法科生的卷宗整理与归档：材料清单分组立卷、自动连续页码、缺失材料登记、归档与保密说明，输出卷宗目录 Markdown 与 CSV",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Archive 卷宗归档",
+        "shortDescription": "分组立卷、连续页码与卷宗目录"
+      }
+    }
+  }
+}

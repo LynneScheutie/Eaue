@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lex Archive 卷宗归档"
+  short_description: "分组立卷、连续页码与卷宗目录"

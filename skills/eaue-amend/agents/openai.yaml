@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lex Amend 条文对照"
+  short_description: "新旧法条逐条比对，输出对照表、影响分析和卡片"

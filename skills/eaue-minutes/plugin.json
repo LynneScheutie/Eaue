@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-minutes",
+  "version": "1.0.0",
+  "description": "会议纪要与待办跟踪：会议笔记整理为正式纪要，编号决议与可执行待办，输出纪要 Markdown、待办跟踪 CSV 与结构化 JSON",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Minutes 会议纪要",
+        "shortDescription": "纪要整理与待办跟踪"
+      }
+    }
+  }
+}

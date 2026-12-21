@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 依次运行技能目录下的 npm test（node --test），汇总通过/失败。
-// 用法：node scripts/test-skills.mjs [技能名或通配符...]（默认 lex-*）
+// 用法：node scripts/test-skills.mjs [技能名或通配符...]（默认全部法学技能）
 // 需要 Node.js >= 22，与各技能 package.json 的 test 脚本一致。
 
 import { spawnSync } from "node:child_process";
@@ -16,17 +16,33 @@ function globToRegExp(pattern) {
   return new RegExp(`^${escaped}$`);
 }
 
+function isLawSkill(name) {
+  const dir = join(SKILLS_ROOT, name);
+  return (
+    (name.startsWith("eaue-") || name.startsWith("lex-")) &&
+    existsSync(join(dir, "examples", "task")) &&
+    existsSync(join(dir, "references", "sources.md")) &&
+    existsSync(join(dir, "scripts", "compile.mjs")) &&
+    existsSync(join(dir, "package.json"))
+  );
+}
+
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
-  console.log("用法：node scripts/test-skills.mjs [技能名或通配符...]\n示例：node scripts/test-skills.mjs lex-*    node scripts/test-skills.mjs all");
+  console.log("用法：node scripts/test-skills.mjs [技能名或通配符...]\n不传参数时运行全部法学技能（eaue-*）的测试。\n示例：node scripts/test-skills.mjs \"eaue-*\"    node scripts/test-skills.mjs eaue-case,eaue-email    node scripts/test-skills.mjs all");
   process.exit(0);
 }
-const patterns = (args.length ? args : ["lex-*"]).flatMap((a) => a.split(",")).map((s) => s.trim()).filter(Boolean);
 const all = readdirSync(SKILLS_ROOT, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(SKILLS_ROOT, d.name, "package.json")))
   .map((d) => d.name)
   .sort();
-const selected = patterns.includes("all") ? all : all.filter((n) => patterns.map(globToRegExp).some((re) => re.test(n)));
+const lawSkills = all.filter((n) => isLawSkill(n));
+const patterns = args.flatMap((a) => a.split(",")).map((s) => s.trim()).filter(Boolean);
+const selected = patterns.length === 0
+  ? lawSkills
+  : patterns.includes("all")
+    ? all
+    : all.filter((n) => patterns.map(globToRegExp).some((re) => re.test(n)));
 if (selected.length === 0) {
   console.error(`没有匹配到可测试的技能：${patterns.join("、")}`);
   process.exit(2);

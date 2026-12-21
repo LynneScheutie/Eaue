@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-memo",
+  "version": "1.0.0",
+  "description": "面向法科生的法律研究备忘录：问题陈述、简要结论、事实梳理、逐争点 IRAC 分析、反方意见回应与局限提示",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Memo 法律研究备忘录",
+        "shortDescription": "按 IRAC 结构撰写客观中立的研究备忘录"
+      }
+    }
+  }
+}

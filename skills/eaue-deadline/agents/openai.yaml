@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lex Deadline 期限日历"
+  short_description: "程序期限计算与日历导出"
