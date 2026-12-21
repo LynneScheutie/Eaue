@@ -140,7 +140,7 @@ Eaue/
     ├── eaue-oratio/
     ├── eaue-novel/
     ├── eaue-swarm/          # SKILL.md、README.md、agents/、plugin.json
-    └── lex-*/               # 法学学习技能 20 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
+    └── eaue-*/               # 法学学习技能 20 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
 ```
 
 各技能ディレクトリは独立しており、`SKILL.md` が入口です。ライティング技能では `references/` がルール、`scripts/` がコンパイルと書き出し、`tests/` が回帰テストです。テストは各ディレクトリで実行します。

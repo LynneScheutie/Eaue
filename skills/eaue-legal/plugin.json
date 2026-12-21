@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-legal",
+  "version": "1.0.0",
+  "description": "法律英语实务与翻译：长难句拆解、术语辨析、法律翻译双语对照、英文法律写作与批改、Anki 兼容术语卡",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Legal 法律英语",
+        "shortDescription": "长难句拆解、法律翻译对照、英文写作批改"
+      }
+    }
+  }
+}

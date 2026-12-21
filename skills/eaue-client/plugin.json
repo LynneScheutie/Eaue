@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-client",
+  "version": "1.0.0",
+  "description": "客户访谈与法律咨询：当事人陈述整理、访谈提纲、法律分析、方案比较、风险局限、行动清单与咨询意见书",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Client 法律咨询",
+        "shortDescription": "访谈提纲、法律分析、方案比较与咨询意见书"
+      }
+    }
+  }
+}

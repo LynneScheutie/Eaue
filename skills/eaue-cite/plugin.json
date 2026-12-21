@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-cite",
+  "version": "1.0.0",
+  "description": "面向法科生的法学引注与格式校对：校验脚注与参考文献对应关系、要素齐全性与规范体例，生成校对报告、规范化文稿与引注台账",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Cite 引注校对",
+        "shortDescription": "脚注参考文献规范检查与规范化"
+      }
+    }
+  }
+}

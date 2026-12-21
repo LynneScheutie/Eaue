@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-topic",
+  "version": "1.0.0",
+  "description": "面向法科生的选题与文献综述技能：候选选题多维度打分、文献矩阵与缺口识别、研究问题与章节大纲梳理，生成开题报告并衔接论文写作。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Topic 选题与文献综述",
+        "shortDescription": "候选选题打分、文献综述与开题报告"
+      }
+    }
+  }
+}

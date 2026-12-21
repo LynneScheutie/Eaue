@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-case",
+  "version": "1.0.0",
+  "description": "面向法科生的案例研习：判决书或案例题干速览、请求权基础/罪名检索与逐项涵摄、反方意见、疑点与学习卡片",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Case 案例研习",
+        "shortDescription": "判决书/题干速览与鉴定式涵摄"
+      }
+    }
+  }
+}

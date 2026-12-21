@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-drill",
+  "version": "1.0.0",
+  "description": "法学刷题与错题复盘：题目作答逐项解析、错因归类、变式题提示、Anki 卡片导出与间隔重复复习排程",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Drill 刷题与错题复盘",
+        "shortDescription": "题库作答解析、错因复盘与间隔复习排程"
+      }
+    }
+  }
+}

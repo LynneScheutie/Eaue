@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-plan",
+  "version": "1.0.0",
+  "description": "法科生复习教练：考试日期与章节清单录入后，按基础轮、强化轮、冲刺轮生成确定性三轮复习排程，并记录进度、给出顺延建议",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Plan 法科生复习教练",
+        "shortDescription": "三轮复习排程与进度追踪"
+      }
+    }
+  }
+}
