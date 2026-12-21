@@ -44,7 +44,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 
 ## 法学学习技能系列 Lex
 
-面向法科生（本科课程、期末与法考、模拟法庭、课程论文与挑战杯）的 10 个独立技能。每个技能都能单独安装，也能首尾衔接成一整套学习流程；同一份技能目录可在 Claude Code、OpenAI Codex、Gemini CLI、opencode、dsh 与通用 `.agents/skills/` 中直接使用。脚本只需 Node.js 22，零第三方依赖。
+面向法科生（本科课程、期末与法考、模拟法庭、课程论文与挑战杯、律所实习与求职）的 20 个独立技能：基础研习 10 个 + 实务进阶 10 个。每个技能都能单独安装，也能首尾衔接成一整套学习流程；同一份技能目录可在 Claude Code、OpenAI Codex、Gemini CLI、opencode、dsh 与通用 `.agents/skills/` 中直接使用。脚本只需 Node.js 22，零第三方依赖。
 
 | 技能 | 导入位置 | 负责范围 | 主要交付 |
 |---|---|---|---|
@@ -59,6 +59,21 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | [lex-plan](skills/lex-plan) | `.agents/skills/lex-plan` | 法科生复习教练：三轮排程、每日任务、进度追踪与重排 | `交付/复习计划.md`、`交付/进度追踪.md` |
 | [lex-comment](skills/lex-comment) | `.agents/skills/lex-comment` | 判例评释写作：裁判要旨、学理评析、比较法、引注核验 | `交付/判例评释.md` |
 
+#### 实务进阶（第二批 10 个）
+
+| 技能 | 导入位置 | 负责范围 | 主要交付 |
+|---|---|---|---|
+| [lex-draft](skills/lex-draft) | `.agents/skills/lex-draft` | 法律文书写作实训：起诉状/答辩状/代理词/律师函/法律意见书 | `交付/法律文书.md` |
+| [lex-contract](skills/lex-contract) | `.agents/skills/lex-contract` | 合同审阅与修改：逐条风险、法律依据、修改建议与示范条文 | `交付/合同审查意见书.md` |
+| [lex-cite](skills/lex-cite) | `.agents/skills/lex-cite` | 法学引注与格式校对：脚注/参考文献规范检查与自动规范化 | `交付/引注校对报告.md`、`交付/规范化文稿.md` |
+| [lex-exam](skills/lex-exam) | `.agents/skills/lex-exam` | 主观题答题训练：采分点拆解、作答诊断、示范作答与模板 | `交付/主观题复盘.md`、`交付/卡片.tsv` |
+| [lex-evidence](skills/lex-evidence) | `.agents/skills/lex-evidence` | 证据整理与质证：待证事实-证据矩阵、三性评估、证据链与补强 | `交付/证据分析.md`、`交付/质证提纲.md` |
+| [lex-client](skills/lex-client) | `.agents/skills/lex-client` | 客户访谈与法律咨询：访谈提纲、法律分析、方案比较、咨询意见书 | `交付/法律咨询意见书.md`（+ `访谈提纲.md`） |
+| [lex-negotiate](skills/lex-negotiate) | `.agents/skills/lex-negotiate` | 法律谈判与调解：利益地图、BATNA、方案包、让步阶梯、谈判剧本 | `交付/谈判方案.md` |
+| [lex-career](skills/lex-career) | `.agents/skills/lex-career` | 法律职业规划与求职：时间线、能力盘点、STAR 简历、面试准备 | `交付/职业规划.md`（+ `简历.md`、`面试准备.md`） |
+| [lex-present](skills/lex-present) | `.agents/skills/lex-present` | 课堂汇报与答辩展示：幻灯片大纲、带时间标记讲稿、预判问答 | `交付/汇报大纲.md`、`交付/讲稿.md` |
+| [lex-legal-english](skills/lex-legal-english) | `.agents/skills/lex-legal-english` | 法律英语实务与翻译：长难句拆解、术语辨析、双语对照、批改 | `交付/法律英语笔记.md`、`交付/卡片.tsv` |
+
 ### 共通の約束（Lex 五步闭环）
 
 1. **准入校验**：必需输入缺失只问一次；仍缺就回「信息不全」并停止，不猜、不硬写。
@@ -67,7 +82,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 4. **脚本编译校验**：`node scripts/compile.mjs <任务目录>` 做硬门槛校验（结构、编号、交叉引用、台账字段、未核验标注）；不通过即非零退出且不落盘，通过才写到 `<任务目录>/交付/`。
 5. **交付与学习闭环**：交付目录只放成品；未核验项逐条提示；产出 `卡片.tsv`（Anki 兼容）或进度/复盘，形成可复习的闭环。
 
-**衔接关系**：`lex-search` 的台账与报告可喂给 `lex-case`、`lex-read`、`lex-comment`；`lex-case`、`lex-statute`、`lex-read`、`lex-moot`、`lex-commonlaw` 的 `卡片.tsv` 可交给 `lex-drill` 调度或 `lex-plan` 排期；`lex-topic` 的开题报告可交给 `eaue` 写全文；`lex-comment` 沿用 `eaue` 的纯文本+引注台账+校验交付思路。所有技能均为学习辅助，不构成法律意见；法条、案号、文献以官方文本为准。
+**衔接关系**：`lex-search` 的台账与报告可喂给 `lex-case`、`lex-read`、`lex-comment`；`lex-case`、`lex-statute`、`lex-read`、`lex-moot`、`lex-exam`、`lex-legal-english` 的 `卡片.tsv` 与 `lex-commonlaw` 的 `术语卡.tsv` 可交给 `lex-drill` 调度或 `lex-plan` 排期；`lex-topic` 的开题报告可交给 `eaue` 写全文，也可交给 `lex-present` 做开题答辩；`lex-evidence`、`lex-search` 的产物可喂给 `lex-moot` 与 `lex-draft`；`lex-client` 的分析可衔接 `lex-negotiate`、`lex-draft`；`lex-comment` 延续 `eaue` 的纯文本+引注台账+校验交付思路，写完后可用 `lex-cite` 校对引注。所有技能均为学习辅助，不构成法律意见；法条、案号、文献以官方文本为准。
 
 ### 跨 Agent 安装与校验
 
@@ -123,7 +138,7 @@ Eaue/
     ├── eaue-sns/
     ├── eaue-oratio/
     ├── eaue-novel/
-    └── lex-*/               # 法学学习技能 10 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
+    └── lex-*/               # 法学学习技能 20 个：SKILL.md、README.md、references/、scripts/、examples/、tests/
 ```
 
 各技能ディレクトリは独立しており、`SKILL.md` が入口です。ライティング技能では `references/` がルール、`scripts/` がコンパイルと書き出し、`tests/` が回帰テストです。テストは各ディレクトリで実行します。

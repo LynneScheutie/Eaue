@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-career",
+  "version": "1.0.0",
+  "description": "法律职业规划与求职：录入背景、目标与关键日期，生成时间线、STAR 能力盘点、补齐计划、里程碑路线、一页式简历与面试准备材料，时效信息标注来源或待核实",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Career 职业规划",
+        "shortDescription": "职业规划、简历与面试准备"
+      }
+    }
+  }
+}

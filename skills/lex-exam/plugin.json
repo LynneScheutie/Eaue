@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-exam",
+  "version": "1.0.0",
+  "description": "面向法考与期末复习的主观题答题训练：采分点拆解、作答对照诊断、示范作答、答题结构模板与限时建议，并生成学习卡片",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Exam 主观题训练",
+        "shortDescription": "主观题采分点拆解与作答诊断"
+      }
+    }
+  }
+}

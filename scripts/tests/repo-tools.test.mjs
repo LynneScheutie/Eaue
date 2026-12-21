@@ -49,7 +49,7 @@ test("install-skills：--dry-run 不写磁盘，--list 列出 lex-* 技能", (t)
 
   const list = run("install-skills.mjs", ["--list"]);
   assert.equal(list.status, 0);
-  for (const name of ["lex-case", "lex-statute", "lex-read", "lex-search", "lex-drill", "lex-moot", "lex-topic", "lex-commonlaw", "lex-plan", "lex-comment"]) {
+  for (const name of ["lex-case", "lex-statute", "lex-read", "lex-search", "lex-drill", "lex-moot", "lex-topic", "lex-commonlaw", "lex-plan", "lex-comment", "lex-draft", "lex-contract", "lex-cite", "lex-exam", "lex-evidence", "lex-client", "lex-negotiate", "lex-career", "lex-present", "lex-legal-english"]) {
     assert.ok(list.stdout.includes(name), `--list 应包含 ${name}`);
   }
 });
@@ -64,7 +64,7 @@ test("check-skills：全部 lex-* 通过跨 Agent 契约校验", () => {
   const res = run("check-skills.mjs", ["lex-*"]);
   assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
   assert.match(res.stdout, /错误 0/u);
-  assert.match(res.stdout, /检查 10 个技能/u);
+  assert.match(res.stdout, /检查 20 个技能/u);
 });
 
 test("test-skills --help 正常退出", () => {

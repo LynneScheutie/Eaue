@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-draft",
+  "version": "1.0.0",
+  "description": "面向法科生的法律文书写作实训：起诉状、答辩状、代理词、上诉状、律师函、法律意见书的格式化起草、事实-理由-证据对照与风险提示",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Draft 法律文书",
+        "shortDescription": "六类诉讼与非诉文书格式化起草"
+      }
+    }
+  }
+}

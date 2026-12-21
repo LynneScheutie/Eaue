@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lex-negotiate",
+  "version": "1.0.0",
+  "description": "法律谈判与调解准备：利益地图、BATNA/WATNA、ZOPA 区间估计、方案包对比、开价与让步阶梯、底线条款、分阶段谈判剧本、破裂风险应对与伦理提示",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Lex Negotiate 法律谈判",
+        "shortDescription": "利益地图、BATNA 与让步阶梯方案"
+      }
+    }
+  }
+}
