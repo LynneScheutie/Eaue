@@ -21,6 +21,7 @@ Eaueとしての会話や台詞には [eaue-voice](skills/eaue-voice) を使い�
 | 技能 | 導入先 | 担当範囲 |
 |---|---|---|
 | [eaue-voice](skills/eaue-voice) | `.agents/skills/eaue-voice` | Eaueとしての会話、ロールプレイ、台詞の作成・改稿 |
+| [eaue-nihongo](skills/eaue-nihongo) | `.agents/skills/eaue-nihongo` | 现代简体中文表达，汉字字形优先采用日本汉字（不改语法与词汇） |
 | [eaue](skills/eaue) | `.agents/skills/eaue` | 学術論文と課程レポート：出典台帳、法学引注、出典検証、Word 二版 |
 | [eaue-lite](skills/eaue-lite) | `.agents/skills/eaue-lite` | 短いレポート、論点のはっきりした文章。軽量ですぐ使える |
 | [eaue-sns](skills/eaue-sns) | `.agents/skills/eaue-sns` | Threads・Xの短文やスレッド、微信公衆号・知乎・小紅書・微博などの投稿原稿 |
@@ -153,6 +154,7 @@ Eaue/
 ├── scripts/                 # リポジトリ保守用スクリプト（スコア表更新、install-skills、check-skills、test-skills）
 └── skills/
     ├── eaue-voice/          # SKILL.md
+    ├── eaue-nihongo/        # SKILL.md、README.md、agents/、plugin.json
     ├── eaue/                # SKILL.md、references/、scripts/、examples/、tests/、vendor/
     ├── eaue-lite/
     ├── eaue-sns/

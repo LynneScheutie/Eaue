@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eaue Nihongo"
+  short_description: "以现代简体中文行文，汉字优先采用日本字形，不改语法与词汇"
+  default_prompt: "使用 $eaue-nihongo 表达这段中文，保持简体中文语法，仅把汉字换成对应的日本汉字字形。"

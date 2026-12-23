@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eaue-nihongo",
+  "version": "1.0.0",
+  "description": "使用现代简体中文表达，优先采用日本汉字字形的写法技能：保留中文语法、词汇与语义，仅转换汉字字形",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Eaue Nihongo",
+        "shortDescription": "现代简体中文行文，汉字优先采用日本字形"
+      }
+    }
+  }
+}
